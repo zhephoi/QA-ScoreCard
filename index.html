@@ -1,0 +1,4171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIPS.GG QA SCORECARD</title>
+  <style>
+    :root {
+      --bg-base: #0a0d14;
+      --bg-surface: #111622;
+      --bg-card: #161d2c;
+      --bg-card-hover: #1b2436;
+      --bg-input: #0d111b;
+      --border-subtle: #232d42;
+      --border-focus: #10b981;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-emerald: #10b981;
+      --accent-emerald-glow: rgba(16, 185, 129, 0.16);
+      --accent-emerald-bright: #34d399;
+      --accent-cyan: #38bdf8;
+      --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-rose: #f43f5e;
+      --accent-rose-bg: rgba(244, 63, 94, 0.14);
+      --accent-gold: #fbbf24;
+      --accent-gold-bg: rgba(251, 191, 36, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: linear-gradient(145deg, #131927 0%, #0e131e 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 12px var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-emerald-glow);
+      color: var(--accent-emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-tagline {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+      user-select: none;
+      min-height: 36px;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #354361;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #052e16;
+      border-color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-emerald-bright);
+      border-color: var(--accent-emerald-bright);
+    }
+
+    .btn-danger {
+      background: var(--accent-rose-bg);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.25);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      min-height: 30px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: #3b4b6b;
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent-emerald-glow);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald-bright);
+    }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+    }
+
+    /* Confirmation / Notice Banners */
+    .inline-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .inline-banner.visible {
+      display: flex;
+    }
+
+    .banner-danger {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fecdd3;
+    }
+
+    .banner-info {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .banner-success {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .banner-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    /* Step Sections */
+    .step-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-emerald-glow);
+      color: var(--accent-emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .step-heading {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    textarea.json-input {
+      width: 100%;
+      min-height: 132px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 12px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea.json-input:focus {
+      border-color: var(--border-focus);
+    }
+
+    select.select-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select.select-input:focus {
+      border-color: var(--border-focus);
+    }
+
+    .selectors-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .selectors-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .import-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .feedback-msg.show {
+      display: block;
+    }
+
+    .feedback-error {
+      background: var(--accent-rose-bg);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fecdd3;
+    }
+
+    .feedback-ok {
+      background: var(--accent-emerald-glow);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    /* Weights Bar */
+    .weights-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .weights-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .weights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .weight-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+
+    .weight-chip label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .weight-chip input {
+      width: 48px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      padding: 4px 6px;
+      outline: none;
+    }
+
+    .weight-chip input:focus {
+      border-color: var(--accent-emerald);
+    }
+
+    /* Segmented View Toggle */
+    .segmented-toggle {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .seg-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Agent Cards Grid */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .agents-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .agent-card:hover {
+      border-color: #33415c;
+    }
+
+    .agent-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .agent-name-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .agent-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .band-excellent {
+      background: var(--accent-emerald-glow);
+      color: var(--accent-emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .band-solid {
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .band-developing {
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .band-coaching {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .band-priority {
+      background: var(--accent-rose-bg);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .badge-consistent {
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .score-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .big-score {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .ticket-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Area Bars */
+    .area-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .area-row {
+      display: grid;
+      grid-template-columns: 126px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .area-label {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 7px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .area-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--text-primary);
+    }
+
+    /* Flag Pills */
+    .flags-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 24px;
+    }
+
+    .flag-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .flag-pill.policy {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .flag-pill.clean {
+      background: rgba(16, 185, 129, 0.08);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Expandable Ticket Drawer inside Card */
+    .tickets-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .tickets-drawer.open {
+      display: flex;
+    }
+
+    .ticket-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ticket-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ticket-id-topic {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .ticket-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .ticket-scores-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-score {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .ticket-notes {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .better-answer-box {
+      background: rgba(16, 185, 129, 0.07);
+      border-left: 3px solid var(--accent-emerald);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #d1fae5;
+    }
+
+    .better-answer-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-emerald-bright);
+      margin-bottom: 3px;
+    }
+
+    /* Raw JSON View */
+    .raw-json-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      max-height: 440px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Step 03 Sub-blocks */
+    .report-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sub-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .sub-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sub-panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    table.data-table th {
+      background: #121826;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    table.data-table th.sortable {
+      cursor: pointer;
+    }
+
+    table.data-table th.sortable:hover {
+      color: var(--text-primary);
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Coaching Cards */
+    .coaching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .coaching-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .coaching-card.done {
+      border-left-color: var(--accent-emerald);
+      opacity: 0.65;
+    }
+
+    .coaching-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .coaching-agent {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .coaching-issue {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fcd34d;
+    }
+
+    .coaching-card.done .coaching-issue {
+      color: var(--accent-emerald-bright);
+    }
+
+    .coaching-suggestion {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Summary Lists */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-input);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chart-container {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .sw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .sw-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sw-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .sw-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1 class="brand-title">CHIPS.GG QA SCORECARD</h1>
+          <span class="brand-badge">CLIENT-SIDE QA ENGINE</span>
+        </div>
+        <p class="brand-tagline">Weekly ticket quality reviews, weighted scoring rollups, and automated coaching insights</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnLoadSample">Reload QA data (Nov 30 + Dec 7)</button>
+        <button type="button" class="btn btn-sm" id="btnExportBackup">Export all data (JSON)</button>
+        <button type="button" class="btn btn-sm" id="btnToggleBackupImport">Import backup</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearRequest">Clear data</button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE CLEAR DATA CONFIRMATION BANNER -->
+    <div class="inline-banner banner-danger" id="clearConfirmBanner" role="alert">
+      <span><strong>Confirm data reset:</strong> This will permanently erase all stored QA reviews, custom weights, and coaching statuses from localStorage.</span>
+      <div class="chips-wrap">
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearConfirm">Yes, delete everything</button>
+        <button type="button" class="btn btn-sm" id="btnClearCancel">Cancel</button>
+      </div>
+    </div>
+
+    <!-- IN-PAGE BACKUP IMPORT DRAWER -->
+    <div class="inline-banner banner-info" id="backupImportBanner">
+      <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <strong>Restore Full Backup JSON (merges or replaces stored QA records)</strong>
+          <button type="button" class="btn btn-sm" id="btnCloseBackupImport">Close</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <input type="file" id="backupFileInput" accept=".json,application/json" style="color: var(--text-secondary); font-size: 12px;" />
+          <span style="font-size: 12px; color: var(--text-secondary);">Choose a previously exported chips-qa-scorecard backup file.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 01 - IMPORT & PERIOD SELECTOR -->
+    <section class="step-section" aria-labelledby="step01Heading">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-pill">STEP 01</span>
+          <h2 class="step-heading" id="step01Heading">IMPORT &amp; PERIOD SELECTOR</h2>
+        </div>
+        <div class="chips-wrap">
+          <span class="ticket-meta" id="storageStatsBadge">0 tickets stored</span>
+          <button type="button" class="btn btn-sm" id="btnResetFilters">Reset filters</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: JSON Paste & Import -->
+        <div>
+          <label class="field-label" for="qaJsonTextarea">Paste QA JSON (single agent-week object or array)</label>
+          <textarea
+            id="qaJsonTextarea"
+            class="json-input"
+            placeholder='{"week_start": "2026-12-14", "agent": "Kris", "tickets": [{"id": "T1", "topic": "Affiliate code change", "scores": {"csat": 4, "accuracy": 5, "efficiency": 4, "ownership": 3, "communication": 2}, "macro_pct": 90, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Short reviewer note.", "better_answer": "Short example of improved reply."}]}'
+          ></textarea>
+          <div class="import-toolbar">
+            <div class="chips-wrap">
+              <button type="button" class="btn btn-primary" id="btnImportJson">Import JSON</button>
+              <button type="button" class="btn btn-sm" id="btnClearTextarea">Clear box</button>
+            </div>
+            <span class="ticket-meta">Same agent + week + ticket ID overwrites cleanly</span>
+          </div>
+          <div class="feedback-msg" id="importFeedback" role="status"></div>
+        </div>
+
+        <!-- Right: Period & Agent Filter -->
+        <div>
+          <div class="selectors-row">
+            <div>
+              <label class="field-label" for="monthSelect">Month</label>
+              <select id="monthSelect" class="select-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="weekSelect">Week</label>
+              <select id="weekSelect" class="select-input"></select>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Agent Filter</span>
+            <div class="chips-wrap" id="agentChipsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02 - SCORING VIEW -->
+    <section class="step-section" aria-labelledby="step02Heading">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-pill">STEP 02</span>
+          <h2 class="step-heading" id="step02Heading">SCORING VIEW</h2>
+        </div>
+        <div class="chips-wrap">
+          <div class="segmented-toggle" role="tablist" aria-label="Scoring view mode">
+            <button type="button" class="seg-btn active" id="btnViewCards" role="tab" aria-selected="true">Card View</button>
+            <button type="button" class="seg-btn" id="btnViewRaw" role="tab" aria-selected="false">Raw JSON</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnCopyRawJson">Copy JSON</button>
+        </div>
+      </div>
+
+      <!-- Editable Weights Bar -->
+      <div class="weights-panel">
+        <div class="weights-top">
+          <div class="chips-wrap">
+            <span style="font-size: 12px; font-weight: 700; color: var(--text-primary);">SCORING WEIGHTS (%)</span>
+            <span class="badge band-excellent" id="weightSumBadge">Total: 100%</span>
+            <span style="font-size: 11px; color: var(--text-muted);">Efficiency is capped at 3 if Accuracy &lt; 3. A policy error caps that ticket's score at 60.</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnResetWeights">Reset weights</button>
+        </div>
+        <div class="weights-grid" id="weightsGrid">
+          <div class="weight-chip">
+            <label for="w_accuracy">Accuracy</label>
+            <input type="number" id="w_accuracy" min="0" max="100" step="1" value="30" />
+          </div>
+          <div class="weight-chip">
+            <label for="w_communication">Comm.</label>
+            <input type="number" id="w_communication" min="0" max="100" step="1" value="15" />
+          </div>
+          <div class="weight-chip">
+            <label for="w_ownership">Ownership</label>
+            <input type="number" id="w_ownership" min="0" max="100" step="1" value="15" />
+          </div>
+          <div class="weight-chip">
+            <label for="w_csat">CSAT / Res.</label>
+            <input type="number" id="w_csat" min="0" max="100" step="1" value="25" />
+          </div>
+          <div class="weight-chip">
+            <label for="w_efficiency">Efficiency</label>
+            <input type="number" id="w_efficiency" min="0" max="100" step="1" value="15" />
+          </div>
+        </div>
+        <div class="inline-banner banner-warn" id="weightWarningBanner" style="margin-top: 10px; margin-bottom: 0;">
+          <span>Weights currently sum to <strong id="weightWarningSum">0</strong>% instead of 100%. Scores are normalized proportionally until weights equal 100%.</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Scoring Output Container -->
+      <div id="scoringViewContainer"></div>
+    </section>
+
+    <!-- STEP 03 - REPORTS & ACTIONS -->
+    <section class="step-section" aria-labelledby="step03Heading">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-pill">STEP 03</span>
+          <h2 class="step-heading" id="step03Heading">REPORTS &amp; ACTIONS</h2>
+        </div>
+        <div class="chips-wrap">
+          <label for="scorecardAgentSelect" style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">Agent Scorecard:</label>
+          <select id="scorecardAgentSelect" class="select-input" style="width: auto; min-width: 150px; padding: 6px 10px;"></select>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenScorecardModal">Open scorecard</button>
+        </div>
+      </div>
+
+      <div class="report-stack" id="reportsContainer"></div>
+    </section>
+
+    <footer class="app-footer">
+      CHIPS.GG QA SCORECARD | Static single-file QA tracker | Data stored locally in your browser
+    </footer>
+  </div>
+
+  <!-- AGENT SCORECARD MODAL -->
+  <div class="modal-backdrop" id="scorecardModal" role="dialog" aria-modal="true" aria-labelledby="modalAgentTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="chips-wrap">
+          <h3 id="modalAgentTitle" style="font-size: 16px; font-weight: 800;">Agent Scorecard</h3>
+          <span id="modalAgentBadges" class="badges-row"></span>
+        </div>
+        <div class="chips-wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopyScorecard">Copy scorecard</button>
+          <button type="button" class="btn btn-sm" id="btnCloseScorecardModal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="scorecardModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         CONSTANTS & DEFAULT STATE
+      ========================================================================= */
+      const STORAGE_KEYS = {
+        RECORDS: "chips_qa_records_v2",
+        WEIGHTS: "chips_qa_weights_v2",
+        COACHING_DONE: "chips_qa_coaching_done_v2",
+        SEEDED: "chips_qa_seeded_v2"
+      };
+
+      // Weights match the QA tracker: CSAT 25, Accuracy 30, Efficiency 15, Ownership 15, Communication 15
+      const DEFAULT_WEIGHTS = {
+        accuracy: 30,
+        communication: 15,
+        ownership: 15,
+        csat: 25,
+        efficiency: 15
+      };
+
+      // A ticket with a policy (critical) error cannot score above this
+      const POLICY_ERROR_CAP = 60;
+
+      const ALLOWED_FLAGS = [
+        "wall_of_text",
+        "macro_heavy",
+        "policy_error",
+        "incomplete_answer",
+        "unnecessary_transfer"
+      ];
+
+      const AREA_META = [
+        { key: "csat", label: "CSAT / Resolution", short: "CSAT" },
+        { key: "accuracy", label: "Accuracy", short: "Accuracy" },
+        { key: "efficiency", label: "Efficiency", short: "Efficiency" },
+        { key: "ownership", label: "Ownership", short: "Ownership" },
+        { key: "communication", label: "Communication", short: "Comm." }
+      ];
+
+      const state = {
+        // Normalized flat list of ticket records:
+        // { week_start, agent, id, topic, scores: {csat, accuracy, efficiency, ownership, communication}, macro_pct, flags, policy_error, notes, better_answer }
+        records: [],
+        weights: { ...DEFAULT_WEIGHTS },
+        coachingDone: {}, // map of actionId -> true
+        selectedMonth: "", // "YYYY-MM"
+        selectedWeek: "ALL", // "ALL" or "YYYY-MM-DD"
+        selectedAgent: "ALL", // "ALL" or agent name
+        viewMode: "cards", // "cards" | "raw"
+        expandedAgents: {}, // map of agent -> boolean
+        sortCol: "score",
+        sortDir: "desc",
+        modalAgent: ""
+      };
+
+      /* =========================================================================
+         SAFE STORAGE HELPERS
+      ========================================================================= */
+      function loadFromStorage() {
+        try {
+          const rawRecords = localStorage.getItem(STORAGE_KEYS.RECORDS);
+          if (rawRecords) {
+            const parsed = JSON.parse(rawRecords);
+            if (Array.isArray(parsed)) {
+              state.records = parsed;
+            }
+          }
+        } catch (err) {
+          console.warn("Failed to read records from localStorage:", err);
+        }
+
+        try {
+          const rawWeights = localStorage.getItem(STORAGE_KEYS.WEIGHTS);
+          if (rawWeights) {
+            const parsedW = JSON.parse(rawWeights);
+            if (parsedW && typeof parsedW === "object") {
+              state.weights = {
+                accuracy: sanitizeWeight(parsedW.accuracy, DEFAULT_WEIGHTS.accuracy),
+                communication: sanitizeWeight(parsedW.communication, DEFAULT_WEIGHTS.communication),
+                ownership: sanitizeWeight(parsedW.ownership, DEFAULT_WEIGHTS.ownership),
+                csat: sanitizeWeight(parsedW.csat, DEFAULT_WEIGHTS.csat),
+                efficiency: sanitizeWeight(parsedW.efficiency, DEFAULT_WEIGHTS.efficiency)
+              };
+            }
+          }
+        } catch (err) {
+          console.warn("Failed to read weights from localStorage:", err);
+        }
+
+        try {
+          const rawDone = localStorage.getItem(STORAGE_KEYS.COACHING_DONE);
+          if (rawDone) {
+            const parsedD = JSON.parse(rawDone);
+            if (parsedD && typeof parsedD === "object") {
+              state.coachingDone = parsedD;
+            }
+          }
+        } catch (err) {
+          console.warn("Failed to read coaching state from localStorage:", err);
+        }
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(state.records));
+        } catch (err) {
+          console.warn("Failed to save records:", err);
+        }
+      }
+
+      function saveWeights() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.WEIGHTS, JSON.stringify(state.weights));
+        } catch (err) {
+          console.warn("Failed to save weights:", err);
+        }
+      }
+
+      function saveCoachingDone() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.COACHING_DONE, JSON.stringify(state.coachingDone));
+        } catch (err) {
+          console.warn("Failed to save coaching state:", err);
+        }
+      }
+
+      function sanitizeWeight(val, fallback) {
+        const num = Number(val);
+        if (!Number.isFinite(num) || num < 0) return fallback;
+        return Math.min(100, Math.round(num));
+      }
+
+      /* =========================================================================
+         DOM SAFETY & FORMATTING HELPERS
+      ========================================================================= */
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function formatMonthLabel(ym) {
+        if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "None";
+        const [y, m] = ym.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, 1));
+        return dt.toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC"
+        });
+      }
+
+      function formatWeekLabel(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "";
+        const [y, m, d] = isoDate.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        const formatted = dt.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC"
+        });
+        return "Week of " + formatted;
+      }
+
+      function formatShortDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "";
+        const [y, m, d] = isoDate.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC"
+        });
+      }
+
+      // Show scores to one decimal (stored with two decimals so averages match the tracker)
+      function fmtScore(v) {
+        return (Math.round(Number(v) * 10) / 10).toFixed(1);
+      }
+
+      function copyTextToClipboard(text, btnElement, originalLabel) {
+        const markCopied = () => {
+          if (!btnElement) return;
+          const prev = originalLabel || btnElement.textContent;
+          btnElement.textContent = "Copied!";
+          setTimeout(() => {
+            btnElement.textContent = prev;
+          }, 1600);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          if (onSuccess) onSuccess();
+        } catch (err) {
+          console.warn("Fallback copy failed:", err);
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =========================================================================
+         VALIDATION & IMPORT LOGIC
+      ========================================================================= */
+      function validateAndNormalizePayload(rawInput) {
+        let parsed;
+        try {
+          parsed = typeof rawInput === "string" ? JSON.parse(rawInput) : rawInput;
+        } catch (err) {
+          return { ok: false, error: "Invalid JSON syntax: " + err.message };
+        }
+
+        const batches = Array.isArray(parsed) ? parsed : [parsed];
+        if (batches.length === 0) {
+          return { ok: false, error: "JSON array is empty. Provide at least one review block." };
+        }
+
+        const normalizedTickets = [];
+
+        for (let i = 0; i < batches.length; i++) {
+          const item = batches[i];
+          const prefix = batches.length > 1 ? "Block #" + (i + 1) + ": " : "";
+
+          if (!item || typeof item !== "object") {
+            return { ok: false, error: prefix + "Expected an object with week_start, agent, and tickets." };
+          }
+
+          if (typeof item.week_start !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(item.week_start.trim())) {
+            return { ok: false, error: prefix + "week_start must be an ISO date string (YYYY-MM-DD)." };
+          }
+          const weekStart = item.week_start.trim();
+
+          if (typeof item.agent !== "string" || item.agent.trim().length === 0) {
+            return { ok: false, error: prefix + "agent must be a non-empty string." };
+          }
+          const agent = item.agent.trim();
+
+          if (!Array.isArray(item.tickets) || item.tickets.length === 0) {
+            return { ok: false, error: prefix + "tickets must be a non-empty array." };
+          }
+
+          for (let j = 0; j < item.tickets.length; j++) {
+            const t = item.tickets[j];
+            const tPrefix = prefix + "Ticket #" + (j + 1) + ": ";
+
+            if (!t || typeof t !== "object") {
+              return { ok: false, error: tPrefix + "Ticket entry must be an object." };
+            }
+
+            if (typeof t.id !== "string" || t.id.trim().length === 0) {
+              return { ok: false, error: tPrefix + "Missing or empty ticket id." };
+            }
+
+            if (typeof t.topic !== "string" || t.topic.trim().length === 0) {
+              return { ok: false, error: tPrefix + "Missing or empty topic." };
+            }
+
+            if (!t.scores || typeof t.scores !== "object") {
+              return { ok: false, error: tPrefix + "Missing scores object." };
+            }
+
+            const requiredAreas = ["csat", "accuracy", "efficiency", "ownership", "communication"];
+            const cleanScores = {};
+            for (const area of requiredAreas) {
+              const val = Number(t.scores[area]);
+              if (!Number.isFinite(val) || val < 1 || val > 5) {
+                return {
+                  ok: false,
+                  error: tPrefix + "scores." + area + " must be a number between 1 and 5."
+                };
+              }
+              // Two decimals so area averages from the tracker carry over exactly
+              cleanScores[area] = Math.round(val * 100) / 100;
+            }
+
+            let macroPct = 0;
+            if (t.macro_pct !== undefined && t.macro_pct !== null) {
+              const mp = Number(t.macro_pct);
+              if (!Number.isFinite(mp) || mp < 0 || mp > 100) {
+                return { ok: false, error: tPrefix + "macro_pct must be between 0 and 100." };
+              }
+              macroPct = Math.round(mp);
+            }
+
+            let flags = [];
+            if (t.flags !== undefined && t.flags !== null) {
+              if (!Array.isArray(t.flags)) {
+                return { ok: false, error: tPrefix + "flags must be an array of strings." };
+              }
+              for (const f of t.flags) {
+                if (typeof f !== "string" || !ALLOWED_FLAGS.includes(f)) {
+                  return {
+                    ok: false,
+                    error: tPrefix + "Invalid flag '" + String(f) + "'. Allowed: " + ALLOWED_FLAGS.join(", ")
+                  };
+                }
+                if (!flags.includes(f)) flags.push(f);
+              }
+            }
+
+            const policyError = Boolean(t.policy_error) || flags.includes("policy_error");
+            if (policyError && !flags.includes("policy_error")) {
+              flags.push("policy_error");
+            }
+
+            const notes = typeof t.notes === "string" ? t.notes.trim() : "";
+            const betterAnswer = typeof t.better_answer === "string" ? t.better_answer.trim() : "";
+
+            normalizedTickets.push({
+              week_start: weekStart,
+              agent: agent,
+              id: t.id.trim(),
+              topic: t.topic.trim(),
+              scores: cleanScores,
+              macro_pct: macroPct,
+              flags: flags,
+              policy_error: policyError,
+              notes: notes,
+              better_answer: betterAnswer
+            });
+          }
+        }
+
+        return { ok: true, tickets: normalizedTickets };
+      }
+
+      function mergeTickets(newTickets) {
+        const map = new Map();
+        for (const rec of state.records) {
+          const key = rec.agent.toLowerCase() + "::" + rec.week_start + "::" + rec.id.toLowerCase();
+          map.set(key, rec);
+        }
+        let added = 0;
+        let updated = 0;
+        for (const t of newTickets) {
+          const key = t.agent.toLowerCase() + "::" + t.week_start + "::" + t.id.toLowerCase();
+          if (map.has(key)) {
+            updated++;
+          } else {
+            added++;
+          }
+          map.set(key, t);
+        }
+        state.records = Array.from(map.values());
+        saveRecords();
+        return { added, updated };
+      }
+
+      /* =========================================================================
+         SCORING ENGINE
+      ========================================================================= */
+      // Efficiency cannot earn more than 3 when Accuracy is below 3 (fast but wrong is not good performance)
+      function getEffectiveEfficiency(ticket) {
+        if (ticket.scores.accuracy < 3) {
+          return Math.min(ticket.scores.efficiency, 3);
+        }
+        return ticket.scores.efficiency;
+      }
+
+      function computeMetricsForTickets(tickets, weightsObj) {
+        if (!tickets || tickets.length === 0) {
+          return null;
+        }
+
+        const sums = {
+          csat: 0,
+          accuracy: 0,
+          efficiency: 0,
+          ownership: 0,
+          communication: 0
+        };
+
+        const flagCounts = {};
+        for (const f of ALLOWED_FLAGS) flagCounts[f] = 0;
+
+        let policyErrorCount = 0;
+
+        const wTotal =
+          weightsObj.csat +
+          weightsObj.accuracy +
+          weightsObj.efficiency +
+          weightsObj.ownership +
+          weightsObj.communication;
+
+        let ticketScoreSum = 0;
+
+        for (const t of tickets) {
+          const eff = getEffectiveEfficiency(t);
+          sums.csat += t.scores.csat;
+          sums.accuracy += t.scores.accuracy;
+          sums.efficiency += eff;
+          sums.ownership += t.scores.ownership;
+          sums.communication += t.scores.communication;
+
+          if (t.policy_error) policyErrorCount++;
+          for (const f of t.flags || []) {
+            flagCounts[f] = (flagCounts[f] || 0) + 1;
+          }
+
+          // Per-ticket weighted score out of 100, capped when the ticket has a policy error
+          if (wTotal > 0) {
+            const weightedSum =
+              t.scores.csat * weightsObj.csat +
+              t.scores.accuracy * weightsObj.accuracy +
+              eff * weightsObj.efficiency +
+              t.scores.ownership * weightsObj.ownership +
+              t.scores.communication * weightsObj.communication;
+            let ticketScore = (weightedSum / (wTotal * 5)) * 100;
+            if (t.policy_error) ticketScore = Math.min(ticketScore, POLICY_ERROR_CAP);
+            ticketScoreSum += ticketScore;
+          }
+        }
+
+        const count = tickets.length;
+        const avgs = {
+          csat: sums.csat / count,
+          accuracy: sums.accuracy / count,
+          efficiency: sums.efficiency / count,
+          ownership: sums.ownership / count,
+          communication: sums.communication / count
+        };
+
+        const weightedScore = wTotal > 0 ? ticketScoreSum / count : 0;
+
+        return {
+          count,
+          avgs,
+          score: Math.round(weightedScore * 10) / 10,
+          flagCounts,
+          policyErrorCount,
+          totalFlags: Object.values(flagCounts).reduce((a, b) => a + b, 0)
+        };
+      }
+
+      // Bands match the QA tracker
+      function getRatingBand(score) {
+        if (score >= 90) {
+          return { label: "Outstanding", className: "band-excellent", color: "#34d399" };
+        }
+        if (score >= 80) {
+          return { label: "Strong", className: "band-solid", color: "#38bdf8" };
+        }
+        if (score >= 70) {
+          return { label: "Developing", className: "band-developing", color: "#fbbf24" };
+        }
+        if (score >= 60) {
+          return { label: "Needs improvement", className: "band-coaching", color: "#f59e0b" };
+        }
+        return { label: "Unsatisfactory", className: "band-priority", color: "#fb7185" };
+      }
+
+      function getAreaBarColor(val) {
+        if (val >= 4.2) return "#10b981";
+        if (val >= 3.5) return "#38bdf8";
+        if (val >= 3.0) return "#f59e0b";
+        return "#f43f5e";
+      }
+
+      /* =========================================================================
+         ANALYTICS: CONSISTENT PERFORMER & COACHING ACTIONS
+      ========================================================================= */
+      function getAgentWeeklyHistory(agentName) {
+        const agentTickets = state.records.filter((r) => r.agent === agentName);
+        const byWeek = new Map();
+        for (const t of agentTickets) {
+          if (!byWeek.has(t.week_start)) byWeek.set(t.week_start, []);
+          byWeek.get(t.week_start).push(t);
+        }
+        const weeks = Array.from(byWeek.keys()).sort(); // chronological ascending
+        return weeks.map((w) => {
+          const tList = byWeek.get(w);
+          const metrics = computeMetricsForTickets(tList, state.weights);
+          return {
+            week_start: w,
+            tickets: tList,
+            metrics
+          };
+        });
+      }
+
+      function isConsistentPerformer(agentName) {
+        const history = getAgentWeeklyHistory(agentName);
+        let streak = 0;
+        for (const entry of history) {
+          if (entry.metrics && entry.metrics.score >= 80 && entry.metrics.policyErrorCount === 0) {
+            streak++;
+            if (streak >= 3) return true;
+          } else {
+            streak = 0;
+          }
+        }
+        return false;
+      }
+
+      function computeCoachingActions() {
+        const agents = getAllAgents();
+        const actions = [];
+
+        const areaAdvice = {
+          csat: "Review tone and empathy openings; confirm player issue is fully resolved before closing.",
+          accuracy: "Double-check VIP, bonus, and cashier KB articles before replying; verify account logs first.",
+          efficiency: "Use concise structured steps and verify full resolution in a single reply to avoid back-and-forth.",
+          ownership: "Avoid premature escalations; check available Tier 1 tools and own follow-up until closure.",
+          communication: "Break replies into short 2-sentence paragraphs and replace robotic templates with natural phrasing."
+        };
+
+        for (const agent of agents) {
+          const history = getAgentWeeklyHistory(agent);
+
+          // Rule A: Area averages below 3.0 for 2 or more consecutive weeks
+          for (const area of AREA_META) {
+            let consecWeeks = [];
+            for (const h of history) {
+              if (h.metrics && h.metrics.avgs[area.key] < 3.0) {
+                consecWeeks.push(h.week_start);
+              } else {
+                if (consecWeeks.length >= 2) {
+                  const id = agent + "::area::" + area.key + "::" + consecWeeks[consecWeeks.length - 1];
+                  actions.push({
+                    id,
+                    agent,
+                    issue: area.label + " below 3.0 for " + consecWeeks.length + " consecutive weeks (" + consecWeeks.map(formatShortDate).join(", ") + ")",
+                    suggestion: areaAdvice[area.key],
+                    sortWeek: consecWeeks[consecWeeks.length - 1]
+                  });
+                }
+                consecWeeks = [];
+              }
+            }
+            if (consecWeeks.length >= 2) {
+              const id = agent + "::area::" + area.key + "::" + consecWeeks[consecWeeks.length - 1];
+              actions.push({
+                id,
+                agent,
+                issue: area.label + " below 3.0 for " + consecWeeks.length + " consecutive weeks (" + consecWeeks.map(formatShortDate).join(", ") + ")",
+                suggestion: areaAdvice[area.key],
+                sortWeek: consecWeeks[consecWeeks.length - 1]
+              });
+            }
+          }
+
+          // Rule B: wall_of_text or macro_heavy flags appear in 2 or more of an agent's tickets in a week
+          for (const h of history) {
+            if (!h.metrics) continue;
+            const wotCount = h.metrics.flagCounts.wall_of_text || 0;
+            const macroCount = h.metrics.flagCounts.macro_heavy || 0;
+
+            if (wotCount >= 2) {
+              const id = agent + "::flag::wall_of_text::" + h.week_start;
+              actions.push({
+                id,
+                agent,
+                issue: "Wall-of-text flagged on " + wotCount + "/" + h.metrics.count + " tickets (" + formatWeekLabel(h.week_start) + ")",
+                suggestion: "Coach on scannable formatting: use short bullet points, bold key numbers, and max 3 lines per paragraph.",
+                sortWeek: h.week_start
+              });
+            }
+
+            if (macroCount >= 2) {
+              const id = agent + "::flag::macro_heavy::" + h.week_start;
+              actions.push({
+                id,
+                agent,
+                issue: "Macro-heavy replies on " + macroCount + "/" + h.metrics.count + " tickets (" + formatWeekLabel(h.week_start) + ")",
+                suggestion: "Require personalized opening line referencing the player's specific transaction or game before inserting macro steps.",
+                sortWeek: h.week_start
+              });
+            }
+          }
+        }
+
+        // Sort newest week first, then agent name
+        actions.sort((a, b) => {
+          if (b.sortWeek !== a.sortWeek) return b.sortWeek.localeCompare(a.sortWeek);
+          return a.agent.localeCompare(b.agent);
+        });
+
+        return actions;
+      }
+
+      /* =========================================================================
+         DATA QUERIES & SELECTORS SYNC
+      ========================================================================= */
+      function getAvailableMonths() {
+        const set = new Set();
+        for (const r of state.records) {
+          if (r.week_start && r.week_start.length >= 7) {
+            set.add(r.week_start.slice(0, 7));
+          }
+        }
+        return Array.from(set).sort((a, b) => b.localeCompare(a)); // newest first
+      }
+
+      function getWeeksForMonth(ym) {
+        const set = new Set();
+        for (const r of state.records) {
+          if (r.week_start && r.week_start.startsWith(ym)) {
+            set.add(r.week_start);
+          }
+        }
+        return Array.from(set).sort((a, b) => b.localeCompare(a)); // newest first
+      }
+
+      function getAllWeeksSorted() {
+        const set = new Set();
+        for (const r of state.records) {
+          if (r.week_start) set.add(r.week_start);
+        }
+        return Array.from(set).sort((a, b) => a.localeCompare(b)); // oldest to newest
+      }
+
+      function getAllAgents() {
+        const set = new Set();
+        for (const r of state.records) {
+          if (r.agent) set.add(r.agent);
+        }
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+      }
+
+      function syncPeriodSelections(preferLatestMonth) {
+        const months = getAvailableMonths();
+        if (months.length === 0) {
+          state.selectedMonth = "";
+          state.selectedWeek = "ALL";
+          state.selectedAgent = "ALL";
+          return;
+        }
+
+        if (preferLatestMonth || !months.includes(state.selectedMonth)) {
+          state.selectedMonth = months[0];
+          state.selectedWeek = "ALL";
+        } else {
+          const weeks = getWeeksForMonth(state.selectedMonth);
+          if (state.selectedWeek !== "ALL" && !weeks.includes(state.selectedWeek)) {
+            state.selectedWeek = "ALL";
+          }
+        }
+
+        const agents = getAllAgents();
+        if (state.selectedAgent !== "ALL" && !agents.includes(state.selectedAgent)) {
+          state.selectedAgent = "ALL";
+        }
+      }
+
+      function getFilteredRecords() {
+        return state.records.filter((r) => {
+          if (state.selectedMonth && !r.week_start.startsWith(state.selectedMonth)) {
+            return false;
+          }
+          if (state.selectedWeek !== "ALL" && r.week_start !== state.selectedWeek) {
+            return false;
+          }
+          if (state.selectedAgent !== "ALL" && r.agent !== state.selectedAgent) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function getPeriodRecordsAllAgents() {
+        return state.records.filter((r) => {
+          if (state.selectedMonth && !r.week_start.startsWith(state.selectedMonth)) {
+            return false;
+          }
+          if (state.selectedWeek !== "ALL" && r.week_start !== state.selectedWeek) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      /* =========================================================================
+         RENDERING: STEP 01 CONTROLS
+      ========================================================================= */
+      function renderStep01Controls() {
+        const statsBadge = document.getElementById("storageStatsBadge");
+        const months = getAvailableMonths();
+        const agents = getAllAgents();
+        statsBadge.textContent =
+          state.records.length +
+          " ticket" +
+          (state.records.length === 1 ? "" : "s") +
+          " across " +
+          agents.length +
+          " agent" +
+          (agents.length === 1 ? "" : "s");
+
+        // Month Dropdown
+        const monthSelect = document.getElementById("monthSelect");
+        clearNode(monthSelect);
+        if (months.length === 0) {
+          const opt = el("option", "", "No months available");
+          opt.value = "";
+          monthSelect.appendChild(opt);
+          monthSelect.disabled = true;
+        } else {
+          monthSelect.disabled = false;
+          for (const m of months) {
+            const opt = el("option", "", formatMonthLabel(m));
+            opt.value = m;
+            if (m === state.selectedMonth) opt.selected = true;
+            monthSelect.appendChild(opt);
+          }
+        }
+
+        // Week Dropdown
+        const weekSelect = document.getElementById("weekSelect");
+        clearNode(weekSelect);
+        if (!state.selectedMonth) {
+          const opt = el("option", "", "No weeks available");
+          opt.value = "ALL";
+          weekSelect.appendChild(opt);
+          weekSelect.disabled = true;
+        } else {
+          weekSelect.disabled = false;
+          const allOpt = el("option", "", "All weeks (month rollup)");
+          allOpt.value = "ALL";
+          if (state.selectedWeek === "ALL") allOpt.selected = true;
+          weekSelect.appendChild(allOpt);
+
+          const weeks = getWeeksForMonth(state.selectedMonth);
+          for (const w of weeks) {
+            const opt = el("option", "", formatWeekLabel(w));
+            opt.value = w;
+            if (w === state.selectedWeek) opt.selected = true;
+            weekSelect.appendChild(opt);
+          }
+        }
+
+        // Agent Filter Chips
+        const chipsContainer = document.getElementById("agentChipsContainer");
+        clearNode(chipsContainer);
+
+        const periodRecords = getPeriodRecordsAllAgents();
+        const allChip = el("button", "chip" + (state.selectedAgent === "ALL" ? " active" : ""));
+        allChip.type = "button";
+        allChip.appendChild(el("span", "", "All Agents"));
+        allChip.appendChild(el("span", "chip-count", periodRecords.length));
+        allChip.addEventListener("click", () => {
+          state.selectedAgent = "ALL";
+          renderAll();
+        });
+        chipsContainer.appendChild(allChip);
+
+        for (const ag of agents) {
+          const count = periodRecords.filter((r) => r.agent === ag).length;
+          const chip = el("button", "chip" + (state.selectedAgent === ag ? " active" : ""));
+          chip.type = "button";
+          chip.appendChild(el("span", "", ag));
+          chip.appendChild(el("span", "chip-count", count));
+          chip.addEventListener("click", () => {
+            state.selectedAgent = ag;
+            renderAll();
+          });
+          chipsContainer.appendChild(chip);
+        }
+
+        // Scorecard Agent Dropdown in Step 03
+        const scSelect = document.getElementById("scorecardAgentSelect");
+        clearNode(scSelect);
+        if (agents.length === 0) {
+          const opt = el("option", "", "No agents");
+          opt.value = "";
+          scSelect.appendChild(opt);
+          scSelect.disabled = true;
+        } else {
+          scSelect.disabled = false;
+          if (!agents.includes(state.modalAgent)) {
+            state.modalAgent = agents[0];
+          }
+          for (const ag of agents) {
+            const opt = el("option", "", ag);
+            opt.value = ag;
+            if (ag === state.modalAgent) opt.selected = true;
+            scSelect.appendChild(opt);
+          }
+        }
+      }
+
+      /* =========================================================================
+         RENDERING: WEIGHTS BAR
+      ========================================================================= */
+      function renderWeightsStatus() {
+        document.getElementById("w_accuracy").value = state.weights.accuracy;
+        document.getElementById("w_communication").value = state.weights.communication;
+        document.getElementById("w_ownership").value = state.weights.ownership;
+        document.getElementById("w_csat").value = state.weights.csat;
+        document.getElementById("w_efficiency").value = state.weights.efficiency;
+
+        const total =
+          state.weights.accuracy +
+          state.weights.communication +
+          state.weights.ownership +
+          state.weights.csat +
+          state.weights.efficiency;
+
+        const sumBadge = document.getElementById("weightSumBadge");
+        const warnBanner = document.getElementById("weightWarningBanner");
+        const warnSumText = document.getElementById("weightWarningSum");
+
+        sumBadge.textContent = "Total: " + total + "%";
+        if (total === 100) {
+          sumBadge.className = "badge band-excellent";
+          warnBanner.classList.remove("visible");
+        } else {
+          sumBadge.className = "badge band-coaching";
+          warnSumText.textContent = String(total);
+          warnBanner.classList.add("visible");
+        }
+      }
+
+      /* =========================================================================
+         RENDERING: STEP 02 SCORING VIEW
+      ========================================================================= */
+      function renderStep02ScoringView() {
+        const container = document.getElementById("scoringViewContainer");
+        clearNode(container);
+
+        const filtered = getFilteredRecords();
+
+        if (state.records.length === 0) {
+          const empty = el("div", "empty-state");
+          empty.appendChild(el("h3", "", "No QA reviews loaded yet"));
+          empty.appendChild(
+            el("p", "", "Paste a QA JSON payload above or click 'Reload QA data' in the header to load the Nov 30 and Dec 7 weeks.")
+          );
+          container.appendChild(empty);
+          return;
+        }
+
+        if (filtered.length === 0) {
+          const empty = el("div", "empty-state");
+          empty.appendChild(el("h3", "", "No tickets match the current filter"));
+          empty.appendChild(
+            el("p", "", "Try switching the Agent filter back to 'All Agents' or selecting another week.")
+          );
+          container.appendChild(empty);
+          return;
+        }
+
+        // Raw JSON Mode
+        if (state.viewMode === "raw") {
+          const pre = el("pre", "raw-json-box");
+          pre.textContent = JSON.stringify(filtered, null, 2);
+          container.appendChild(pre);
+          return;
+        }
+
+        // Card View Mode: group filtered tickets by agent
+        const byAgent = new Map();
+        for (const t of filtered) {
+          if (!byAgent.has(t.agent)) byAgent.set(t.agent, []);
+          byAgent.get(t.agent).push(t);
+        }
+
+        const agentEntries = Array.from(byAgent.entries()).map(([agent, tickets]) => ({
+          agent,
+          tickets,
+          metrics: computeMetricsForTickets(tickets, state.weights)
+        }));
+
+        // Sort cards by score descending
+        agentEntries.sort((a, b) => b.metrics.score - a.metrics.score);
+
+        const grid = el("div", "agents-grid");
+
+        for (const entry of agentEntries) {
+          const { agent, tickets, metrics } = entry;
+          const band = getRatingBand(metrics.score);
+          const consistent = isConsistentPerformer(agent);
+
+          const card = el("article", "agent-card");
+
+          // Top row: Name + Badges | Big Score
+          const top = el("div", "agent-card-top");
+          const nameBlock = el("div", "agent-name-block");
+          nameBlock.appendChild(el("div", "agent-name", agent));
+
+          const badgesRow = el("div", "badges-row");
+          badgesRow.appendChild(el("span", "badge " + band.className, band.label));
+          if (consistent) {
+            badgesRow.appendChild(el("span", "badge badge-consistent", "Consistent Performer"));
+          }
+          nameBlock.appendChild(badgesRow);
+          top.appendChild(nameBlock);
+
+          const scoreBox = el("div", "score-box");
+          const bigScore = el("div", "big-score", metrics.score.toFixed(1));
+          bigScore.style.color = band.color;
+          scoreBox.appendChild(bigScore);
+          scoreBox.appendChild(
+            el("div", "ticket-sub", metrics.count + " ticket" + (metrics.count === 1 ? "" : "s"))
+          );
+          top.appendChild(scoreBox);
+          card.appendChild(top);
+
+          // 5 Area Bars
+          const barsWrap = el("div", "area-bars");
+          for (const area of AREA_META) {
+            const val = metrics.avgs[area.key];
+            const row = el("div", "area-row");
+            row.appendChild(el("span", "area-label", area.label));
+
+            const track = el("div", "bar-track");
+            const fill = el("div", "bar-fill");
+            fill.style.width = Math.min(100, Math.max(0, (val / 5) * 100)) + "%";
+            fill.style.backgroundColor = getAreaBarColor(val);
+            track.appendChild(fill);
+            row.appendChild(track);
+
+            row.appendChild(el("span", "area-val", val.toFixed(1)));
+            barsWrap.appendChild(row);
+          }
+          card.appendChild(barsWrap);
+
+          // Flag Counts Summary
+          const flagsRow = el("div", "flags-summary");
+          const activeFlags = ALLOWED_FLAGS.filter((f) => metrics.flagCounts[f] > 0);
+          if (activeFlags.length === 0) {
+            flagsRow.appendChild(el("span", "flag-pill clean", "No quality flags"));
+          } else {
+            for (const f of activeFlags) {
+              const pillClass = f === "policy_error" ? "flag-pill policy" : "flag-pill";
+              flagsRow.appendChild(el("span", pillClass, f + ": " + metrics.flagCounts[f]));
+            }
+          }
+          card.appendChild(flagsRow);
+
+          // Card Footer Buttons
+          const footer = el("div", "card-footer-actions");
+          const isOpen = Boolean(state.expandedAgents[agent]);
+          const toggleBtn = el(
+            "button",
+            "btn btn-sm",
+            isOpen ? "Hide tickets (" + tickets.length + ")" : "Inspect tickets (" + tickets.length + ")"
+          );
+          toggleBtn.type = "button";
+
+          const scorecardBtn = el("button", "btn btn-sm", "Scorecard");
+          scorecardBtn.type = "button";
+          scorecardBtn.addEventListener("click", () => {
+            openScorecardModal(agent);
+          });
+
+          footer.appendChild(toggleBtn);
+          footer.appendChild(scorecardBtn);
+          card.appendChild(footer);
+
+          // Expandable Tickets Drawer
+          const drawer = el("div", "tickets-drawer" + (isOpen ? " open" : ""));
+          const sortedTickets = [...tickets].sort((a, b) => {
+            if (b.week_start !== a.week_start) return b.week_start.localeCompare(a.week_start);
+            return a.id.localeCompare(b.id);
+          });
+
+          for (const t of sortedTickets) {
+            const tItem = el("div", "ticket-item");
+
+            const tHead = el("div", "ticket-head");
+            tHead.appendChild(el("span", "ticket-id-topic", t.id + " - " + t.topic));
+            tHead.appendChild(
+              el("span", "ticket-meta", formatShortDate(t.week_start) + " | Macro " + t.macro_pct + "%")
+            );
+            tItem.appendChild(tHead);
+
+            // 1-5 area scores strip
+            const sStrip = el("div", "ticket-scores-strip");
+            const effVal = getEffectiveEfficiency(t);
+            const effCapped = effVal < t.scores.efficiency;
+
+            sStrip.appendChild(el("span", "mini-score", "CSAT " + fmtScore(t.scores.csat) + "/5"));
+            sStrip.appendChild(el("span", "mini-score", "Acc " + fmtScore(t.scores.accuracy) + "/5"));
+            sStrip.appendChild(
+              el(
+                "span",
+                "mini-score",
+                "Eff " + fmtScore(effVal) + "/5" + (effCapped ? " (capped from " + fmtScore(t.scores.efficiency) + ")" : "")
+              )
+            );
+            sStrip.appendChild(el("span", "mini-score", "Own " + fmtScore(t.scores.ownership) + "/5"));
+            sStrip.appendChild(el("span", "mini-score", "Comm " + fmtScore(t.scores.communication) + "/5"));
+            tItem.appendChild(sStrip);
+
+            // Ticket flags
+            if (t.flags && t.flags.length > 0) {
+              const tFlags = el("div", "flags-summary");
+              for (const fl of t.flags) {
+                tFlags.appendChild(
+                  el("span", fl === "policy_error" ? "flag-pill policy" : "flag-pill", fl)
+                );
+              }
+              tItem.appendChild(tFlags);
+            }
+
+            if (t.notes) {
+              const noteEl = el("div", "ticket-notes");
+              const strong = el("strong", "", "Reviewer notes: ");
+              strong.style.color = "var(--text-primary)";
+              noteEl.appendChild(strong);
+              noteEl.appendChild(document.createTextNode(t.notes));
+              tItem.appendChild(noteEl);
+            }
+
+            if (t.better_answer) {
+              const baBox = el("div", "better-answer-box");
+              baBox.appendChild(el("div", "better-answer-label", "What a better answer looks like"));
+              baBox.appendChild(el("div", "", t.better_answer));
+              tItem.appendChild(baBox);
+            }
+
+            drawer.appendChild(tItem);
+          }
+
+          toggleBtn.addEventListener("click", () => {
+            state.expandedAgents[agent] = !state.expandedAgents[agent];
+            drawer.classList.toggle("open", state.expandedAgents[agent]);
+            toggleBtn.textContent = state.expandedAgents[agent]
+              ? "Hide tickets (" + tickets.length + ")"
+              : "Inspect tickets (" + tickets.length + ")";
+          });
+
+          card.appendChild(drawer);
+          grid.appendChild(card);
+        }
+
+        container.appendChild(grid);
+      }
+
+      /* =========================================================================
+         RENDERING: STEP 03 REPORTS, LEADERBOARD, ROLLUP & COACHING
+      ========================================================================= */
+      function renderStep03Reports() {
+        const container = document.getElementById("reportsContainer");
+        clearNode(container);
+
+        if (state.records.length === 0) {
+          const empty = el("div", "empty-state");
+          empty.appendChild(el("h3", "", "Reports and coaching insights will appear here"));
+          empty.appendChild(
+            el("p", "", "Import weekly QA JSON records or reload the QA data to view leaderboards, weekly reports, month rollups, and coaching actions.")
+          );
+          container.appendChild(empty);
+          return;
+        }
+
+        const periodTickets = getFilteredRecords();
+
+        // 1. PERIOD REPORT (Single Week vs All Weeks Month Rollup)
+        if (state.selectedWeek !== "ALL") {
+          container.appendChild(buildWeeklyReportPanel(state.selectedWeek, periodTickets));
+        } else {
+          container.appendChild(buildMonthlyRollupPanel(state.selectedMonth));
+        }
+
+        // 2. SORTABLE TEAM LEADERBOARD
+        container.appendChild(buildLeaderboardPanel(periodTickets));
+
+        // 3. COACHING ACTIONS
+        container.appendChild(buildCoachingActionsPanel());
+      }
+
+      function buildWeeklyReportPanel(weekIso, tickets) {
+        const panel = el("div", "sub-panel");
+        const header = el("div", "sub-panel-header");
+        header.appendChild(
+          el("div", "sub-panel-title", "Weekly QA Report: " + formatWeekLabel(weekIso))
+        );
+
+        const copyBtn = el("button", "btn btn-primary btn-sm", "Copy report");
+        copyBtn.type = "button";
+        header.appendChild(copyBtn);
+        panel.appendChild(header);
+
+        if (tickets.length === 0) {
+          panel.appendChild(el("p", "ticket-notes", "No tickets found for this selection."));
+          return panel;
+        }
+
+        // Group by agent for this week
+        const byAgent = new Map();
+        for (const t of tickets) {
+          if (!byAgent.has(t.agent)) byAgent.set(t.agent, []);
+          byAgent.get(t.agent).push(t);
+        }
+
+        const agentRows = Array.from(byAgent.entries()).map(([agent, tList]) => ({
+          agent,
+          tickets: tList,
+          metrics: computeMetricsForTickets(tList, state.weights)
+        }));
+        agentRows.sort((a, b) => b.metrics.score - a.metrics.score);
+
+        // Team Average
+        const teamAvg =
+          agentRows.reduce((acc, r) => acc + r.metrics.score, 0) / agentRows.length;
+
+        // Top Performer
+        const topPerformer = agentRows[0];
+
+        // Biggest Improvement vs previous chronological week
+        const allWeeks = getAllWeeksSorted();
+        const wIdx = allWeeks.indexOf(weekIso);
+        const prevWeek = wIdx > 0 ? allWeeks[wIdx - 1] : null;
+        let bestDelta = null;
+        if (prevWeek) {
+          for (const row of agentRows) {
+            const prevTickets = state.records.filter(
+              (r) => r.agent === row.agent && r.week_start === prevWeek
+            );
+            if (prevTickets.length > 0) {
+              const prevScore = computeMetricsForTickets(prevTickets, state.weights).score;
+              const delta = Math.round((row.metrics.score - prevScore) * 10) / 10;
+              if (!bestDelta || delta > bestDelta.delta) {
+                bestDelta = { agent: row.agent, delta, prevScore, currScore: row.metrics.score };
+              }
+            }
+          }
+        }
+
+        // Most Common Issue (flag count, fallback to lowest scoring area)
+        const flagTotals = {};
+        for (const f of ALLOWED_FLAGS) flagTotals[f] = 0;
+        for (const t of tickets) {
+          for (const f of t.flags || []) flagTotals[f] = (flagTotals[f] || 0) + 1;
+        }
+        let topFlag = null;
+        for (const f of ALLOWED_FLAGS) {
+          if (flagTotals[f] > 0 && (!topFlag || flagTotals[f] > topFlag.count)) {
+            topFlag = { flag: f, count: flagTotals[f] };
+          }
+        }
+        let commonIssueTitle = "None";
+        let commonIssueSub = "Zero flags logged";
+        if (topFlag) {
+          commonIssueTitle = topFlag.flag;
+          commonIssueSub = topFlag.count + " of " + tickets.length + " tickets flagged";
+        } else {
+          const overallMetrics = computeMetricsForTickets(tickets, state.weights);
+          let lowestArea = AREA_META[0];
+          for (const a of AREA_META) {
+            if (overallMetrics.avgs[a.key] < overallMetrics.avgs[lowestArea.key]) {
+              lowestArea = a;
+            }
+          }
+          commonIssueTitle = lowestArea.label;
+          commonIssueSub = "Lowest area avg (" + overallMetrics.avgs[lowestArea.key].toFixed(2) + "/5)";
+        }
+
+        // KPI Strip
+        const kpiGrid = el("div", "kpi-grid");
+
+        const kpi1 = el("div", "kpi-card");
+        kpi1.appendChild(el("div", "kpi-label", "Team Average"));
+        kpi1.appendChild(el("div", "kpi-value", teamAvg.toFixed(1) + " / 100"));
+        kpi1.appendChild(el("div", "kpi-sub", getRatingBand(teamAvg).label));
+        kpiGrid.appendChild(kpi1);
+
+        const kpi2 = el("div", "kpi-card");
+        kpi2.appendChild(el("div", "kpi-label", "Top Performer"));
+        kpi2.appendChild(el("div", "kpi-value", topPerformer.agent));
+        kpi2.appendChild(
+          el("div", "kpi-sub", topPerformer.metrics.score.toFixed(1) + " pts (" + topPerformer.metrics.count + " tickets)")
+        );
+        kpiGrid.appendChild(kpi2);
+
+        const kpi3 = el("div", "kpi-card");
+        kpi3.appendChild(el("div", "kpi-label", "Biggest Improvement"));
+        if (bestDelta) {
+          const sign = bestDelta.delta >= 0 ? "+" : "";
+          kpi3.appendChild(el("div", "kpi-value", bestDelta.agent + " (" + sign + bestDelta.delta.toFixed(1) + ")"));
+          kpi3.appendChild(el("div", "kpi-sub", "vs " + formatShortDate(prevWeek)));
+        } else {
+          kpi3.appendChild(el("div", "kpi-value", "N/A"));
+          kpi3.appendChild(el("div", "kpi-sub", "No prior week data"));
+        }
+        kpiGrid.appendChild(kpi3);
+
+        const kpi4 = el("div", "kpi-card");
+        kpi4.appendChild(el("div", "kpi-label", "Most Common Issue"));
+        kpi4.appendChild(el("div", "kpi-value", commonIssueTitle));
+        kpi4.appendChild(el("div", "kpi-sub", commonIssueSub));
+        kpiGrid.appendChild(kpi4);
+
+        panel.appendChild(kpiGrid);
+
+        // Per-agent one-line summaries
+        const summaryHeading = el("div", "field-label", "Agent Summaries");
+        summaryHeading.style.marginTop = "8px";
+        panel.appendChild(summaryHeading);
+
+        const list = el("div", "summary-list");
+        const slackLines = [
+          "CHIPS.GG QA REPORT | " + formatWeekLabel(weekIso),
+          "Team Average: " + teamAvg.toFixed(1) + "/100 (" + getRatingBand(teamAvg).label + ")",
+          "Top Performer: " + topPerformer.agent + " (" + topPerformer.metrics.score.toFixed(1) + ")",
+          "Biggest Improvement: " +
+            (bestDelta
+              ? bestDelta.agent + " (" + (bestDelta.delta >= 0 ? "+" : "") + bestDelta.delta.toFixed(1) + " vs " + formatShortDate(prevWeek) + ")"
+              : "N/A"),
+          "Most Common Issue: " + commonIssueTitle + " (" + commonIssueSub + ")",
+          "",
+          "AGENT SUMMARIES:"
+        ];
+
+        for (const row of agentRows) {
+          const band = getRatingBand(row.metrics.score);
+          let weakArea = AREA_META[0];
+          for (const a of AREA_META) {
+            if (row.metrics.avgs[a.key] < row.metrics.avgs[weakArea.key]) {
+              weakArea = a;
+            }
+          }
+          const flagList = ALLOWED_FLAGS.filter((f) => row.metrics.flagCounts[f] > 0).map(
+            (f) => f + " x" + row.metrics.flagCounts[f]
+          );
+          const flagText = flagList.length > 0 ? "Flags: " + flagList.join(", ") : "Clean (0 flags)";
+          const summaryStr =
+            row.metrics.score.toFixed(1) +
+            "/100 (" +
+            band.label +
+            ") | Focus: " +
+            weakArea.short +
+            " (" +
+            row.metrics.avgs[weakArea.key].toFixed(1) +
+            "/5) | " +
+            flagText;
+
+          const sRow = el("div", "summary-row");
+          const left = el("div");
+          const agStrong = el("strong", "", row.agent + ": ");
+          agStrong.style.color = "var(--text-primary)";
+          left.appendChild(agStrong);
+          left.appendChild(document.createTextNode(summaryStr));
+          sRow.appendChild(left);
+          list.appendChild(sRow);
+
+          slackLines.push("- " + row.agent + ": " + summaryStr);
+        }
+        panel.appendChild(list);
+
+        // Flagged Tickets List
+        const flaggedTickets = tickets.filter((t) => t.flags && t.flags.length > 0);
+        const flaggedHeading = el("div", "field-label", "Flagged Tickets (" + flaggedTickets.length + ")");
+        flaggedHeading.style.marginTop = "14px";
+        panel.appendChild(flaggedHeading);
+
+        slackLines.push("", "FLAGGED TICKETS (" + flaggedTickets.length + "):");
+
+        if (flaggedTickets.length === 0) {
+          panel.appendChild(el("p", "ticket-notes", "No flagged tickets in this week."));
+          slackLines.push("- None");
+        } else {
+          const fList = el("div", "summary-list");
+          for (const ft of flaggedTickets) {
+            const fRow = el("div", "summary-row");
+            const desc =
+              ft.agent +
+              " | " +
+              ft.id +
+              " (" +
+              ft.topic +
+              ") | Flags: " +
+              ft.flags.join(", ") +
+              (ft.notes ? " | Note: " + ft.notes : "");
+            fRow.appendChild(el("span", "", desc));
+            fList.appendChild(fRow);
+            slackLines.push("- " + desc);
+          }
+          panel.appendChild(fList);
+        }
+
+        copyBtn.addEventListener("click", () => {
+          copyTextToClipboard(slackLines.join("\n"), copyBtn, "Copy report");
+        });
+
+        return panel;
+      }
+
+      function buildMonthlyRollupPanel(ym) {
+        const panel = el("div", "sub-panel");
+        const header = el("div", "sub-panel-header");
+        header.appendChild(
+          el("div", "sub-panel-title", "Monthly Rollup: " + formatMonthLabel(ym))
+        );
+
+        const copyBtn = el("button", "btn btn-primary btn-sm", "Copy rollup");
+        copyBtn.type = "button";
+        header.appendChild(copyBtn);
+        panel.appendChild(header);
+
+        const monthWeeks = getWeeksForMonth(ym).sort((a, b) => a.localeCompare(b)); // chronological left-to-right
+        const allMonths = getAvailableMonths(); // newest first
+        const mIdx = allMonths.indexOf(ym);
+        const prevMonth = mIdx >= 0 && mIdx + 1 < allMonths.length ? allMonths[mIdx + 1] : null;
+
+        const agents =
+          state.selectedAgent === "ALL"
+            ? getAllAgents().filter((ag) =>
+                state.records.some((r) => r.agent === ag && r.week_start.startsWith(ym))
+              )
+            : [state.selectedAgent];
+
+        if (agents.length === 0 || monthWeeks.length === 0) {
+          panel.appendChild(el("p", "ticket-notes", "No data available for this month."));
+          return panel;
+        }
+
+        const scrollBox = el("div", "table-scroll-container");
+        const table = el("table", "data-table");
+
+        const thead = el("thead");
+        const trHead = el("tr");
+        trHead.appendChild(el("th", "", "Agent"));
+        for (const w of monthWeeks) {
+          trHead.appendChild(el("th", "", formatShortDate(w)));
+        }
+        trHead.appendChild(el("th", "", "Month Avg"));
+        trHead.appendChild(el("th", "", "vs Prev Month"));
+        trHead.appendChild(el("th", "", "Weakest Area"));
+        thead.appendChild(trHead);
+        table.appendChild(thead);
+
+        const tbody = el("tbody");
+        const slackLines = ["CHIPS.GG MONTHLY QA ROLLUP | " + formatMonthLabel(ym), ""];
+
+        for (const agent of agents) {
+          const tr = el("tr");
+          const nameCell = el("td");
+          const strongName = el("strong", "", agent);
+          if (isConsistentPerformer(agent)) {
+            strongName.textContent = agent + " [Consistent]";
+          }
+          nameCell.appendChild(strongName);
+          tr.appendChild(nameCell);
+
+          const weekScoreTexts = [];
+          for (const w of monthWeeks) {
+            const wTickets = state.records.filter(
+              (r) => r.agent === agent && r.week_start === w
+            );
+            const td = el("td", "mono-num");
+            if (wTickets.length > 0) {
+              const sc = computeMetricsForTickets(wTickets, state.weights).score;
+              td.textContent = sc.toFixed(1);
+              td.style.color = getRatingBand(sc).color;
+              weekScoreTexts.push(formatShortDate(w) + ": " + sc.toFixed(1));
+            } else {
+              td.textContent = "N/A";
+              td.style.color = "var(--text-muted)";
+              weekScoreTexts.push(formatShortDate(w) + ": N/A");
+            }
+            tr.appendChild(td);
+          }
+
+          const mTickets = state.records.filter(
+            (r) => r.agent === agent && r.week_start.startsWith(ym)
+          );
+          const mMetrics = computeMetricsForTickets(mTickets, state.weights);
+          const mAvg = mMetrics ? mMetrics.score : 0;
+
+          const avgTd = el("td", "mono-num", mAvg.toFixed(1));
+          avgTd.style.color = getRatingBand(mAvg).color;
+          tr.appendChild(avgTd);
+
+          // Trend vs Previous Month
+          const trendTd = el("td", "mono-num");
+          let trendText = "N/A";
+          if (prevMonth) {
+            const pmTickets = state.records.filter(
+              (r) => r.agent === agent && r.week_start.startsWith(prevMonth)
+            );
+            if (pmTickets.length > 0) {
+              const pmAvg = computeMetricsForTickets(pmTickets, state.weights).score;
+              const diff = Math.round((mAvg - pmAvg) * 10) / 10;
+              if (diff > 0.2) {
+                trendText = "UP +" + diff.toFixed(1);
+                trendTd.style.color = "#34d399";
+              } else if (diff < -0.2) {
+                trendText = "DOWN " + diff.toFixed(1);
+                trendTd.style.color = "#fb7185";
+              } else {
+                trendText = "FLAT 0.0";
+                trendTd.style.color = "var(--text-secondary)";
+              }
+            }
+          }
+          trendTd.textContent = trendText;
+          tr.appendChild(trendTd);
+
+          // Weakest Area
+          let weakArea = AREA_META[0];
+          if (mMetrics) {
+            for (const a of AREA_META) {
+              if (mMetrics.avgs[a.key] < mMetrics.avgs[weakArea.key]) {
+                weakArea = a;
+              }
+            }
+          }
+          const weakText = mMetrics
+            ? weakArea.short + " (" + mMetrics.avgs[weakArea.key].toFixed(1) + "/5)"
+            : "N/A";
+          tr.appendChild(el("td", "", weakText));
+
+          tbody.appendChild(tr);
+
+          slackLines.push(
+            "- " +
+              agent +
+              ": Avg " +
+              mAvg.toFixed(1) +
+              " (" +
+              trendText +
+              ") | " +
+              weekScoreTexts.join(", ") +
+              " | Weakest: " +
+              weakText
+          );
+        }
+
+        table.appendChild(tbody);
+        scrollBox.appendChild(table);
+        panel.appendChild(scrollBox);
+
+        copyBtn.addEventListener("click", () => {
+          copyTextToClipboard(slackLines.join("\n"), copyBtn, "Copy rollup");
+        });
+
+        return panel;
+      }
+
+      function buildLeaderboardPanel(tickets) {
+        const panel = el("div", "sub-panel");
+        const header = el("div", "sub-panel-header");
+        const periodLabel =
+          state.selectedWeek === "ALL"
+            ? formatMonthLabel(state.selectedMonth)
+            : formatWeekLabel(state.selectedWeek);
+        header.appendChild(el("div", "sub-panel-title", "Team Leaderboard (" + periodLabel + ")"));
+        header.appendChild(el("span", "ticket-meta", "Click column headers to sort"));
+        panel.appendChild(header);
+
+        if (tickets.length === 0) {
+          panel.appendChild(el("p", "ticket-notes", "No tickets in selected period."));
+          return panel;
+        }
+
+        const byAgent = new Map();
+        for (const t of tickets) {
+          if (!byAgent.has(t.agent)) byAgent.set(t.agent, []);
+          byAgent.get(t.agent).push(t);
+        }
+
+        const rows = Array.from(byAgent.entries()).map(([agent, tList]) => {
+          const m = computeMetricsForTickets(tList, state.weights);
+          return {
+            agent,
+            score: m.score,
+            tickets: m.count,
+            accuracy: m.avgs.accuracy,
+            communication: m.avgs.communication,
+            ownership: m.avgs.ownership,
+            csat: m.avgs.csat,
+            efficiency: m.avgs.efficiency,
+            flags: m.totalFlags,
+            consistent: isConsistentPerformer(agent)
+          };
+        });
+
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        rows.sort((a, b) => {
+          if (state.sortCol === "agent") {
+            return a.agent.localeCompare(b.agent) * dir;
+          }
+          return (a[state.sortCol] - b[state.sortCol]) * dir;
+        });
+
+        const columns = [
+          { key: "rank", label: "#", sortable: false },
+          { key: "agent", label: "Agent", sortable: true },
+          { key: "score", label: "Score", sortable: true },
+          { key: "tickets", label: "Tickets", sortable: true },
+          { key: "accuracy", label: "Acc", sortable: true },
+          { key: "communication", label: "Comm", sortable: true },
+          { key: "ownership", label: "Own", sortable: true },
+          { key: "csat", label: "CSAT", sortable: true },
+          { key: "efficiency", label: "Eff", sortable: true },
+          { key: "flags", label: "Flags", sortable: true }
+        ];
+
+        const scrollBox = el("div", "table-scroll-container");
+        const table = el("table", "data-table");
+        const thead = el("thead");
+        const trHead = el("tr");
+
+        for (const col of columns) {
+          const th = el("th", col.sortable ? "sortable" : "");
+          let labelText = col.label;
+          if (col.sortable && state.sortCol === col.key) {
+            labelText += state.sortDir === "asc" ? " (ASC)" : " (DESC)";
+          }
+          th.textContent = labelText;
+          if (col.sortable) {
+            th.addEventListener("click", () => {
+              if (state.sortCol === col.key) {
+                state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+              } else {
+                state.sortCol = col.key;
+                state.sortDir = col.key === "agent" ? "asc" : "desc";
+              }
+              renderStep03Reports();
+            });
+          }
+          trHead.appendChild(th);
+        }
+        thead.appendChild(trHead);
+        table.appendChild(thead);
+
+        const tbody = el("tbody");
+        rows.forEach((r, idx) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", "mono-num", String(idx + 1)));
+
+          const agTd = el("td");
+          agTd.appendChild(el("strong", "", r.agent));
+          if (r.consistent) {
+            const b = el("span", "badge badge-consistent", "Consistent Performer");
+            b.style.marginLeft = "8px";
+            agTd.appendChild(b);
+          }
+          tr.appendChild(agTd);
+
+          const scTd = el("td", "mono-num", r.score.toFixed(1));
+          scTd.style.color = getRatingBand(r.score).color;
+          tr.appendChild(scTd);
+
+          tr.appendChild(el("td", "mono-num", String(r.tickets)));
+          tr.appendChild(el("td", "mono-num", r.accuracy.toFixed(1)));
+          tr.appendChild(el("td", "mono-num", r.communication.toFixed(1)));
+          tr.appendChild(el("td", "mono-num", r.ownership.toFixed(1)));
+          tr.appendChild(el("td", "mono-num", r.csat.toFixed(1)));
+          tr.appendChild(el("td", "mono-num", r.efficiency.toFixed(1)));
+          tr.appendChild(el("td", "mono-num", String(r.flags)));
+
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        scrollBox.appendChild(table);
+        panel.appendChild(scrollBox);
+        return panel;
+      }
+
+      function buildCoachingActionsPanel() {
+        const panel = el("div", "sub-panel");
+        const header = el("div", "sub-panel-header");
+
+        let actions = computeCoachingActions();
+        if (state.selectedAgent !== "ALL") {
+          actions = actions.filter((a) => a.agent === state.selectedAgent);
+        }
+
+        const openCount = actions.filter((a) => !state.coachingDone[a.id]).length;
+        header.appendChild(
+          el("div", "sub-panel-title", "Coaching Actions (" + openCount + " open / " + actions.length + " total)")
+        );
+        header.appendChild(
+          el("span", "ticket-meta", "Auto-triggered on 2+ wks < 3.0 or 2+ wall-of-text/macro flags in a week")
+        );
+        panel.appendChild(header);
+
+        if (actions.length === 0) {
+          panel.appendChild(
+            el("p", "ticket-notes", "No automated coaching triggers detected for the current filter.")
+          );
+          return panel;
+        }
+
+        const grid = el("div", "coaching-grid");
+        for (const act of actions) {
+          const isDone = Boolean(state.coachingDone[act.id]);
+          const card = el("div", "coaching-card" + (isDone ? " done" : ""));
+
+          const top = el("div", "coaching-top");
+          top.appendChild(el("span", "coaching-agent", act.agent));
+
+          const doneBtn = el("button", "chip" + (isDone ? " active" : ""), isDone ? "Done" : "Mark done");
+          doneBtn.type = "button";
+          doneBtn.addEventListener("click", () => {
+            if (state.coachingDone[act.id]) {
+              delete state.coachingDone[act.id];
+            } else {
+              state.coachingDone[act.id] = true;
+            }
+            saveCoachingDone();
+            renderStep03Reports();
+          });
+          top.appendChild(doneBtn);
+          card.appendChild(top);
+
+          card.appendChild(el("div", "coaching-issue", act.issue));
+          card.appendChild(el("div", "coaching-suggestion", act.suggestion));
+
+          grid.appendChild(card);
+        }
+
+        panel.appendChild(grid);
+        return panel;
+      }
+
+      /* =========================================================================
+         AGENT SCORECARD MODAL (WITH INLINE SVG TREND CHART)
+      ========================================================================= */
+      function openScorecardModal(agentName) {
+        if (!agentName) return;
+        state.modalAgent = agentName;
+        const scSelect = document.getElementById("scorecardAgentSelect");
+        if (scSelect) scSelect.value = agentName;
+
+        const modal = document.getElementById("scorecardModal");
+        const titleEl = document.getElementById("modalAgentTitle");
+        const badgesEl = document.getElementById("modalAgentBadges");
+        const bodyEl = document.getElementById("scorecardModalBody");
+
+        clearNode(badgesEl);
+        clearNode(bodyEl);
+
+        titleEl.textContent = "Agent Scorecard: " + agentName;
+
+        const allAgentTickets = state.records.filter((r) => r.agent === agentName);
+        if (allAgentTickets.length === 0) {
+          bodyEl.appendChild(el("p", "ticket-notes", "No tickets found for " + agentName + "."));
+          modal.classList.add("open");
+          return;
+        }
+
+        const overallMetrics = computeMetricsForTickets(allAgentTickets, state.weights);
+        const band = getRatingBand(overallMetrics.score);
+        badgesEl.appendChild(el("span", "badge " + band.className, band.label + " (" + overallMetrics.score.toFixed(1) + ")"));
+        if (isConsistentPerformer(agentName)) {
+          badgesEl.appendChild(el("span", "badge badge-consistent", "Consistent Performer"));
+        }
+
+        const history = getAgentWeeklyHistory(agentName);
+
+        // SVG Trend Chart
+        const chartBox = el("div", "chart-container");
+        chartBox.appendChild(el("div", "field-label", "Weekly QA Score Trend"));
+        chartBox.appendChild(buildScoreTrendSvg(history));
+        bodyEl.appendChild(chartBox);
+
+        // Strengths & Weaknesses
+        const sortedAreas = [...AREA_META].sort(
+          (a, b) => overallMetrics.avgs[b.key] - overallMetrics.avgs[a.key]
+        );
+        const strengths = sortedAreas.slice(0, 2);
+        const weaknesses = sortedAreas.slice(-2).reverse();
+
+        const swGrid = el("div", "sw-grid");
+
+        const sBox = el("div", "sw-box");
+        const sTitle = el("div", "sw-title", "Top Strengths");
+        sTitle.style.color = "var(--accent-emerald-bright)";
+        sBox.appendChild(sTitle);
+        for (const s of strengths) {
+          sBox.appendChild(
+            el("div", "ticket-notes", s.label + ": " + overallMetrics.avgs[s.key].toFixed(2) + " / 5.0")
+          );
+        }
+        swGrid.appendChild(sBox);
+
+        const wBox = el("div", "sw-box");
+        const wTitle = el("div", "sw-title", "Focus Areas & Recurring Flags");
+        wTitle.style.color = "var(--accent-amber)";
+        wBox.appendChild(wTitle);
+        for (const w of weaknesses) {
+          wBox.appendChild(
+            el("div", "ticket-notes", w.label + ": " + overallMetrics.avgs[w.key].toFixed(2) + " / 5.0")
+          );
+        }
+        const activeFlags = ALLOWED_FLAGS.filter((f) => overallMetrics.flagCounts[f] > 0);
+        if (activeFlags.length > 0) {
+          wBox.appendChild(
+            el(
+              "div",
+              "ticket-notes",
+              "Flags: " + activeFlags.map((f) => f + " (" + overallMetrics.flagCounts[f] + ")").join(", ")
+            )
+          );
+        }
+        swGrid.appendChild(wBox);
+
+        bodyEl.appendChild(swGrid);
+
+        // Full Ticket List
+        bodyEl.appendChild(el("div", "field-label", "Reviewed Tickets (" + allAgentTickets.length + ")"));
+        const tListWrap = el("div", "summary-list");
+        const orderedTickets = [...allAgentTickets].sort((a, b) => {
+          if (b.week_start !== a.week_start) return b.week_start.localeCompare(a.week_start);
+          return a.id.localeCompare(b.id);
+        });
+
+        for (const t of orderedTickets) {
+          const item = el("div", "ticket-item");
+          const head = el("div", "ticket-head");
+          head.appendChild(el("span", "ticket-id-topic", formatShortDate(t.week_start) + " | " + t.id + " - " + t.topic));
+          head.appendChild(el("span", "ticket-meta", "Macro " + t.macro_pct + "%"));
+          item.appendChild(head);
+
+          const sStrip = el("div", "ticket-scores-strip");
+          sStrip.appendChild(el("span", "mini-score", "CSAT " + fmtScore(t.scores.csat)));
+          sStrip.appendChild(el("span", "mini-score", "Acc " + fmtScore(t.scores.accuracy)));
+          sStrip.appendChild(el("span", "mini-score", "Eff " + fmtScore(getEffectiveEfficiency(t))));
+          sStrip.appendChild(el("span", "mini-score", "Own " + fmtScore(t.scores.ownership)));
+          sStrip.appendChild(el("span", "mini-score", "Comm " + fmtScore(t.scores.communication)));
+          item.appendChild(sStrip);
+
+          if (t.notes) {
+            item.appendChild(el("div", "ticket-notes", "Notes: " + t.notes));
+          }
+          if (t.better_answer) {
+            const ba = el("div", "better-answer-box");
+            ba.appendChild(el("div", "better-answer-label", "What a better answer looks like"));
+            ba.appendChild(el("div", "", t.better_answer));
+            item.appendChild(ba);
+          }
+          tListWrap.appendChild(item);
+        }
+        bodyEl.appendChild(tListWrap);
+
+        // Wire Copy Scorecard button
+        const copyScBtn = document.getElementById("btnCopyScorecard");
+        copyScBtn.onclick = () => {
+          const lines = [
+            "CHIPS.GG AGENT SCORECARD | " + agentName,
+            "Overall Score: " + overallMetrics.score.toFixed(1) + "/100 (" + band.label + ")",
+            "Consistent Performer: " + (isConsistentPerformer(agentName) ? "Yes" : "No"),
+            "Tickets Reviewed: " + allAgentTickets.length,
+            "",
+            "WEEKLY TREND:",
+            ...history.map(
+              (h) =>
+                "- " +
+                formatWeekLabel(h.week_start) +
+                ": " +
+                h.metrics.score.toFixed(1) +
+                "/100 (" +
+                h.metrics.count +
+                " tickets)"
+            ),
+            "",
+            "STRENGTHS: " +
+              strengths.map((s) => s.label + " (" + overallMetrics.avgs[s.key].toFixed(1) + "/5)").join(", "),
+            "FOCUS AREAS: " +
+              weaknesses.map((w) => w.label + " (" + overallMetrics.avgs[w.key].toFixed(1) + "/5)").join(", "),
+            "",
+            "TICKETS:",
+            ...orderedTickets.map(
+              (t) =>
+                "- [" +
+                t.week_start +
+                "] " +
+                t.id +
+                " (" +
+                t.topic +
+                "): Acc " +
+                fmtScore(t.scores.accuracy) +
+                ", Comm " +
+                fmtScore(t.scores.communication) +
+                ", Own " +
+                fmtScore(t.scores.ownership) +
+                ", CSAT " +
+                fmtScore(t.scores.csat) +
+                ", Eff " +
+                fmtScore(getEffectiveEfficiency(t)) +
+                (t.flags.length ? " | Flags: " + t.flags.join(", ") : "") +
+                (t.notes ? " | Note: " + t.notes : "")
+            )
+          ];
+          copyTextToClipboard(lines.join("\n"), copyScBtn, "Copy scorecard");
+        };
+
+        modal.classList.add("open");
+      }
+
+      function buildScoreTrendSvg(history) {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const width = 680;
+        const height = 180;
+        const padLeft = 40;
+        const padRight = 28;
+        const padTop = 22;
+        const padBottom = 32;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        svg.style.width = "100%";
+        svg.style.height = "auto";
+        svg.style.display = "block";
+
+        const yForScore = (sc) => padTop + plotH - (Math.max(0, Math.min(100, sc)) / 100) * plotH;
+
+        // Grid lines at 60, 80, 100
+        [60, 80, 100].forEach((val) => {
+          const y = yForScore(val);
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", String(padLeft));
+          line.setAttribute("x2", String(width - padRight));
+          line.setAttribute("y1", String(y));
+          line.setAttribute("y2", String(y));
+          line.setAttribute("stroke", val === 80 ? "rgba(16, 185, 129, 0.35)" : "#232d42");
+          line.setAttribute("stroke-width", "1");
+          if (val === 80) line.setAttribute("stroke-dasharray", "4 4");
+          svg.appendChild(line);
+
+          const lbl = document.createElementNS(svgNS, "text");
+          lbl.setAttribute("x", String(padLeft - 8));
+          lbl.setAttribute("y", String(y + 4));
+          lbl.setAttribute("text-anchor", "end");
+          lbl.setAttribute("fill", val === 80 ? "#34d399" : "#64748b");
+          lbl.setAttribute("font-size", "10");
+          lbl.setAttribute("font-family", "monospace");
+          lbl.textContent = String(val);
+          svg.appendChild(lbl);
+        });
+
+        if (history.length === 0) return svg;
+
+        const points = history.map((h, i) => {
+          const x =
+            history.length === 1
+              ? padLeft + plotW / 2
+              : padLeft + (i / (history.length - 1)) * plotW;
+          const y = yForScore(h.metrics.score);
+          return { x, y, score: h.metrics.score, label: formatShortDate(h.week_start) };
+        });
+
+        if (points.length > 1) {
+          const poly = document.createElementNS(svgNS, "polyline");
+          poly.setAttribute(
+            "points",
+            points.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ")
+          );
+          poly.setAttribute("fill", "none");
+          poly.setAttribute("stroke", "#10b981");
+          poly.setAttribute("stroke-width", "2.5");
+          poly.setAttribute("stroke-linecap", "round");
+          poly.setAttribute("stroke-linejoin", "round");
+          svg.appendChild(poly);
+        }
+
+        for (const p of points) {
+          const circle = document.createElementNS(svgNS, "circle");
+          circle.setAttribute("cx", String(p.x));
+          circle.setAttribute("cy", String(p.y));
+          circle.setAttribute("r", "5");
+          circle.setAttribute("fill", "#0a0d14");
+          circle.setAttribute("stroke", "#34d399");
+          circle.setAttribute("stroke-width", "2.5");
+          svg.appendChild(circle);
+
+          const valText = document.createElementNS(svgNS, "text");
+          valText.setAttribute("x", String(p.x));
+          valText.setAttribute("y", String(p.y - 10));
+          valText.setAttribute("text-anchor", "middle");
+          valText.setAttribute("fill", "#f1f5f9");
+          valText.setAttribute("font-size", "11");
+          valText.setAttribute("font-weight", "bold");
+          valText.setAttribute("font-family", "monospace");
+          valText.textContent = p.score.toFixed(1);
+          svg.appendChild(valText);
+
+          const xText = document.createElementNS(svgNS, "text");
+          xText.setAttribute("x", String(p.x));
+          xText.setAttribute("y", String(height - 8));
+          xText.setAttribute("text-anchor", "middle");
+          xText.setAttribute("fill", "#94a3b8");
+          xText.setAttribute("font-size", "11");
+          xText.textContent = p.label;
+          svg.appendChild(xText);
+        }
+
+        return svg;
+      }
+
+      /* =========================================================================
+         QA DATA: week of Nov 30 and week of Dec 7, 2026 (5 agents x 3 tickets each)
+         Ticket IDs are placeholders. Replace them with Intercom conversation IDs and
+         re-import: the same agent + week + ticket ID overwrites cleanly.
+      ========================================================================= */
+      function buildSeedDataset() {
+        return [
+          {
+            "week_start": "2026-11-30",
+            "agent": "Riley",
+            "tickets": [
+              {
+                "id": "RIL-W1-1",
+                "topic": "Rakeback boost: why only $0.05, how calculated, when it ends",
+                "scores": {
+                  "csat": 2.0,
+                  "accuracy": 2.33,
+                  "efficiency": 2.0,
+                  "ownership": 2.25,
+                  "communication": 2.5
+                },
+                "macro_pct": 30,
+                "flags": [
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Answered 2 of 3 questions; skipped the calculation question until the customer repeated it, then said it had no computation and did not escalate. A player FAQ with the basic rakeback math exists but wasn't shared (KB use scored 1). Customer's $0.30 vs $0.05 gap was never checked. Stock closer after a non-answer; customer went silent. Expiry pasted raw (milliseconds, no timezone).",
+                "better_answer": ""
+              },
+              {
+                "id": "RIL-W1-2",
+                "topic": "Chat unlock after a $100 deposit",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 3.0,
+                  "efficiency": 3.0,
+                  "ownership": 3.33,
+                  "communication": 2.5
+                },
+                "macro_pct": 65,
+                "flags": [
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "One-line answer: $1000 wager needed (not verified against chat rules). No progress so far, no eligible games, no way to check. Customer's 'Lmao' ignored; went straight to the stock closer. Fast but incomplete. Macro share is stock open and close lines by word. A chat-unlock FAQ exists (there is no macro) and wasn't linked.",
+                "better_answer": ""
+              },
+              {
+                "id": "RIL-W1-3",
+                "topic": "Kick streamer asking for a 2-week partnership",
+                "scores": {
+                  "csat": 3.33,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 3.0,
+                  "communication": 3.0
+                },
+                "macro_pct": 100,
+                "flags": [
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Right macro and routing (FAQ plus marketing email), accurate, reasonable length. About 100% pasted: no mention of Kick or the 2-week request, no expectation set on whether short-term deals exist, customer must restate everything by email. Per the team's process, the agent should also have posted to the marketing team about the 2-week deal request (marketing decides whether a trial is possible);",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-11-30",
+            "agent": "Kris",
+            "tickets": [
+              {
+                "id": "KRI-W1-1",
+                "topic": "Rakeback or bonus request; reload shown as claimable but missing",
+                "scores": {
+                  "csat": 2.0,
+                  "accuracy": 3.0,
+                  "efficiency": 3.0,
+                  "ownership": 2.5,
+                  "communication": 2.75
+                },
+                "macro_pct": 90,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Customer asked for rakeback or a bonus, then said the reward tab showed a claimable reload but nothing was there. Agent sent a generic reload explainer and closed the ticket without checking the account, explaining rakeback, or addressing the missing reload (possible bug or UI issue never flagged). Reload explainer plus a ~117-word closing promo macro. If the ticket closed as Resolved in Intercom, mark as critical error.",
+                "better_answer": ""
+              },
+              {
+                "id": "KRI-W1-2",
+                "topic": "Which affiliate code is my account under",
+                "scores": {
+                  "csat": 4.0,
+                  "accuracy": 3.67,
+                  "efficiency": 5.0,
+                  "ownership": 4.0,
+                  "communication": 3.25
+                },
+                "macro_pct": 95,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy"
+                ],
+                "policy_error": false,
+                "notes": "Direct one-line answer (code lozada) between a stock greeting and a stock 'anything else?'. Code not verified against the account, so Accuracy is provisional. The six-word answer was followed by a ~117-word closing promo macro.",
+                "better_answer": ""
+              },
+              {
+                "id": "KRI-W1-3",
+                "topic": "Change affiliate code to ZOMANEX",
+                "scores": {
+                  "csat": 3.67,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 3.67,
+                  "communication": 3.0
+                },
+                "macro_pct": 95,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy"
+                ],
+                "policy_error": false,
+                "notes": "Checked ZOMANEX's leaderboard before answering, then explained the rule clearly with an FAQ link. Macro says 'three rules' but lists two; the linked FAQ covers the rest, so no deduction. No date given for when the customer can switch. Courtesy close plus a ~117-word promo close stacked after the customer said okay.",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-11-30",
+            "agent": "Rogin",
+            "tickets": [
+              {
+                "id": "ROG-W1-1",
+                "topic": "Did I win the Pragmatic promo?",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 3.33,
+                  "efficiency": 4.0,
+                  "ownership": 3.33,
+                  "communication": 3.0
+                },
+                "macro_pct": 90,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Good clarifying question, but the customer's reply shows blank (probably an attachment). Answer was a generic prize-crediting macro stating the customer wasn't a selected winner, without checking the promotion's status or the account. No next steps (where winners are announced, when the promotion ends). Prize macro plus a ~117-word closing promo.",
+                "better_answer": ""
+              },
+              {
+                "id": "ROG-W1-2",
+                "topic": "Self-exclusion expiry and referral visibility",
+                "scores": {
+                  "csat": 2.33,
+                  "accuracy": 2.0,
+                  "efficiency": 3.0,
+                  "ownership": 3.0,
+                  "communication": 2.0
+                },
+                "macro_pct": 80,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "policy_error",
+                  "incomplete_answer"
+                ],
+                "policy_error": true,
+                "notes": "Opened with a new-player welcome macro to an existing self-excluded customer and asked for a username although an email was given. Gave the expiry date, but never said plainly that referrals can't be viewed during exclusion (no account access until the timer expires, so the answer is no; the reply only implied it).",
+                "better_answer": "Your self-exclusion ends on [date and time, UTC]. Until then you can't access your account, which includes your referrals, and no one can lift the timer early. Take care."
+              },
+              {
+                "id": "ROG-W1-3",
+                "topic": "PNL request: last 14, 20 and 30 days",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 4.0,
+                  "efficiency": 4.0,
+                  "ownership": 3.67,
+                  "communication": 3.5
+                },
+                "macro_pct": 90,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Figures delivered promptly in a clear list; 14 and 30 day numbers are consistent. Handled the unsupported 20-day request well (stated supported ranges, offered 30 days). Never answered 'how much I lost': no net figure or summary, although the two reports point in opposite directions. Mostly templated, plus a ~117-word closing promo.",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-11-30",
+            "agent": "Peach",
+            "tickets": [
+              {
+                "id": "PEA-W1-1",
+                "topic": "Collaboration inquiry (Spanish): who to contact",
+                "scores": {
+                  "csat": 3.33,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 3.25,
+                  "communication": 3.75
+                },
+                "macro_pct": 90,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy"
+                ],
+                "policy_error": false,
+                "notes": "Correct, quick routing to the Marketing email, but with no mention of what the application should include and no FAQ link. English-only policy, so replying in English is correct. Stock greeting plus a ~117-word closing promo.",
+                "better_answer": ""
+              },
+              {
+                "id": "PEA-W1-2",
+                "topic": "200% deposit bonus: max cashout question",
+                "scores": {
+                  "csat": 2.33,
+                  "accuracy": 3.0,
+                  "efficiency": 3.0,
+                  "ownership": 3.0,
+                  "communication": 2.5
+                },
+                "macro_pct": 95,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Sent the full ~330-word deposit-bonus macro (greeting has a blank name, 'Hey there ,'). The customer's question on max cashout got a vague 'Depends on your accounts daily limit'. Rule confirmed: max cashout is unlimited and the customer keeps everything once the wager is complete; the reply should have said so. Incomplete rather than incorrect, so not a critical error.",
+                "better_answer": "There's no max cashout on the 200% deposit bonus: once you complete the 40x wagering requirement, whatever you win is yours to keep."
+              },
+              {
+                "id": "PEA-W1-3",
+                "topic": "Play'n GO games not loading (French, third contact)",
+                "scores": {
+                  "csat": 2.33,
+                  "accuracy": 3.33,
+                  "efficiency": 3.0,
+                  "ownership": 2.67,
+                  "communication": 2.5
+                },
+                "macro_pct": 90,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Checked with the team and explained the cause (maintenance), but gave no ETA, no alternatives, and no acknowledgement that this was the customer's third contact in two weeks. Cheerful greeting and ~117-word promo footer to a frustrated customer. English-only policy, so replying in English is correct. If the maintenance really has run two weeks, an ETA or status update was owed.",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-11-30",
+            "agent": "Yna",
+            "tickets": [
+              {
+                "id": "YNA-W1-1",
+                "topic": "Year-to-date loss, referral code, monthly wager",
+                "scores": {
+                  "csat": 4.33,
+                  "accuracy": 4.33,
+                  "efficiency": 5.0,
+                  "ownership": 4.0,
+                  "communication": 3.5
+                },
+                "macro_pct": 75,
+                "flags": [
+                  "wall_of_text"
+                ],
+                "policy_error": false,
+                "notes": "Answered all three questions in one message with the net PNL; figures are consistent (deposited minus withdrawn minus bonuses equals the PNL shown). 'Referral code' was answered with the code the customer is under, which is what 'referral code' means (confirmed). Typos ('taht', 'Year- to-Date') and no currency symbol on the PNL. ~117-word closing promo.",
+                "better_answer": ""
+              },
+              {
+                "id": "YNA-W1-2",
+                "topic": "Broken bet, failed withdrawal, bonus request, tip request (reopened thread)",
+                "scores": {
+                  "csat": 3.67,
+                  "accuracy": 4.0,
+                  "efficiency": 4.0,
+                  "ownership": 4.0,
+                  "communication": 2.75
+                },
+                "macro_pct": 50,
+                "flags": [
+                  "wall_of_text"
+                ],
+                "policy_error": false,
+                "notes": "Long multi-issue thread (start not in the paste). Verified the tip, reviewed the bets, confirmed the withdrawal on-chain and shared the transaction link, explained the failed status, and answered the bonus question with the weekly bonus timing. Roulette dispute closed as 'no irregularities' with no round ID or next step, and a promo footer followed a disappointed customer. Ended with 'Sorry, I can't.",
+                "better_answer": ""
+              },
+              {
+                "id": "YNA-W1-3",
+                "topic": "Kikabet ownership and restricted country question",
+                "scores": {
+                  "csat": 4.33,
+                  "accuracy": 4.33,
+                  "efficiency": 5.0,
+                  "ownership": 4.0,
+                  "communication": 4.25
+                },
+                "macro_pct": 80,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy"
+                ],
+                "policy_error": false,
+                "notes": "Answered both questions directly (not related to Kikabet; Iran is a restricted country) with the restricted-countries article. One pass, concise, professional. Ownership claim not verified. The promo footer is most of the macro share.",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-12-07",
+            "agent": "Riley",
+            "tickets": [
+              {
+                "id": "RIL-W2-1",
+                "topic": "Request for permanent self-exclusion",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 1.67,
+                  "efficiency": 2.0,
+                  "ownership": 3.0,
+                  "communication": 2.75
+                },
+                "macro_pct": 70,
+                "flags": [
+                  "wall_of_text",
+                  "policy_error",
+                  "incomplete_answer"
+                ],
+                "policy_error": true,
+                "notes": "Customer asked to be excluded permanently and said they don't want to gamble anymore. Asked for a username and the reason before giving the steps; neither was needed for a customer-run process. Steps were clear, but nothing explained that permanent exclusion is a total ban no one can lift, and no support resources were offered.",
+                "better_answer": "I'm sorry to hear that, and thank you for telling us. You can self-exclude yourself from your account under Responsible gambling, then Self exclusion, and confirm with your 2FA code. A permanent exclusion is a total ban on the account, and no one can lift it afterwards."
+              },
+              {
+                "id": "RIL-W2-2",
+                "topic": "Daily withdrawal limit: reset time and how to raise it",
+                "scores": {
+                  "csat": 3.0,
+                  "accuracy": 3.33,
+                  "efficiency": 3.0,
+                  "ownership": 3.33,
+                  "communication": 3.25
+                },
+                "macro_pct": 75,
+                "flags": [
+                  "wall_of_text",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Answered both sub-questions (24-hour reset; level needed for a higher limit) but gave no numbers or link on how limits and levels work; the clarifying question added a turn. 24-hour answer not verified. ~88-word promo close after a 17-word answer.",
+                "better_answer": ""
+              },
+              {
+                "id": "RIL-W2-3",
+                "topic": "Get VIP host to message the customer; cash reload request",
+                "scores": {
+                  "csat": 1.67,
+                  "accuracy": 3.0,
+                  "efficiency": 3.0,
+                  "ownership": 2.75,
+                  "communication": 2.75
+                },
+                "macro_pct": 75,
+                "flags": [
+                  "wall_of_text",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Routed the request to the VIP host (right call, since reloads are granted by VIP hosts), but 'Not sure about this' on the reload question gave no explanation of how reloads work, no timeline, and no sign the host was actually told. Closed with 'Glad we could get that sorted for you' on an unresolved ticket; if the ticket was marked Resolved, that is a critical error.",
+                "better_answer": "Reloads are granted by VIP hosts to eligible players, so I can't give one directly. I've passed your request and your details to the host and asked him to contact you on Telegram."
+              }
+            ]
+          },
+          {
+            "week_start": "2026-12-07",
+            "agent": "Kris",
+            "tickets": [
+              {
+                "id": "KRI-W2-1",
+                "topic": "Self-ban on another account; bonus requests from a second account",
+                "scores": {
+                  "csat": 1.67,
+                  "accuracy": 1.67,
+                  "efficiency": 2.0,
+                  "ownership": 3.0,
+                  "communication": 2.0
+                },
+                "macro_pct": 85,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "policy_error"
+                ],
+                "policy_error": true,
+                "notes": "Thread starts mid-conversation. First reply was right (a self-ban can't be reversed). The customer, writing from another account and saying they can't deposit because of personal issues but want to play, kept asking for a bonus. Kris sent the full deposit-bonus macro, said the only available bonus is the deposit bonus, replied '???', suggested watching Discord for giveaways and promotions, and closed with the promo footer.",
+                "better_answer": "I'm sorry, but because you've self-excluded we can't offer any bonuses or promotions, and the restriction can't be changed or reversed. Please take care of yourself."
+              },
+              {
+                "id": "KRI-W2-2",
+                "topic": "Lossback bonus request",
+                "scores": {
+                  "csat": 4.0,
+                  "accuracy": 4.0,
+                  "efficiency": 3.0,
+                  "ownership": 4.0,
+                  "communication": 3.75
+                },
+                "macro_pct": 80,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy"
+                ],
+                "policy_error": false,
+                "notes": "Checked the account and explained clearly that rakeback, weekly and monthly bonuses start at Flipper I (Level 20) and that the customer is close; gave alternatives. Two small-talk turns before the answer, so the customer re-asked. Level threshold not verified. Courtesy close plus ~117-word promo close stacked.",
+                "better_answer": ""
+              },
+              {
+                "id": "KRI-W2-3",
+                "topic": "When can I deposit more chips into the Vault",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 4.0,
+                  "efficiency": 3.0,
+                  "ownership": 3.33,
+                  "communication": 3.25
+                },
+                "macro_pct": 95,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Pasted the vault-update macro (no news; the team is working on a new rewards concept). Clear, but it ignored the customer's situation (part of their chips are already in the vault; nothing said about those) and the first reply was a greeting only, so the customer re-asked. ~117-word promo footer.",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-12-07",
+            "agent": "Rogin",
+            "tickets": [
+              {
+                "id": "ROG-W2-1",
+                "topic": "VIP tier progress vs wager; 'used to have a VIP host'; free spins or reload request",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 2.33,
+                  "efficiency": 2.0,
+                  "ownership": 2.75,
+                  "communication": 2.75
+                },
+                "macro_pct": 80,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Customer's wager was above the listed tier requirement and they asked why they were on a lower tier; they also said they used to have a VIP host. First explanation said wagers don't carry over and showed 15.69% progress toward $1,000,000; later corrected, with an apology, to 'progress is cumulative, a lifetime XP milestone, and XP differs from total wagered'. Treating the second explanation as correct (pending confirmation).",
+                "better_answer": ""
+              },
+              {
+                "id": "ROG-W2-2",
+                "topic": "Request to change profile picture",
+                "scores": {
+                  "csat": 3.0,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 3.33,
+                  "communication": 3.5
+                },
+                "macro_pct": 80,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Told the customer to send the picture and that they would be notified once done, then replied 'Seen. Will close for now.' and closed the ticket before the customer sent anything. No image requirements or timeline given. ~117-word promo close.",
+                "better_answer": "Please send the picture you'd like to use and I'll get it changed. I'll keep this ticket open until it's done and let you know when it's complete."
+              },
+              {
+                "id": "ROG-W2-3",
+                "topic": "Report of sexual harassment and threats by another user (live chat and Discord)",
+                "scores": {
+                  "csat": 3.0,
+                  "accuracy": 3.33,
+                  "efficiency": 3.0,
+                  "ownership": 3.0,
+                  "communication": 2.75
+                },
+                "macro_pct": 95,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy"
+                ],
+                "policy_error": false,
+                "notes": "Customer reported another user sending sexually abusive messages and threats of sexual harm in live chat and Discord, and asked for him to be muted. Replied twice with stock lines ('already forwarded and handled'; 'we appreciate your concern... rest assured').",
+                "better_answer": "I'm so sorry you went through that. Threatening and abusive messages are not acceptable, and I've forwarded your report to our team so they can handle it. Thank you for telling us."
+              }
+            ]
+          },
+          {
+            "week_start": "2026-12-07",
+            "agent": "Peach",
+            "tickets": [
+              {
+                "id": "PEA-W2-1",
+                "topic": "Withdrawal: how long does it take",
+                "scores": {
+                  "csat": 2.33,
+                  "accuracy": 3.33,
+                  "efficiency": 3.0,
+                  "ownership": 4.0,
+                  "communication": 3.0
+                },
+                "macro_pct": 85,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Customer asked how long a withdrawal takes. First reply was a generic 'friendly reminder' macro that never gave a timeframe. After the customer named the method (Debitwallet), Peach checked and said it had been processed and 'should reflect shortly', with no transaction reference or expected time. Checking the status was good ownership. ~117-word promo close.",
+                "better_answer": ""
+              },
+              {
+                "id": "PEA-W2-2",
+                "topic": "Bonus for new accounts; delete-and-recreate and relative's account on same PC",
+                "scores": {
+                  "csat": 2.33,
+                  "accuracy": 3.67,
+                  "efficiency": 2.0,
+                  "ownership": 3.33,
+                  "communication": 2.0
+                },
+                "macro_pct": 65,
+                "flags": [
+                  "wall_of_text",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Thread starts mid-conversation. Policy answers looked right (the bonus is for newly created accounts; multiple accounts are against the ToS; a relative's account on the same PC counts as a multi-account), consistent with the team's multi-account checks.",
+                "better_answer": "That bonus is for newly created accounts only, so it can't be applied to your current one. Creating or using more than one account is against our Terms of Service and can lead to a ban, so please don't recreate it."
+              },
+              {
+                "id": "PEA-W2-3",
+                "topic": "Sportsbook bet settlement dispute (card market)",
+                "scores": {
+                  "csat": 4.33,
+                  "accuracy": 4.33,
+                  "efficiency": 3.0,
+                  "ownership": 4.25,
+                  "communication": 3.5
+                },
+                "macro_pct": 50,
+                "flags": [
+                  "wall_of_text"
+                ],
+                "policy_error": false,
+                "notes": "Strong investigation: verified the settlement with the provider, gave a holding update, then sent the evidence (match report, video from the 93rd minute, rule 1.16.3 on cards shown after regular time) and a clear conclusion.",
+                "better_answer": ""
+              }
+            ]
+          },
+          {
+            "week_start": "2026-12-07",
+            "agent": "Yna",
+            "tickets": [
+              {
+                "id": "YNA-W2-1",
+                "topic": "Give me all my bonuses (monthly to lossback) and overall stats",
+                "scores": {
+                  "csat": 2.67,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 4.0,
+                  "communication": 3.25
+                },
+                "macro_pct": 85,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Customer asked for all bonuses 'from monthly to lossback' plus overall stats. Gave the all-time stats in one message (typo 'Here's you all-time stats') and said no bonuses are available, but never explained eligibility for monthly or lossback bonuses or what the customer could do (compare Kris's lossback reply, which gave the Level 20 requirement and the customer's progress). ~117-word promo close.",
+                "better_answer": ""
+              },
+              {
+                "id": "YNA-W2-2",
+                "topic": "Bonus request",
+                "scores": {
+                  "csat": 2.0,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 3.0,
+                  "communication": 3.25
+                },
+                "macro_pct": 95,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Checked and said the stats don't meet the requirements, with no detail on which requirements or how to qualify, and no mention of other available bonuses. Closed with 'Glad we could get that sorted for you' plus the promo macro after a denial. Very short; mostly stock lines.",
+                "better_answer": ""
+              },
+              {
+                "id": "YNA-W2-3",
+                "topic": "Is my account capped, or can I deposit, cash out and play freely",
+                "scores": {
+                  "csat": 3.33,
+                  "accuracy": 3.67,
+                  "efficiency": 4.0,
+                  "ownership": 4.0,
+                  "communication": 4.0
+                },
+                "macro_pct": 85,
+                "flags": [
+                  "wall_of_text",
+                  "macro_heavy",
+                  "incomplete_answer"
+                ],
+                "policy_error": false,
+                "notes": "Asked for the username (needed for the lookup), then answered 'You can deposit, cash out, and play whenever you want.' The answer doesn't mention the daily withdrawal limit that other tickets this week describe, so it may be incomplete (pending the rule). Typed courtesy close plus the ~117-word promo close.",
+                "better_answer": ""
+              }
+            ]
+          }
+        ];
+      }
+
+      /* =========================================================================
+         EVENT WIRING & MAIN RENDER ORCHESTRATOR
+      ========================================================================= */
+      function showImportFeedback(msg, isError) {
+        const box = document.getElementById("importFeedback");
+        box.textContent = msg;
+        box.className = "feedback-msg show " + (isError ? "feedback-error" : "feedback-ok");
+      }
+
+      function renderAll() {
+        renderStep01Controls();
+        renderWeightsStatus();
+        renderStep02ScoringView();
+        renderStep03Reports();
+      }
+
+      function bindEvents() {
+        // Import JSON button
+        document.getElementById("btnImportJson").addEventListener("click", () => {
+          const raw = document.getElementById("qaJsonTextarea").value.trim();
+          if (!raw) {
+            showImportFeedback("Please paste a JSON block before clicking Import.", true);
+            return;
+          }
+          const result = validateAndNormalizePayload(raw);
+          if (!result.ok) {
+            showImportFeedback(result.error, true);
+            return;
+          }
+          const { added, updated } = mergeTickets(result.tickets);
+          syncPeriodSelections(true);
+          renderAll();
+          showImportFeedback(
+            "Imported successfully: " +
+              added +
+              " new ticket" +
+              (added === 1 ? "" : "s") +
+              " added, " +
+              updated +
+              " existing ticket" +
+              (updated === 1 ? "" : "s") +
+              " updated.",
+            false
+          );
+        });
+
+        document.getElementById("btnClearTextarea").addEventListener("click", () => {
+          document.getElementById("qaJsonTextarea").value = "";
+          document.getElementById("importFeedback").className = "feedback-msg";
+        });
+
+        // Reload the built-in QA data
+        document.getElementById("btnLoadSample").addEventListener("click", () => {
+          const seed = buildSeedDataset();
+          const result = validateAndNormalizePayload(seed);
+          if (result.ok) {
+            const { added, updated } = mergeTickets(result.tickets);
+            syncPeriodSelections(true);
+            renderAll();
+            showImportFeedback(
+              "Reloaded QA data (" + added + " added, " + updated + " updated across 5 agents and 2 weeks).",
+              false
+            );
+          } else {
+            showImportFeedback("Could not load QA data: " + result.error, true);
+          }
+        });
+
+        // Month & Week Dropdowns
+        document.getElementById("monthSelect").addEventListener("change", (e) => {
+          state.selectedMonth = e.target.value;
+          state.selectedWeek = "ALL";
+          renderAll();
+        });
+
+        document.getElementById("weekSelect").addEventListener("change", (e) => {
+          state.selectedWeek = e.target.value;
+          renderAll();
+        });
+
+        // Reset Filters
+        document.getElementById("btnResetFilters").addEventListener("click", () => {
+          syncPeriodSelections(true);
+          state.selectedWeek = "ALL";
+          state.selectedAgent = "ALL";
+          renderAll();
+        });
+
+        // Weights Inputs
+        const weightKeys = ["accuracy", "communication", "ownership", "csat", "efficiency"];
+        for (const wk of weightKeys) {
+          document.getElementById("w_" + wk).addEventListener("input", (e) => {
+            const val = Number(e.target.value);
+            state.weights[wk] = Number.isFinite(val) && val >= 0 ? val : 0;
+            saveWeights();
+            renderWeightsStatus();
+            renderStep02ScoringView();
+            renderStep03Reports();
+          });
+        }
+
+        document.getElementById("btnResetWeights").addEventListener("click", () => {
+          state.weights = { ...DEFAULT_WEIGHTS };
+          saveWeights();
+          renderWeightsStatus();
+          renderStep02ScoringView();
+          renderStep03Reports();
+        });
+
+        // Card View / Raw JSON Toggle
+        const btnCards = document.getElementById("btnViewCards");
+        const btnRaw = document.getElementById("btnViewRaw");
+        btnCards.addEventListener("click", () => {
+          state.viewMode = "cards";
+          btnCards.classList.add("active");
+          btnCards.setAttribute("aria-selected", "true");
+          btnRaw.classList.remove("active");
+          btnRaw.setAttribute("aria-selected", "false");
+          renderStep02ScoringView();
+        });
+
+        btnRaw.addEventListener("click", () => {
+          state.viewMode = "raw";
+          btnRaw.classList.add("active");
+          btnRaw.setAttribute("aria-selected", "true");
+          btnCards.classList.remove("active");
+          btnCards.setAttribute("aria-selected", "false");
+          renderStep02ScoringView();
+        });
+
+        document.getElementById("btnCopyRawJson").addEventListener("click", (e) => {
+          const filtered = getFilteredRecords();
+          copyTextToClipboard(JSON.stringify(filtered, null, 2), e.currentTarget, "Copy JSON");
+        });
+
+        // Export All Data Backup
+        document.getElementById("btnExportBackup").addEventListener("click", () => {
+          const backupPayload = {
+            exported_at: new Date().toISOString(),
+            app: "CHIPS.GG QA SCORECARD",
+            weights: state.weights,
+            coaching_done: state.coachingDone,
+            records: state.records
+          };
+          const blob = new Blob([JSON.stringify(backupPayload, null, 2)], {
+            type: "application/json"
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "chips-qa-scorecard-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        // Import Backup Toggle & File Input
+        const backupBanner = document.getElementById("backupImportBanner");
+        document.getElementById("btnToggleBackupImport").addEventListener("click", () => {
+          backupBanner.classList.toggle("visible");
+        });
+        document.getElementById("btnCloseBackupImport").addEventListener("click", () => {
+          backupBanner.classList.remove("visible");
+        });
+
+        document.getElementById("backupFileInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (parsed && Array.isArray(parsed.records)) {
+                state.records = parsed.records;
+                saveRecords();
+                if (parsed.weights && typeof parsed.weights === "object") {
+                  state.weights = {
+                    accuracy: sanitizeWeight(parsed.weights.accuracy, DEFAULT_WEIGHTS.accuracy),
+                    communication: sanitizeWeight(parsed.weights.communication, DEFAULT_WEIGHTS.communication),
+                    ownership: sanitizeWeight(parsed.weights.ownership, DEFAULT_WEIGHTS.ownership),
+                    csat: sanitizeWeight(parsed.weights.csat, DEFAULT_WEIGHTS.csat),
+                    efficiency: sanitizeWeight(parsed.weights.efficiency, DEFAULT_WEIGHTS.efficiency)
+                  };
+                  saveWeights();
+                }
+                if (parsed.coaching_done && typeof parsed.coaching_done === "object") {
+                  state.coachingDone = parsed.coaching_done;
+                  saveCoachingDone();
+                }
+                syncPeriodSelections(true);
+                renderAll();
+                backupBanner.classList.remove("visible");
+                showImportFeedback("Backup restored: " + state.records.length + " total tickets loaded.", false);
+              } else {
+                // Also support raw ticket array or agent-week JSON
+                const res = validateAndNormalizePayload(parsed);
+                if (!res.ok) {
+                  showImportFeedback("Backup error: " + res.error, true);
+                } else {
+                  const { added, updated } = mergeTickets(res.tickets);
+                  syncPeriodSelections(true);
+                  renderAll();
+                  backupBanner.classList.remove("visible");
+                  showImportFeedback("Backup merged: " + added + " added, " + updated + " updated.", false);
+                }
+              }
+            } catch (err) {
+              showImportFeedback("Could not parse backup file: " + err.message, true);
+            }
+            e.target.value = "";
+          };
+          reader.readAsText(file);
+        });
+
+        // Clear Data In-Page Confirmation
+        const clearBanner = document.getElementById("clearConfirmBanner");
+        document.getElementById("btnClearRequest").addEventListener("click", () => {
+          clearBanner.classList.add("visible");
+        });
+        document.getElementById("btnClearCancel").addEventListener("click", () => {
+          clearBanner.classList.remove("visible");
+        });
+        document.getElementById("btnClearConfirm").addEventListener("click", () => {
+          state.records = [];
+          state.weights = { ...DEFAULT_WEIGHTS };
+          state.coachingDone = {};
+          state.selectedMonth = "";
+          state.selectedWeek = "ALL";
+          state.selectedAgent = "ALL";
+          state.expandedAgents = {};
+          try {
+            localStorage.removeItem(STORAGE_KEYS.RECORDS);
+            localStorage.removeItem(STORAGE_KEYS.WEIGHTS);
+            localStorage.removeItem(STORAGE_KEYS.COACHING_DONE);
+          } catch (err) {
+            console.warn("Failed to clear localStorage:", err);
+          }
+          clearBanner.classList.remove("visible");
+          document.getElementById("importFeedback").className = "feedback-msg";
+          renderAll();
+        });
+
+        // Agent Scorecard Modal Controls
+        document.getElementById("scorecardAgentSelect").addEventListener("change", (e) => {
+          state.modalAgent = e.target.value;
+        });
+
+        document.getElementById("btnOpenScorecardModal").addEventListener("click", () => {
+          const ag = document.getElementById("scorecardAgentSelect").value;
+          if (ag) openScorecardModal(ag);
+        });
+
+        const modal = document.getElementById("scorecardModal");
+        document.getElementById("btnCloseScorecardModal").addEventListener("click", () => {
+          modal.classList.remove("open");
+        });
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      }
+
+      /* =========================================================================
+         BOOTSTRAP
+      ========================================================================= */
+      loadFromStorage();
+
+      // First visit: load the built-in QA data once. After "Clear data" it stays empty.
+      let alreadySeeded = false;
+      try {
+        alreadySeeded = Boolean(localStorage.getItem(STORAGE_KEYS.SEEDED));
+      } catch (err) {
+        alreadySeeded = false;
+      }
+      if (!alreadySeeded && state.records.length === 0) {
+        const seedResult = validateAndNormalizePayload(buildSeedDataset());
+        if (seedResult.ok) {
+          mergeTickets(seedResult.tickets);
+        }
+        try {
+          localStorage.setItem(STORAGE_KEYS.SEEDED, "1");
+        } catch (err) {
+          /* storage unavailable: data simply reloads next visit */
+        }
+      }
+
+      syncPeriodSelections(true);
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
