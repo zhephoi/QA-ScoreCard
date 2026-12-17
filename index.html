@@ -6,33 +6,32 @@
   <title>CHIPS.GG QA SCORECARD</title>
   <style>
     :root {
-      --bg-base: #0a0d14;
-      --bg-surface: #111622;
-      --bg-card: #161d2c;
-      --bg-card-hover: #1b2436;
-      --bg-input: #0d111b;
-      --border-subtle: #232d42;
-      --border-focus: #10b981;
-      --text-primary: #f1f5f9;
+      --bg-base: #070b14;
+      --bg-surface: #0d1424;
+      --bg-card: #121c30;
+      --bg-card-hover: #17243d;
+      --bg-input: #090e1a;
+      --border-subtle: #1e2d4a;
+      --border-bright: #2c436b;
+      --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
+      --accent-cyan: #00d4ff;
+      --accent-cyan-glow: rgba(0, 212, 255, 0.16);
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.18);
       --accent-emerald: #10b981;
       --accent-emerald-glow: rgba(16, 185, 129, 0.16);
-      --accent-emerald-bright: #34d399;
-      --accent-cyan: #38bdf8;
-      --accent-cyan-bg: rgba(56, 189, 248, 0.14);
       --accent-amber: #f59e0b;
-      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-amber-glow: rgba(245, 158, 11, 0.16);
       --accent-rose: #f43f5e;
-      --accent-rose-bg: rgba(244, 63, 94, 0.14);
-      --accent-gold: #fbbf24;
-      --accent-gold-bg: rgba(251, 191, 36, 0.14);
+      --accent-rose-glow: rgba(244, 63, 94, 0.16);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
     }
 
     * {
@@ -43,16 +42,18 @@
 
     html, body {
       background-color: var(--bg-base);
+      background-image: radial-gradient(circle at 15% 0%, rgba(0, 212, 255, 0.06), transparent 36%),
+                        radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.06), transparent 36%);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 20px 16px 64px;
     }
@@ -65,11 +66,11 @@
       justify-content: space-between;
       gap: 16px;
       padding: 20px 24px;
-      background: linear-gradient(145deg, #131927 0%, #0e131e 100%);
+      background: linear-gradient(145deg, #0f182c 0%, #0a101d 100%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .brand-block {
@@ -89,8 +90,8 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 12px var(--accent-emerald);
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
       flex-shrink: 0;
     }
 
@@ -110,21 +111,21 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background: var(--accent-emerald-glow);
-      color: var(--accent-emerald-bright);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--accent-cyan-glow);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 212, 255, 0.35);
     }
 
     .sync-pill.syncing {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber);
+      background: var(--accent-amber-glow);
+      color: #fbbf24;
       border-color: rgba(245, 158, 11, 0.35);
     }
 
-    .sync-pill.offline {
-      background: var(--accent-rose-bg);
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.35);
+    .sync-pill.local {
+      background: var(--accent-blue-glow);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.35);
     }
 
     .sync-dot {
@@ -163,45 +164,56 @@
       background: var(--bg-card);
       color: var(--text-primary);
       transition: all 0.15s ease;
-      user-select: none;
       min-height: 36px;
+      user-select: none;
     }
 
     .btn:hover {
       background: var(--bg-card-hover);
-      border-color: #354361;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
+      border-color: var(--border-bright);
     }
 
     .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+      color: #030712;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 212, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-success {
       background: var(--accent-emerald);
       color: #052e16;
       border-color: var(--accent-emerald);
       font-weight: 700;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-emerald-bright);
-      border-color: var(--accent-emerald-bright);
-    }
-
     .btn-danger {
-      background: var(--accent-rose-bg);
+      background: var(--accent-rose-glow);
       color: #fda4af;
       border-color: rgba(244, 63, 94, 0.35);
     }
 
     .btn-danger:hover {
-      background: rgba(244, 63, 94, 0.25);
+      background: rgba(244, 63, 94, 0.26);
     }
 
     .btn-sm {
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 12px;
       min-height: 30px;
+    }
+
+    /* CHIPS */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
 
     .chip {
@@ -221,14 +233,14 @@
     }
 
     .chip:hover {
-      border-color: #3b4b6b;
       color: var(--text-primary);
+      border-color: var(--border-bright);
     }
 
     .chip.active {
-      background: var(--accent-emerald-glow);
-      border-color: var(--accent-emerald);
-      color: var(--accent-emerald-bright);
+      background: var(--accent-cyan-glow);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
     }
 
     .chip-count {
@@ -236,7 +248,7 @@
       font-size: 11px;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: inherit;
     }
 
@@ -257,33 +269,27 @@
       display: flex;
     }
 
-    .banner-danger {
-      background: rgba(244, 63, 94, 0.12);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fecdd3;
-    }
-
     .banner-info {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
+      background: var(--accent-cyan-glow);
+      border: 1px solid rgba(0, 212, 255, 0.38);
+      color: #cffafe;
     }
 
-    .banner-success {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
+    .banner-danger {
+      background: var(--accent-rose-glow);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fecdd3;
     }
 
     /* ADMIN PANEL */
     .admin-panel {
       display: none;
-      background: linear-gradient(145deg, #161c2c 0%, #101522 100%);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: linear-gradient(145deg, #101a2f 0%, #0b1222 100%);
+      border: 1px solid rgba(0, 212, 255, 0.45);
       border-radius: var(--radius-lg);
       padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
 
     .admin-panel.open {
@@ -297,8 +303,8 @@
       letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 6px;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent-amber);
+      background: var(--accent-amber-glow);
+      color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
 
@@ -319,7 +325,22 @@
     }
 
     textarea.json-textarea:focus {
-      border-color: var(--accent-emerald);
+      border-color: var(--accent-cyan);
+    }
+
+    .preview-summary-box {
+      display: none;
+      background: var(--bg-input);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .preview-summary-box.visible {
+      display: block;
     }
 
     /* STEP SECTIONS */
@@ -328,7 +349,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow-card);
     }
 
@@ -356,9 +377,9 @@
       letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 6px;
-      background: var(--accent-emerald-glow);
-      color: var(--accent-emerald-bright);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: var(--accent-cyan-glow);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 212, 255, 0.35);
     }
 
     .step-heading {
@@ -370,7 +391,7 @@
 
     .filter-layout {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 20px;
       align-items: start;
     }
@@ -383,12 +404,12 @@
 
     .field-label {
       display: block;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     select.select-input {
@@ -406,7 +427,7 @@
     }
 
     select.select-input:focus {
-      border-color: var(--border-focus);
+      border-color: var(--accent-cyan);
     }
 
     .selectors-row {
@@ -421,38 +442,14 @@
       }
     }
 
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
     /* WEIGHTS */
-    .weights-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .weights-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .weights-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(110px, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       .weights-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -466,7 +463,7 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 6px 10px;
+      padding: 8px 12px;
     }
 
     .weight-chip label {
@@ -476,11 +473,11 @@
     }
 
     .weight-chip input {
-      width: 48px;
+      width: 52px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      color: var(--text-primary);
+      color: var(--accent-cyan);
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 700;
@@ -490,367 +487,57 @@
     }
 
     .weight-chip input:focus {
-      border-color: var(--accent-emerald);
+      border-color: var(--accent-cyan);
     }
 
-    /* TOGGLE */
-    .segmented-toggle {
-      display: inline-flex;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 3px;
-    }
-
-    .seg-btn {
-      padding: 5px 12px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .seg-btn.active {
-      background: var(--bg-card-hover);
-      color: var(--text-primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-    }
-
-    /* AGENT CARDS */
-    .agents-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 420px) {
-      .agents-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .agent-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.15s ease;
-    }
-
-    .agent-card:hover {
-      border-color: #33415c;
-    }
-
-    .agent-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .agent-name-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .agent-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
+    /* BADGES */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       letter-spacing: 0.02em;
     }
 
-    .band-excellent {
+    .band-outstanding {
       background: var(--accent-emerald-glow);
-      color: var(--accent-emerald-bright);
+      color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .band-solid {
-      background: var(--accent-cyan-bg);
+    .band-strong {
+      background: var(--accent-cyan-glow);
       color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(0, 212, 255, 0.35);
     }
 
     .band-developing {
-      background: var(--accent-gold-bg);
-      color: var(--accent-gold);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: var(--accent-blue-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
     }
 
-    .band-coaching {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber);
+    .band-needs {
+      background: var(--accent-amber-glow);
+      color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    .band-priority {
-      background: var(--accent-rose-bg);
+    .band-unsatisfactory {
+      background: var(--accent-rose-glow);
       color: #fb7185;
       border: 1px solid rgba(244, 63, 94, 0.35);
     }
 
-    .badge-consistent {
-      background: var(--accent-gold-bg);
-      color: var(--accent-gold);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    .score-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .big-score {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .ticket-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .area-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .area-row {
-      display: grid;
-      grid-template-columns: 126px 1fr 38px;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-    }
-
-    .area-label {
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .bar-track {
-      height: 7px;
-      background: var(--bg-input);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .area-val {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: right;
-      color: var(--text-primary);
-    }
-
-    .flags-summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      min-height: 24px;
-    }
-
-    .flag-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(245, 158, 11, 0.12);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .flag-pill.policy {
-      background: rgba(244, 63, 94, 0.14);
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .flag-pill.clean {
-      background: rgba(16, 185, 129, 0.08);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.2);
-    }
-
-    .card-footer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .tickets-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 8px;
-    }
-
-    .tickets-drawer.open {
-      display: flex;
-    }
-
-    .ticket-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ticket-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .ticket-id-topic {
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--text-primary);
-    }
-
-    .ticket-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .ticket-scores-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .mini-score {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .ticket-notes {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .better-answer-box {
-      background: rgba(16, 185, 129, 0.07);
-      border-left: 3px solid var(--accent-emerald);
-      padding: 8px 10px;
-      border-radius: 0 6px 6px 0;
-      font-size: 12px;
-      color: #d1fae5;
-    }
-
-    .better-answer-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-emerald-bright);
-      margin-bottom: 3px;
-    }
-
-    .raw-json-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: #cbd5e1;
-      max-height: 440px;
-      overflow: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    /* REPORTS */
-    .report-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .sub-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .sub-panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .sub-panel-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    /* KPIS */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(150px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     @media (max-width: 820px) {
@@ -866,23 +553,23 @@
     }
 
     .kpi-card {
-      background: var(--bg-input);
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
     }
 
     .kpi-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .kpi-value {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--text-primary);
     }
@@ -893,7 +580,32 @@
       margin-top: 2px;
     }
 
-    .table-scroll-container {
+    /* SUB PANELS */
+    .sub-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sub-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sub-panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* TABLE */
+    .table-scroll {
       width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border-subtle);
@@ -904,7 +616,7 @@
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 620px;
+      min-width: 680px;
       font-size: 13px;
     }
 
@@ -917,7 +629,7 @@
     }
 
     table.data-table th {
-      background: #121826;
+      background: #0d1527;
       color: var(--text-secondary);
       font-size: 11px;
       font-weight: 700;
@@ -931,15 +643,15 @@
     }
 
     table.data-table th.sortable:hover {
-      color: var(--text-primary);
-    }
-
-    table.data-table tr:last-child td {
-      border-bottom: none;
+      color: var(--accent-cyan);
     }
 
     table.data-table tbody tr:hover {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(0, 212, 255, 0.04);
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
     }
 
     .mono-num {
@@ -947,6 +659,7 @@
       font-weight: 700;
     }
 
+    /* COACHING GRID */
     .coaching-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -963,7 +676,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      transition: opacity 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .coaching-card.done {
@@ -987,59 +700,25 @@
     .coaching-issue {
       font-size: 12px;
       font-weight: 600;
-      color: #fcd34d;
+      color: #fbbf24;
     }
 
     .coaching-card.done .coaching-issue {
-      color: var(--accent-emerald-bright);
+      color: #34d399;
     }
 
-    .coaching-suggestion {
+    .coaching-desc {
       font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.45;
-    }
-
-    .summary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .summary-row {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      font-size: 13px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      background: var(--bg-input);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
-    }
-
-    .empty-state h3 {
-      font-size: 15px;
-      color: var(--text-primary);
-      margin-bottom: 6px;
     }
 
     /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 14, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(4, 7, 15, 0.84);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1053,20 +732,21 @@
 
     .modal-dialog {
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-bright);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
     .modal-header {
       padding: 16px 20px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -1077,41 +757,68 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .chart-container {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .sw-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .sw-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sw-box {
+    .ticket-card {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .sw-title {
-      font-size: 11px;
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ticket-title {
+      font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .ticket-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mini-scores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .mini-pill.policy {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
+      background: var(--accent-rose-glow);
+    }
+
+    .coach-note-box {
+      background: rgba(0, 212, 255, 0.06);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #e0f2fe;
     }
 
     /* FOOTER */
@@ -1127,21 +834,20 @@
       gap: 12px;
     }
 
-    .footer-admin-link {
+    .footer-link {
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-family: var(--font-sans);
       font-size: 12px;
       cursor: pointer;
       text-decoration: underline;
-      text-decoration-color: rgba(100, 116, 139, 0.4);
-      padding: 4px 8px;
-      border-radius: 6px;
+      text-decoration-color: rgba(148, 163, 184, 0.4);
+      padding: 4px 6px;
     }
 
-    .footer-admin-link:hover {
-      color: var(--text-primary);
+    .footer-link:hover {
+      color: var(--accent-cyan);
     }
   </style>
 </head>
@@ -1153,74 +859,76 @@
         <div class="brand-title-row">
           <span class="brand-dot" aria-hidden="true"></span>
           <h1 class="brand-title">CHIPS.GG QA SCORECARD</h1>
-          <span class="sync-pill syncing" id="syncStatusPill">
+          <span class="sync-pill syncing" id="syncPill">
             <span class="sync-dot" aria-hidden="true"></span>
-            <span id="syncStatusText">Connecting...</span>
+            <span id="syncText">Syncing...</span>
           </span>
         </div>
-        <p class="brand-tagline">Weekly ticket quality reviews, weighted scoring rollups, and automated coaching insights</p>
+        <p class="brand-tagline">Real-time ticket quality reviews, weighted scoring rollups, and automated coaching tracker</p>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn btn-sm" id="btnExportBackupHeader">Export backup (JSON)</button>
-        <button type="button" class="btn btn-sm" id="btnToggleAdminHeader" style="display: none;">Exit Admin Mode</button>
+        <button type="button" class="btn btn-sm" id="btnExportAll">Export all data (JSON)</button>
+        <button type="button" class="btn btn-sm" id="btnClearFiltersHeader">Reset filters</button>
+        <button type="button" class="btn btn-sm" id="btnExitAdminHeader" style="display: none;">Exit Admin Mode</button>
       </div>
     </header>
 
-    <!-- GLOBAL TOAST / FEEDBACK BANNER -->
-    <div class="inline-banner banner-success" id="statusToastBanner" role="status">
-      <span id="statusToastText"></span>
-      <button type="button" class="btn btn-sm" id="btnCloseToast">Dismiss</button>
+    <!-- TOAST BANNER -->
+    <div class="inline-banner banner-info" id="toastBanner" role="status">
+      <span id="toastMessage"></span>
+      <button type="button" class="btn btn-sm" id="btnDismissToast">Dismiss</button>
     </div>
 
-    <!-- ADMIN PANEL (Hidden by default in public Team View; shown on #admin or Admin Mode button) -->
+    <!-- ADMIN PANEL (Hidden by default in clean Team View; opened via footer or #admin) -->
     <section class="admin-panel" id="adminPanel" aria-labelledby="adminHeading">
       <div class="step-header">
         <div class="step-title-group">
           <span class="admin-badge">ADMIN MODE</span>
-          <h2 class="step-heading" id="adminHeading">ADMIN: PASTE &amp; SYNC QA JSON</h2>
+          <h2 class="step-heading" id="adminHeading">Paste &amp; Sync QA JSON</h2>
         </div>
         <div class="chips-wrap">
-          <button type="button" class="btn btn-sm" id="btnSeedInitial">Seed initial 30 tickets (Nov 30 + Dec 7)</button>
-          <button type="button" class="btn btn-sm" id="btnExportBackupAdmin">Export backup (JSON)</button>
-          <button type="button" class="btn btn-danger btn-sm" id="btnClearDbRequest">Clear database</button>
-          <button type="button" class="btn btn-sm" id="btnCloseAdminPanel">Close</button>
+          <button type="button" class="btn btn-sm" id="btnSeedDb">Seed 30 tickets (Nov 30 + Dec 7)</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnClearDbAsk">Clear database</button>
+          <button type="button" class="btn btn-sm" id="btnCloseAdmin">Close</button>
         </div>
       </div>
 
-      <!-- In-page Clear Database Confirmation Banner -->
-      <div class="inline-banner banner-danger" id="clearConfirmBanner" role="alert">
-        <span><strong>Confirm database reset:</strong> This will erase all QA ticket groups from the shared database for all team members.</span>
+      <!-- In-page clear confirmation -->
+      <div class="inline-banner banner-danger" id="clearConfirmBox" role="alert">
+        <span><strong>Confirm database reset:</strong> This clears all synced QA records for everyone viewing the Team View.</span>
         <div class="chips-wrap">
-          <button type="button" class="btn btn-danger btn-sm" id="btnClearDbConfirm">Yes, clear database</button>
-          <button type="button" class="btn btn-sm" id="btnClearDbCancel">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnClearDbYes">Yes, clear database</button>
+          <button type="button" class="btn btn-sm" id="btnClearDbNo">Cancel</button>
         </div>
       </div>
 
-      <label class="field-label" for="adminJsonInput">Paste Weekly QA JSON Array (agent-week review groups)</label>
+      <label class="field-label" for="pasteJsonArea">Paste QA JSON</label>
       <textarea
-        id="adminJsonInput"
+        id="pasteJsonArea"
         class="json-textarea"
-        placeholder='[{"week_start":"2026-12-14","agent":"Riley","tickets":[{"id":"T1","topic":"...","scores":{"csat":4,"accuracy":4,"efficiency":4,"ownership":4,"communication":4},"macro_pct":45,"flags":[],"policy_error":false,"notes":"...","better_answer":"..."}]}]'
+        placeholder='[{"week_start":"2026-12-14","agent":"Riley","tickets":[{"id":"T1","topic":"Example topic","scores":{"accuracy":4,"csat":4,"efficiency":4,"ownership":4,"communication":4},"macro_pct":45,"flags":[],"policy_error":false,"notes":"Ticket review note","better_answer":"Coaching action"}]}]'
       ></textarea>
 
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
         <div class="chips-wrap">
-          <button type="button" class="btn btn-sm" id="btnValidateJson">Validate &amp; Preview</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnSaveSyncJson">Save &amp; Sync to Team Database</button>
+          <button type="button" class="btn btn-sm" id="btnValidateJson">Validate JSON</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveSyncDb">Save &amp; Sync to Team Database</button>
         </div>
-        <span class="ticket-meta" id="adminValidationMsg">Ready to validate JSON input.</span>
+        <span class="ticket-meta" id="adminStatusMsg">Ready for QA JSON input.</span>
       </div>
+
+      <div class="preview-summary-box" id="jsonPreviewBox"></div>
     </section>
 
-    <!-- STEP 01 - PERIOD & AGENT SELECTOR -->
-    <section class="step-section" aria-labelledby="step01Heading">
+    <!-- STEP 01: PERIOD & AGENT FILTERS -->
+    <section class="step-section" aria-labelledby="step01Title">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-pill">STEP 01</span>
-          <h2 class="step-heading" id="step01Heading">PERIOD &amp; AGENT SELECTOR</h2>
+          <h2 class="step-heading" id="step01Title">Period &amp; Agent Filters</h2>
         </div>
         <div class="chips-wrap">
-          <span class="ticket-meta" id="storageStatsBadge">0 tickets synced</span>
+          <span class="ticket-meta" id="recordsMeta">0 tickets synced</span>
           <button type="button" class="btn btn-sm" id="btnResetFilters">Reset filters</button>
         </div>
       </div>
@@ -1236,111 +944,117 @@
             <select id="weekSelect" class="select-input"></select>
           </div>
         </div>
-
         <div>
           <span class="field-label">Agent Filter</span>
-          <div class="chips-wrap" id="agentChipsContainer"></div>
+          <div class="chips-wrap" id="agentFilterChips"></div>
         </div>
       </div>
     </section>
 
-    <!-- STEP 02 - SCORING VIEW -->
-    <section class="step-section" aria-labelledby="step02Heading">
+    <!-- STEP 02: EDITABLE SCORING WEIGHTS -->
+    <section class="step-section" aria-labelledby="step02Title">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-pill">STEP 02</span>
-          <h2 class="step-heading" id="step02Heading">SCORING VIEW</h2>
+          <h2 class="step-heading" id="step02Title">Editable Scoring Weights</h2>
         </div>
         <div class="chips-wrap">
-          <div class="segmented-toggle" role="tablist" aria-label="Scoring view mode">
-            <button type="button" class="seg-btn active" id="btnViewCards" role="tab" aria-selected="true">Card View</button>
-            <button type="button" class="seg-btn" id="btnViewRaw" role="tab" aria-selected="false">Raw JSON</button>
-          </div>
-          <button type="button" class="btn btn-sm" id="btnCopyRawJson">Copy JSON</button>
-        </div>
-      </div>
-
-      <!-- Editable Weights Bar -->
-      <div class="weights-panel">
-        <div class="weights-top">
-          <div class="chips-wrap">
-            <span style="font-size: 12px; font-weight: 700; color: var(--text-primary);">SCORING WEIGHTS (%)</span>
-            <span class="badge band-excellent" id="weightSumBadge">Total: 100%</span>
-            <span style="font-size: 11px; color: var(--text-muted);">Efficiency is capped at 3 if Accuracy &lt; 3. A policy error caps that ticket's score at 60.</span>
-          </div>
+          <span class="badge band-strong" id="weightTotalBadge">Total: 100%</span>
           <button type="button" class="btn btn-sm" id="btnResetWeights">Reset weights</button>
         </div>
-        <div class="weights-grid" id="weightsGrid">
-          <div class="weight-chip">
-            <label for="w_accuracy">Accuracy</label>
-            <input type="number" id="w_accuracy" min="0" max="100" step="1" value="30" />
-          </div>
-          <div class="weight-chip">
-            <label for="w_communication">Comm.</label>
-            <input type="number" id="w_communication" min="0" max="100" step="1" value="15" />
-          </div>
-          <div class="weight-chip">
-            <label for="w_ownership">Ownership</label>
-            <input type="number" id="w_ownership" min="0" max="100" step="1" value="15" />
-          </div>
-          <div class="weight-chip">
-            <label for="w_csat">CSAT / Res.</label>
-            <input type="number" id="w_csat" min="0" max="100" step="1" value="25" />
-          </div>
-          <div class="weight-chip">
-            <label for="w_efficiency">Efficiency</label>
-            <input type="number" id="w_efficiency" min="0" max="100" step="1" value="15" />
-          </div>
+      </div>
+
+      <div class="weights-grid">
+        <div class="weight-chip">
+          <label for="w_accuracy">Accuracy</label>
+          <input type="number" id="w_accuracy" min="0" max="100" value="30" />
+        </div>
+        <div class="weight-chip">
+          <label for="w_communication">Comm.</label>
+          <input type="number" id="w_communication" min="0" max="100" value="15" />
+        </div>
+        <div class="weight-chip">
+          <label for="w_ownership">Ownership</label>
+          <input type="number" id="w_ownership" min="0" max="100" value="15" />
+        </div>
+        <div class="weight-chip">
+          <label for="w_csat">CSAT / Res.</label>
+          <input type="number" id="w_csat" min="0" max="100" value="25" />
+        </div>
+        <div class="weight-chip">
+          <label for="w_efficiency">Efficiency</label>
+          <input type="number" id="w_efficiency" min="0" max="100" value="15" />
         </div>
       </div>
-
-      <!-- Cards Container -->
-      <div id="scoringCardsView"></div>
-
-      <!-- Raw JSON Container -->
-      <div id="scoringRawView" style="display: none;">
-        <pre class="raw-json-box" id="rawJsonOutput"></pre>
-      </div>
+      <p class="ticket-meta" style="margin-top: 10px;">
+        Scoring rules: Weighted average scaled to 100. Efficiency is capped at 3 if Accuracy is 2 or lower. Critical errors (policy_error) cap the ticket score at 60.
+      </p>
     </section>
 
-    <!-- STEP 03 - REPORTS & ACTIONS -->
-    <section class="step-section" aria-labelledby="step03Heading">
+    <!-- STEP 03: SCORECARD DASHBOARD -->
+    <section class="step-section" aria-labelledby="step03Title">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-pill">STEP 03</span>
-          <h2 class="step-heading" id="step03Heading">REPORTS &amp; ACTIONS</h2>
+          <h2 class="step-heading" id="step03Title">Scorecard Dashboard</h2>
         </div>
         <div class="chips-wrap">
-          <button type="button" class="btn btn-primary btn-sm" id="btnOpenScorecardModal">Open Agent Scorecard</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenModal">Open Agent Scorecard</button>
         </div>
       </div>
 
-      <div class="report-stack" id="reportsContainer"></div>
+      <!-- KPIs -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Leaderboard Table -->
+      <div class="sub-panel">
+        <div class="sub-panel-header">
+          <h3 class="sub-panel-title">Leaderboard (Click agent or button for ticket breakdown)</h3>
+          <span class="ticket-meta">Click headers to sort</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr id="leaderboardHead"></tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Coaching Actions -->
+      <div class="sub-panel" style="margin-bottom: 0;">
+        <div class="sub-panel-header">
+          <h3 class="sub-panel-title" id="coachingTitle">Coaching Actions</h3>
+          <span class="ticket-meta">Mark done updates sync in real time across the team</span>
+        </div>
+        <div class="coaching-grid" id="coachingGrid"></div>
+      </div>
     </section>
 
     <footer class="app-footer">
       <span>CHIPS.GG QA SCORECARD</span>
-      <span>&bull;</span>
+      <span>|</span>
       <span>Real-time Team Sync</span>
-      <span>&bull;</span>
-      <button type="button" class="footer-admin-link" id="btnFooterAdminToggle">Admin Mode</button>
+      <span>|</span>
+      <button type="button" class="footer-link" id="btnFooterAdmin">Admin Mode</button>
     </footer>
   </div>
 
   <!-- AGENT SCORECARD MODAL -->
-  <div class="modal-backdrop" id="scorecardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="agentModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="chips-wrap">
-          <h3 id="modalTitle" style="font-size: 16px; font-weight: 700;">Agent Monthly Scorecard</h3>
+          <h3 id="modalHeading" style="font-size: 16px; font-weight: 700;">Agent Scorecard</h3>
           <select id="modalAgentSelect" class="select-input" style="width: auto; min-width: 140px; padding: 6px 10px;"></select>
         </div>
         <div class="chips-wrap">
-          <button type="button" class="btn btn-primary btn-sm" id="btnCopyScorecard">Copy scorecard</button>
-          <button type="button" class="btn btn-sm" id="btnCloseScorecardModal">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopySummary">Copy Summary</button>
+          <button type="button" class="btn btn-sm" id="btnCloseModal">Close</button>
         </div>
       </div>
-      <div class="modal-body" id="modalBodyContent"></div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
@@ -1351,384 +1065,251 @@
 
     const DEFAULT_WEIGHTS = {
       accuracy: 30,
-      communication: 15,
-      ownership: 15,
       csat: 25,
-      efficiency: 15
+      efficiency: 15,
+      ownership: 15,
+      communication: 15
     };
 
     const AREA_META = [
-      { key: "csat", label: "CSAT / Resolution", short: "CSAT" },
-      { key: "accuracy", label: "Accuracy", short: "Acc" },
-      { key: "efficiency", label: "Efficiency", short: "Eff" },
-      { key: "ownership", label: "Ownership", short: "Own" },
-      { key: "communication", label: "Communication", short: "Comm" }
+      { key: "accuracy", label: "Accuracy" },
+      { key: "csat", label: "CSAT / Resolution" },
+      { key: "efficiency", label: "Efficiency" },
+      { key: "ownership", label: "Ownership" },
+      { key: "communication", label: "Communication" }
     ];
 
-    // Initial 30 ticket reviews across 2026-11-30 and 2026-12-07
-    const SEED_QA_DATA = [
+    // 30 seeded ticket reviews: 5 agents x 2 weeks x 3 tickets per week
+    const SEED_DATA = [
       {
-        "week_start": "2026-11-30",
-        "agent": "Riley",
-        "tickets": [
-          { "id": "T1", "topic": "Rakeback boost: why only $0.05, how calculated, when it ends", "scores": { "csat": 2.0, "accuracy": 2.3333, "efficiency": 2.0, "ownership": 2.25, "communication": 2.5 }, "macro_pct": 30, "flags": [], "policy_error": false, "notes": "Answered 2 of 3 questions; skipped the calculation question until the customer repeated it, then said it had no computation and did not escalate. A player FAQ with the basic rakeback math exists but wasn't shared (KB use scored 1). Customer's $0.30 vs $0.05 gap was never checked. Stock closer after a non-answer; customer went silent. Expiry pasted raw (milliseconds, no timezone). If the ticket was closed as resolved, mark as critical error. Macro share counts one-line stock phrases by word. Timestamps and CSAT not available.", "better_answer": "Review the ticket together. Practise the escalation path for boost and rakeback questions. Share the player FAQ with the basic rakeback math. Format dates with a timezone." },
-          { "id": "T2", "topic": "Chat unlock after a $100 deposit", "scores": { "csat": 2.6667, "accuracy": 3.0, "efficiency": 3.0, "ownership": 3.3333, "communication": 2.5 }, "macro_pct": 65, "flags": [], "policy_error": false, "notes": "One-line answer: $1000 wager needed (not verified against chat rules). No progress so far, no eligible games, no way to check. Customer's 'Lmao' ignored; went straight to the stock closer. Fast but incomplete. Macro share is stock open and close lines by word. A chat-unlock FAQ exists (there is no macro) and wasn't linked. Timestamps and CSAT not available.", "better_answer": "Rewrite the reply together. Link the chat-unlock FAQ in the reply." },
-          { "id": "T3", "topic": "Kick streamer asking for a 2-week partnership", "scores": { "csat": 3.3333, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 3.0, "communication": 3.0 }, "macro_pct": 100, "flags": ["macro_heavy"], "policy_error": false, "notes": "Right macro and routing (FAQ plus marketing email), accurate, reasonable length. About 100% pasted: no mention of Kick or the 2-week request, no expectation set on whether short-term deals exist, customer must restate everything by email. Per the team's process, the agent should also have posted to the marketing team about the 2-week deal request (marketing decides whether a trial is possible); that post is missing, so Policy and Handoff were lowered. Timestamps and CSAT not available.", "better_answer": "Coach a short opener that names the platform and the requested timeframe. For a short-term deal request, post to the marketing team with the details; marketing decides whether a trial is possible." }
+        week_start: "2026-11-30",
+        agent: "Riley",
+        tickets: [
+          { id: "T1", topic: "Rakeback boost calculation", scores: { accuracy: 2.3, csat: 2.0, efficiency: 2.0, ownership: 2.3, communication: 2.5 }, macro_pct: 30, flags: [], policy_error: false, notes: "Skipped calculation explanation until repeat ask and did not share FAQ.", better_answer: "Share player FAQ with rakeback math and format expiry dates with timezone." },
+          { id: "T2", topic: "Chat unlock after deposit", scores: { accuracy: 3.0, csat: 2.7, efficiency: 3.0, ownership: 3.3, communication: 2.5 }, macro_pct: 65, flags: [], policy_error: false, notes: "One-line answer without progress check or eligible games.", better_answer: "Link the chat-unlock FAQ and state current wager progress." },
+          { id: "T3", topic: "Kick 2-week partnership inquiry", scores: { accuracy: 3.7, csat: 3.3, efficiency: 4.0, ownership: 3.0, communication: 3.0 }, macro_pct: 100, flags: ["macro_heavy"], policy_error: false, notes: "Accurate email routing but missing internal marketing team post.", better_answer: "Add a custom opener naming Kick and post details to marketing." }
         ]
       },
       {
-        "week_start": "2026-11-30",
-        "agent": "Kris",
-        "tickets": [
-          { "id": "T1", "topic": "Rakeback or bonus request; reload shown as claimable but missing", "scores": { "csat": 2.0, "accuracy": 3.0, "efficiency": 3.0, "ownership": 2.5, "communication": 2.75 }, "macro_pct": 90, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Customer asked for rakeback or a bonus, then said the reward tab showed a claimable reload but nothing was there. Agent sent a generic reload explainer and closed the ticket without checking the account, explaining rakeback, or addressing the missing reload (possible bug or UI issue never flagged). Reload explainer plus a ~117-word closing promo macro. If the ticket closed as Resolved in Intercom, mark as critical error. Timestamps and CSAT not available.", "better_answer": "Review the ticket together. Practise checking the reward tab and bonus status, and the escalation path for missing rewards. Explain how rakeback works and where to find it, or add that to a macro." },
-          { "id": "T2", "topic": "Which affiliate code is my account under", "scores": { "csat": 4.0, "accuracy": 3.6667, "efficiency": 5.0, "ownership": 4.0, "communication": 3.25 }, "macro_pct": 95, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Direct one-line answer (code lozada) between a stock greeting and a stock 'anything else?'. Code not verified against the account, so Accuracy is provisional. The six-word answer was followed by a ~117-word closing promo macro. Timestamps and CSAT not available.", "better_answer": "The closing promo is an agent-posted macro. Coach sending it only on resolved tickets, not after a refusal or an unresolved issue, and not stacked after a courtesy close." },
-          { "id": "T3", "topic": "Change affiliate code to ZOMANEX", "scores": { "csat": 3.6667, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 3.6667, "communication": 3.0 }, "macro_pct": 95, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Checked ZOMANEX's leaderboard before answering, then explained the rule clearly with an FAQ link. Macro says 'three rules' but lists two; the linked FAQ covers the rest, so no deduction. No date given for when the customer can switch. Courtesy close plus a ~117-word promo close stacked after the customer said okay. Timestamps and CSAT not available.", "better_answer": "Team lead fixes the macro text. Agent reads any macro once before sending." }
+        week_start: "2026-11-30",
+        agent: "Kris",
+        tickets: [
+          { id: "T1", topic: "Missing claimable reload bonus", scores: { accuracy: 3.0, csat: 2.0, efficiency: 3.0, ownership: 2.5, communication: 2.8 }, macro_pct: 90, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Sent generic reload macro without checking the reward tab status.", better_answer: "Verify bonus tab status before closing and escalate missing rewards." },
+          { id: "T2", topic: "Affiliate code lookup", scores: { accuracy: 3.7, csat: 4.0, efficiency: 5.0, ownership: 4.0, communication: 3.3 }, macro_pct: 95, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Direct answer followed by stacked 117-word promo closer.", better_answer: "Send promo footer only when appropriate and not after a short lookup." },
+          { id: "T3", topic: "Change affiliate code request", scores: { accuracy: 3.7, csat: 3.7, efficiency: 4.0, ownership: 3.7, communication: 3.0 }, macro_pct: 95, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Checked leaderboard properly but gave no eligibility date.", better_answer: "Confirm the exact switch date and review macro text before sending." }
         ]
       },
       {
-        "week_start": "2026-11-30",
-        "agent": "Rogin",
-        "tickets": [
-          { "id": "T1", "topic": "Did I win the Pragmatic promo?", "scores": { "csat": 2.6667, "accuracy": 3.3333, "efficiency": 4.0, "ownership": 3.3333, "communication": 3.0 }, "macro_pct": 90, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Good clarifying question, but the customer's reply shows blank (probably an attachment). Answer was a generic prize-crediting macro stating the customer wasn't a selected winner, without checking the promotion's status or the account. No next steps (where winners are announced, when the promotion ends). Prize macro plus a ~117-word closing promo. Timestamps and CSAT not available.", "better_answer": "Critical error: hold the coaching conversation within 3 working days. Policy: self-excluded players are not eligible for promotions, so no promo or new-player macros on those accounts. Team lead checks whether those macros can be blocked on self-excluded accounts. Rule: self-excluded players can't see referrals (no account access until the timer expires; permanent means banned; no one can lift it). Say so plainly when asked." },
-          { "id": "T2", "topic": "Self-exclusion expiry and referral visibility", "scores": { "csat": 2.3333, "accuracy": 2.0, "efficiency": 3.0, "ownership": 3.0, "communication": 2.0 }, "macro_pct": 80, "flags": ["wall_of_text", "macro_heavy", "policy_error"], "policy_error": true, "notes": "Opened with a new-player welcome macro to an existing self-excluded customer and asked for a username although an email was given. Gave the expiry date, but never said plainly that referrals can't be viewed during exclusion (no account access until the timer expires, so the answer is no; the reply only implied it). Closed with a macro promoting challenges, wager races and surprise drops to a self-excluded player: flagged as a critical error (compliance): policy is that self-excluded players are not eligible for promotions. Unclear whether identity was verified. Timestamps and CSAT not available.", "better_answer": "Review both tickets together. Practise checking promotion status and winner lists. Answer every question asked: tell self-excluded players plainly that referrals can't be viewed until the exclusion ends." },
-          { "id": "T3", "topic": "PNL request: last 14, 20 and 30 days", "scores": { "csat": 2.6667, "accuracy": 4.0, "efficiency": 4.0, "ownership": 3.6667, "communication": 3.5 }, "macro_pct": 90, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Figures delivered promptly in a clear list; 14 and 30 day numbers are consistent. Handled the unsupported 20-day request well (stated supported ranges, offered 30 days). Never answered 'how much I lost': no net figure or summary, although the two reports point in opposite directions. Mostly templated, plus a ~117-word closing promo. Timestamps and CSAT not available.", "better_answer": "Add a one-line net summary to the PNL reply. Team lead confirms how bonuses should be treated in that summary." }
+        week_start: "2026-11-30",
+        agent: "Rogin",
+        tickets: [
+          { id: "T1", topic: "Pragmatic promo winner check", scores: { accuracy: 3.3, csat: 2.7, efficiency: 4.0, ownership: 3.3, communication: 3.0 }, macro_pct: 90, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Generic prize macro sent without checking promotion status.", better_answer: "Verify promo end date and winner list before replying." },
+          { id: "T2", topic: "Self-exclusion expiry and referrals", scores: { accuracy: 2.0, csat: 2.3, efficiency: 3.0, ownership: 3.0, communication: 2.0 }, macro_pct: 80, flags: ["wall_of_text", "macro_heavy", "policy_error"], policy_error: true, notes: "Sent promo macro to a self-excluded player (critical compliance error).", better_answer: "Never send promo or welcome macros to self-excluded accounts." },
+          { id: "T3", topic: "PNL request 14, 20, and 30 days", scores: { accuracy: 4.0, csat: 2.7, efficiency: 4.0, ownership: 3.7, communication: 3.5 }, macro_pct: 90, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Accurate figures but missing one-line net loss summary.", better_answer: "Include a clear net summary line at the top of PNL replies." }
         ]
       },
       {
-        "week_start": "2026-11-30",
-        "agent": "Peach",
-        "tickets": [
-          { "id": "T1", "topic": "Collaboration inquiry (Spanish): who to contact", "scores": { "csat": 3.3333, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 3.25, "communication": 3.75 }, "macro_pct": 90, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Correct, quick routing to the Marketing email, but with no mention of what the application should include and no FAQ link. English-only policy, so replying in English is correct. Stock greeting plus a ~117-word closing promo. Timestamps and CSAT not available.", "better_answer": "Review the ticket together. Rule: max cashout on the 200% deposit bonus is unlimited, and the player keeps everything once the wager is complete. Say so in the reply or add it to the macro. Agent reads the relevant terms section before answering a terms question." },
-          { "id": "T2", "topic": "200% deposit bonus: max cashout question", "scores": { "csat": 2.3333, "accuracy": 3.0, "efficiency": 3.0, "ownership": 3.0, "communication": 2.5 }, "macro_pct": 95, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Sent the full ~330-word deposit-bonus macro (greeting has a blank name, 'Hey there ,'). The customer's question on max cashout got a vague 'Depends on your accounts daily limit'. Rule confirmed: max cashout is unlimited and the customer keeps everything once the wager is complete; the reply should have said so. Incomplete rather than incorrect, so not a critical error. Offered to activate the bonus, then closed with the promo macro while the offer was unanswered. Customer's first message not in the paste. Timestamps and CSAT not available.", "better_answer": "Practise a short opener that acknowledges the repeat contact. Check earlier tickets when a customer says they've written before. Add an ETA or status link when known, and agree what agents can say about a provider outage." },
-          { "id": "T3", "topic": "Play'n GO games not loading (French, third contact)", "scores": { "csat": 2.3333, "accuracy": 3.3333, "efficiency": 3.0, "ownership": 2.6667, "communication": 2.5 }, "macro_pct": 90, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Checked with the team and explained the cause (maintenance), but gave no ETA, no alternatives, and no acknowledgement that this was the customer's third contact in two weeks. Cheerful greeting and ~117-word promo footer to a frustrated customer. English-only policy, so replying in English is correct. If the maintenance really has run two weeks, an ETA or status update was owed. Timestamps and CSAT not available.", "better_answer": "Hold the close macro until the customer answers an open offer or the ticket is truly resolved." }
+        week_start: "2026-11-30",
+        agent: "Peach",
+        tickets: [
+          { id: "T1", topic: "Collaboration inquiry routing", scores: { accuracy: 3.7, csat: 3.3, efficiency: 4.0, ownership: 3.3, communication: 3.8 }, macro_pct: 90, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Quick marketing routing without explaining required details.", better_answer: "Link the partnership FAQ and list what to include in the email." },
+          { id: "T2", topic: "200% deposit bonus max cashout", scores: { accuracy: 3.0, csat: 2.3, efficiency: 3.0, ownership: 3.0, communication: 2.5 }, macro_pct: 95, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Vague reply instead of stating max cashout is unlimited.", better_answer: "State clearly that max cashout is unlimited after wager completion." },
+          { id: "T3", topic: "Play n GO games not loading", scores: { accuracy: 3.3, csat: 2.3, efficiency: 3.0, ownership: 2.7, communication: 2.5 }, macro_pct: 90, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Third contact acknowledged poorly with no ETA or alternatives.", better_answer: "Acknowledge repeat contact and provide status link or alternatives." }
         ]
       },
       {
-        "week_start": "2026-11-30",
-        "agent": "Yna",
-        "tickets": [
-          { "id": "T1", "topic": "Year-to-date loss, referral code, monthly wager", "scores": { "csat": 4.3333, "accuracy": 4.3333, "efficiency": 5.0, "ownership": 4.0, "communication": 3.5 }, "macro_pct": 75, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Answered all three questions in one message with the net PNL; figures are consistent (deposited minus withdrawn minus bonuses equals the PNL shown). 'Referral code' was answered with the code the customer is under, which is what 'referral code' means (confirmed). Typos ('taht', 'Year- to-Date') and no currency symbol on the PNL. ~117-word closing promo. Timestamps and CSAT not available.", "better_answer": "Policy: players asking an agent for tips is not allowed. Decline with that reason, in a professional tone. Review the exchange together. Keep personal comments out of customer chats." },
-          { "id": "T2", "topic": "Broken bet, failed withdrawal, bonus request, tip request (reopened thread)", "scores": { "csat": 3.6667, "accuracy": 4.0, "efficiency": 4.0, "ownership": 4.0, "communication": 2.75 }, "macro_pct": 50, "flags": ["wall_of_text"], "policy_error": false, "notes": "Long multi-issue thread (start not in the paste). Verified the tip, reviewed the bets, confirmed the withdrawal on-chain and shared the transaction link, explained the failed status, and answered the bonus question with the weekly bonus timing. Roulette dispute closed as 'no irregularities' with no round ID or next step, and a promo footer followed a disappointed customer. Ended with 'Sorry, I can't. I'm broke.' in reply to a tip request: unprofessional and not the policy reason; not flagged as critical because the customer joked first. Timestamps and CSAT not available.", "better_answer": "Re-read data replies once before sending ('taht', 'Year- to-Date', PNL without a $)." },
-          { "id": "T3", "topic": "Kikabet ownership and restricted country question", "scores": { "csat": 4.3333, "accuracy": 4.3333, "efficiency": 5.0, "ownership": 4.0, "communication": 4.25 }, "macro_pct": 80, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Answered both questions directly (not related to Kikabet; Iran is a restricted country) with the restricted-countries article. One pass, concise, professional. Ownership claim not verified. The promo footer is most of the macro share. Timestamps and CSAT not available.", "better_answer": "Practise including round or bet IDs and a one-line acknowledgement. Agree an escalation path for disputes the customer still contests. Hold the promo footer after a disputed loss." }
+        week_start: "2026-11-30",
+        agent: "Yna",
+        tickets: [
+          { id: "T1", topic: "YTD loss and referral code", scores: { accuracy: 4.3, csat: 4.3, efficiency: 5.0, ownership: 4.0, communication: 3.5 }, macro_pct: 75, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Answered all three questions accurately with minor typos.", better_answer: "Proofread data replies and include currency symbols on PNL." },
+          { id: "T2", topic: "Withdrawal, bonus, and tip request", scores: { accuracy: 4.0, csat: 3.7, efficiency: 4.0, ownership: 4.0, communication: 2.8 }, macro_pct: 50, flags: ["wall_of_text"], policy_error: false, notes: "Strong investigation but informal joke when declining tip request.", better_answer: "Decline tip requests professionally citing policy." },
+          { id: "T3", topic: "Restricted country policy", scores: { accuracy: 4.3, csat: 4.3, efficiency: 5.0, ownership: 4.0, communication: 4.3 }, macro_pct: 80, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Concise, accurate answer with restricted-countries FAQ link.", better_answer: "Keep concise tone and omit heavy promo footer if not needed." }
         ]
       },
       {
-        "week_start": "2026-12-07",
-        "agent": "Riley",
-        "tickets": [
-          { "id": "T1", "topic": "Request for permanent self-exclusion", "scores": { "csat": 2.6667, "accuracy": 1.6667, "efficiency": 2.0, "ownership": 3.0, "communication": 2.75 }, "macro_pct": 70, "flags": ["wall_of_text", "macro_heavy", "policy_error"], "policy_error": true, "notes": "Customer asked to be excluded permanently and said they don't want to gamble anymore. Asked for a username and the reason before giving the steps; neither was needed for a customer-run process. Steps were clear, but nothing explained that permanent exclusion is a total ban no one can lift, and no support resources were offered. Then sent the promo macro (giveaways, reloads, spins) to a customer who said they want to stop gambling: flagged as a critical error (borderline to the written policy because the exclusion wasn't completed yet). The inactivity auto-message isn't counted as agent text. Timestamps and CSAT not available.", "better_answer": "Critical error: hold the coaching conversation within 3 working days. Review the ticket together. Agree a short script for self-exclusion requests (no username or reason questions unless required, state permanence, no promo macros). Team lead confirms whether support or responsible-gambling resources should be offered." },
-          { "id": "T2", "topic": "Daily withdrawal limit: reset time and how to raise it", "scores": { "csat": 3.0, "accuracy": 3.3333, "efficiency": 3.0, "ownership": 3.3333, "communication": 3.25 }, "macro_pct": 75, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Answered both sub-questions (24-hour reset; level needed for a higher limit) but gave no numbers or link on how limits and levels work; the clarifying question added a turn. 24-hour answer not verified. ~88-word promo close after a 17-word answer. Timestamps and CSAT not available.", "better_answer": "Review both tickets. Practise answering first and asking only what's needed. Add the daily limit and level details, or an FAQ link, to the reply." },
-          { "id": "T3", "topic": "Get VIP host to message the customer; cash reload request", "scores": { "csat": 1.6667, "accuracy": 3.0, "efficiency": 3.0, "ownership": 2.75, "communication": 2.75 }, "macro_pct": 75, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Routed the request to the VIP host (right call, since reloads are granted by VIP hosts), but 'Not sure about this' on the reload question gave no explanation of how reloads work, no timeline, and no sign the host was actually told. Closed with 'Glad we could get that sorted for you' on an unresolved ticket; if the ticket was marked Resolved, that is a critical error. Timestamps and CSAT not available.", "better_answer": "Share the reload explanation (reloads are granted by VIP hosts to eligible players). Post the request and the player's details to the host. Hold the close macro until the ticket is resolved." }
+        week_start: "2026-12-07",
+        agent: "Riley",
+        tickets: [
+          { id: "T1", topic: "Permanent self-exclusion request", scores: { accuracy: 1.7, csat: 2.7, efficiency: 2.0, ownership: 3.0, communication: 2.8 }, macro_pct: 70, flags: ["wall_of_text", "macro_heavy", "policy_error"], policy_error: true, notes: "Sent promo macro to a player requesting permanent self-exclusion.", better_answer: "Explain permanence clearly, omit promo macros, and hold 1-on-1 review." },
+          { id: "T2", topic: "Daily withdrawal limit reset", scores: { accuracy: 3.3, csat: 3.0, efficiency: 3.0, ownership: 3.3, communication: 3.3 }, macro_pct: 75, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Answered both questions without sharing limit numbers or FAQ.", better_answer: "Include the daily limit table or link directly to the FAQ." },
+          { id: "T3", topic: "VIP host and reload request", scores: { accuracy: 3.0, csat: 1.7, efficiency: 3.0, ownership: 2.8, communication: 2.8 }, macro_pct: 75, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Closed with resolved phrasing while host handoff was pending.", better_answer: "Explain VIP host reload rules and keep ticket open until handoff completes." }
         ]
       },
       {
-        "week_start": "2026-12-07",
-        "agent": "Kris",
-        "tickets": [
-          { "id": "T1", "topic": "Self-ban on another account; bonus requests from a second account", "scores": { "csat": 1.6667, "accuracy": 1.6667, "efficiency": 2.0, "ownership": 3.0, "communication": 2.0 }, "macro_pct": 85, "flags": ["wall_of_text", "macro_heavy", "policy_error"], "policy_error": true, "notes": "Thread starts mid-conversation. First reply was right (a self-ban can't be reversed). The customer, writing from another account and saying they can't deposit because of personal issues but want to play, kept asking for a bonus. Kris sent the full deposit-bonus macro, said the only available bonus is the deposit bonus, replied '???', suggested watching Discord for giveaways and promotions, and closed with the promo footer. Flagged as a critical error: promotions offered to a customer who had self-excluded (policy: not eligible). Linked-account checks are done in the backend by the team lead, so no escalation was expected of the agent; the problem is the promotions offered. Confusing replies about the account display ('guess or an anonymous entry'). Timestamps and CSAT not available.", "better_answer": "Critical error: hold the coaching conversation within 3 working days. Review the ticket together. Linked-account checks are done in the backend by the team lead, so the agent's job is to state plainly that self-excluded players aren't eligible for promotions and not to offer any. Team lead confirms whether promo macros can be blocked on those accounts. Agree a short script." },
-          { "id": "T2", "topic": "Lossback bonus request", "scores": { "csat": 4.0, "accuracy": 4.0, "efficiency": 3.0, "ownership": 4.0, "communication": 3.75 }, "macro_pct": 80, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Checked the account and explained clearly that rakeback, weekly and monthly bonuses start at Flipper I (Level 20) and that the customer is close; gave alternatives. Two small-talk turns before the answer, so the customer re-asked. Level threshold not verified. Courtesy close plus ~117-word promo close stacked. Timestamps and CSAT not available.", "better_answer": "Review the exchange together. Practise a clear message when an account can't be identified (ask them to log in or give their username)." },
-          { "id": "T3", "topic": "When can I deposit more chips into the Vault", "scores": { "csat": 2.6667, "accuracy": 4.0, "efficiency": 3.0, "ownership": 3.3333, "communication": 3.25 }, "macro_pct": 95, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Pasted the vault-update macro (no news; the team is working on a new rewards concept). Clear, but it ignored the customer's situation (part of their chips are already in the vault; nothing said about those) and the first reply was a greeting only, so the customer re-asked. ~117-word promo footer. Timestamps and CSAT not available.", "better_answer": "Open with a greeting plus the answer, or the check being made. Cut small-talk turns when the customer has already asked. Add a line to the vault reply on what customers with funds already in the vault can do." }
+        week_start: "2026-12-07",
+        agent: "Kris",
+        tickets: [
+          { id: "T1", topic: "Bonus ask after self-ban", scores: { accuracy: 1.7, csat: 1.7, efficiency: 2.0, ownership: 3.0, communication: 2.0 }, macro_pct: 85, flags: ["wall_of_text", "macro_heavy", "policy_error"], policy_error: true, notes: "Offered deposit bonus and Discord promos to a self-excluded user.", better_answer: "State plainly that self-excluded players are ineligible for promotions." },
+          { id: "T2", topic: "Lossback bonus eligibility", scores: { accuracy: 4.0, csat: 4.0, efficiency: 3.0, ownership: 4.0, communication: 3.8 }, macro_pct: 80, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Great explanation of Flipper I (Level 20) threshold and progress.", better_answer: "Lead directly with the answer to avoid extra small-talk turns." },
+          { id: "T3", topic: "Vault deposit availability", scores: { accuracy: 4.0, csat: 2.7, efficiency: 3.0, ownership: 3.3, communication: 3.3 }, macro_pct: 95, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Accurate vault update macro but missed existing vault balance note.", better_answer: "Add a tailored sentence about chips already stored in the vault." }
         ]
       },
       {
-        "week_start": "2026-12-07",
-        "agent": "Rogin",
-        "tickets": [
-          { "id": "T1", "topic": "VIP tier progress vs wager; 'used to have a VIP host'; free spins or reload request", "scores": { "csat": 2.6667, "accuracy": 2.3333, "efficiency": 2.0, "ownership": 2.75, "communication": 2.75 }, "macro_pct": 80, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Customer's wager was above the listed tier requirement and they asked why they were on a lower tier; they also said they used to have a VIP host. First explanation said wagers don't carry over and showed 15.69% progress toward $1,000,000; later corrected, with an apology, to 'progress is cumulative, a lifetime XP milestone, and XP differs from total wagered'. Treating the second explanation as correct (pending confirmation). The VIP host question was never answered. Later said reloads are 'awarded automatically based on activity', which conflicts with the reload macro (reloads are granted by VIP hosts). A screenshot was offered, then requested from the customer. Several long macro-style replies and a ~117-word promo close. Timestamps and CSAT not available.", "better_answer": "Review the exchange together. Practise a short acknowledgement that names what was reported (the harassment and threats) before saying it was forwarded. Hold the promo footer after distressing tickets." },
-          { "id": "T2", "topic": "Request to change profile picture", "scores": { "csat": 3.0, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 3.3333, "communication": 3.5 }, "macro_pct": 80, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Told the customer to send the picture and that they would be notified once done, then replied 'Seen. Will close for now.' and closed the ticket before the customer sent anything. No image requirements or timeline given. ~117-word promo close. Timestamps and CSAT not available.", "better_answer": "Review the two explanations together. Confirm how VIP progress is calculated (cumulative lifetime XP) and share the FAQ. Team lead confirms who handles VIP host requests and reloads, and agents use that answer." },
-          { "id": "T3", "topic": "Report of sexual harassment and threats by another user (live chat and Discord)", "scores": { "csat": 3.0, "accuracy": 3.3333, "efficiency": 3.0, "ownership": 3.0, "communication": 2.75 }, "macro_pct": 95, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Customer reported another user sending sexually abusive messages and threats of sexual harm in live chat and Discord, and asked for him to be muted. Replied twice with stock lines ('already forwarded and handled'; 'we appreciate your concern... rest assured'). Per the team, proper acknowledgement and etiquette is the acceptable standard, so the missing evidence request and confirmation are not deducted and the critical error flag was removed. Still weak on acknowledgement: no apology or empathy for the harassment, and the second reply read the report as a reputation concern. Then the ~117-word promo footer after a distressing report. Timestamps and CSAT not available.", "better_answer": "Keep the ticket open until the picture arrives. Add the image requirements and the expected timeline to the reply." }
+        week_start: "2026-12-07",
+        agent: "Rogin",
+        tickets: [
+          { id: "T1", topic: "VIP tier XP vs wager progress", scores: { accuracy: 2.3, csat: 2.7, efficiency: 2.0, ownership: 2.8, communication: 2.8 }, macro_pct: 80, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Conflicting reload explanation and skipped VIP host question.", better_answer: "Confirm cumulative XP rule and answer every sub-question asked." },
+          { id: "T2", topic: "Profile picture update", scores: { accuracy: 3.7, csat: 3.0, efficiency: 4.0, ownership: 3.3, communication: 3.5 }, macro_pct: 80, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Closed ticket before customer uploaded the requested image.", better_answer: "Keep ticket open until image is received and share size limits." },
+          { id: "T3", topic: "Harassment report escalation", scores: { accuracy: 3.3, csat: 3.0, efficiency: 3.0, ownership: 3.0, communication: 2.8 }, macro_pct: 95, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Promo footer sent after a distressing harassment report.", better_answer: "Express empathy first and remove promo footer on sensitive tickets." }
         ]
       },
       {
-        "week_start": "2026-12-07",
-        "agent": "Peach",
-        "tickets": [
-          { "id": "T1", "topic": "Withdrawal: how long does it take", "scores": { "csat": 2.3333, "accuracy": 3.3333, "efficiency": 3.0, "ownership": 4.0, "communication": 3.0 }, "macro_pct": 85, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Customer asked how long a withdrawal takes. First reply was a generic 'friendly reminder' macro that never gave a timeframe. After the customer named the method (Debitwallet), Peach checked and said it had been processed and 'should reflect shortly', with no transaction reference or expected time. Checking the status was good ownership. ~117-word promo close. Timestamps and CSAT not available.", "better_answer": "Review the ticket together. Team lead shares expected withdrawal times by method. Add them to the reply or an FAQ link. Ask for the method in the first reply." },
-          { "id": "T2", "topic": "Bonus for new accounts; delete-and-recreate and relative's account on same PC", "scores": { "csat": 2.3333, "accuracy": 3.6667, "efficiency": 2.0, "ownership": 3.3333, "communication": 2.0 }, "macro_pct": 65, "flags": ["wall_of_text"], "policy_error": false, "notes": "Thread starts mid-conversation. Policy answers looked right (the bonus is for newly created accounts; multiple accounts are against the ToS; a relative's account on the same PC counts as a multi-account), consistent with the team's multi-account checks. But the customer's new question (delete the account and recreate it to claim the bonus) got 'Please read my previous message' twice: curt and borderline dismissive, and it prolonged the thread (not flagged as critical). 'Join community activities' was the only alternative offered; no mention of bonuses for existing accounts. Suspected multi-accounts are checked in the backend by the team lead before a verdict, so no escalation was expected. ~117-word promo close. Timestamps and CSAT not available.", "better_answer": "Review the exchange together. Practise a calm one-line restatement and an alternative (bonuses available to existing accounts)." },
-          { "id": "T3", "topic": "Sportsbook bet settlement dispute (card market)", "scores": { "csat": 4.3333, "accuracy": 4.3333, "efficiency": 3.0, "ownership": 4.25, "communication": 3.5 }, "macro_pct": 50, "flags": ["wall_of_text"], "policy_error": false, "notes": "Strong investigation: verified the settlement with the provider, gave a holding update, then sent the evidence (match report, video from the 93rd minute, rule 1.16.3 on cards shown after regular time) and a clear conclusion. Weaker points: greeting-only first reply so the customer had to say 'hey', pasted provider text with an '[Image unavailable]' artifact, no acknowledgement of the loss, and a promo footer after a lost-bet dispute. Verdict not independently verified. Worth using as a training example. Timestamps and CSAT not available.", "better_answer": "Open with the greeting plus 'I'm checking X'. Remove artifacts such as '[Image unavailable]' from pasted text. Use the bet-settlement reply as a training example for evidence-based disputes." }
+        week_start: "2026-12-07",
+        agent: "Peach",
+        tickets: [
+          { id: "T1", topic: "Withdrawal timeframe check", scores: { accuracy: 3.3, csat: 2.3, efficiency: 3.0, ownership: 4.0, communication: 3.0 }, macro_pct: 85, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Good status check ownership but no ETA or transaction reference.", better_answer: "Ask for payment method immediately and share typical ETA." },
+          { id: "T2", topic: "Multi-account bonus inquiry", scores: { accuracy: 3.7, csat: 2.3, efficiency: 2.0, ownership: 3.3, communication: 2.0 }, macro_pct: 65, flags: ["wall_of_text"], policy_error: false, notes: "Policy answer accurate but replied dismissively twice.", better_answer: "Use a calm one-line restatement and mention existing-user promos." },
+          { id: "T3", topic: "Sportsbook card market dispute", scores: { accuracy: 4.3, csat: 4.3, efficiency: 3.0, ownership: 4.3, communication: 3.5 }, macro_pct: 50, flags: ["wall_of_text"], policy_error: false, notes: "Strong evidence-based investigation with match report and rule citation.", better_answer: "Remove pasted image artifacts and omit promo footer after lost bet." }
         ]
       },
       {
-        "week_start": "2026-12-07",
-        "agent": "Yna",
-        "tickets": [
-          { "id": "T1", "topic": "Give me all my bonuses (monthly to lossback) and overall stats", "scores": { "csat": 2.6667, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 4.0, "communication": 3.25 }, "macro_pct": 85, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Customer asked for all bonuses 'from monthly to lossback' plus overall stats. Gave the all-time stats in one message (typo 'Here's you all-time stats') and said no bonuses are available, but never explained eligibility for monthly or lossback bonuses or what the customer could do (compare Kris's lossback reply, which gave the Level 20 requirement and the customer's progress). ~117-word promo close. Timestamps and CSAT not available.", "better_answer": "Review the two tickets next to Kris's lossback reply. Team lead confirms the eligibility rules to quote. Add a 'no bonus available' reply that includes the requirements and next steps." },
-          { "id": "T2", "topic": "Bonus request", "scores": { "csat": 2.0, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 3.0, "communication": 3.25 }, "macro_pct": 95, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Checked and said the stats don't meet the requirements, with no detail on which requirements or how to qualify, and no mention of other available bonuses. Closed with 'Glad we could get that sorted for you' plus the promo macro after a denial. Very short; mostly stock lines. Timestamps and CSAT not available.", "better_answer": "Use a neutral closing line after a denial. Re-read replies once before sending." },
-          { "id": "T3", "topic": "Is my account capped, or can I deposit, cash out and play freely", "scores": { "csat": 3.3333, "accuracy": 3.6667, "efficiency": 4.0, "ownership": 4.0, "communication": 4.0 }, "macro_pct": 85, "flags": ["wall_of_text", "macro_heavy"], "policy_error": false, "notes": "Asked for the username (needed for the lookup), then answered 'You can deposit, cash out, and play whenever you want.' The answer doesn't mention the daily withdrawal limit that other tickets this week describe, so it may be incomplete (pending the rule). Typed courtesy close plus the ~117-word promo close. Timestamps and CSAT not available.", "better_answer": "Team lead confirms what limits apply and how agents should answer 'is my account capped'. Check the account's limit before answering." }
+        week_start: "2026-12-07",
+        agent: "Yna",
+        tickets: [
+          { id: "T1", topic: "All bonuses and overall stats", scores: { accuracy: 3.7, csat: 2.7, efficiency: 4.0, ownership: 4.0, communication: 3.3 }, macro_pct: 85, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Stats provided clearly but skipped lossback eligibility requirements.", better_answer: "Include Level 20 eligibility details when no bonuses are available." },
+          { id: "T2", topic: "General bonus request denial", scores: { accuracy: 3.7, csat: 2.0, efficiency: 4.0, ownership: 3.0, communication: 3.3 }, macro_pct: 95, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "No criteria explained and cheerful closing line sent after denial.", better_answer: "Use a neutral closing line and list how to qualify next time." },
+          { id: "T3", topic: "Account cap verification", scores: { accuracy: 3.7, csat: 3.3, efficiency: 4.0, ownership: 4.0, communication: 4.0 }, macro_pct: 85, flags: ["wall_of_text", "macro_heavy"], policy_error: false, notes: "Clear lookup but did not mention standard daily withdrawal limit.", better_answer: "Confirm daily withdrawal limits alongside account status." }
         ]
       }
     ];
 
-    // App State
-    let state = {
+    const state = {
       records: [],
       weights: { ...DEFAULT_WEIGHTS },
       coachingDone: {},
       selectedMonth: "",
       selectedWeek: "ALL",
       selectedAgent: "ALL",
-      viewMode: "cards",
-      expandedAgents: {},
       sortCol: "score",
       sortDir: "desc",
       adminMode: false,
-      user: null,
       db: null,
-      appId: "default-app-id"
+      user: null,
+      appId: "default-app-id",
+      isLive: false
     };
 
-    function setSyncPill(mode, text) {
-      const pill = document.getElementById("syncStatusPill");
-      const label = document.getElementById("syncStatusText");
+    function setSyncStatus(mode, text) {
+      const pill = document.getElementById("syncPill");
+      const label = document.getElementById("syncText");
       pill.className = "sync-pill" + (mode === "live" ? "" : " " + mode);
       label.textContent = text;
     }
 
-    function showToast(msg, isError = false) {
-      const banner = document.getElementById("statusToastBanner");
-      const text = document.getElementById("statusToastText");
-      banner.className = "inline-banner visible " + (isError ? "banner-danger" : "banner-success");
-      text.textContent = msg;
+    function showToast(msg, isDanger = false) {
+      const banner = document.getElementById("toastBanner");
+      banner.className = "inline-banner visible " + (isDanger ? "banner-danger" : "banner-info");
+      document.getElementById("toastMessage").textContent = msg;
       setTimeout(() => {
         banner.classList.remove("visible");
       }, 4500);
     }
 
-    function formatWeekLabel(isoDate) {
-      const parts = isoDate.split("-");
-      if (parts.length !== 3) return "Week of " + isoDate;
-      const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      return "Week of " + months[d.getUTCMonth()] + " " + String(d.getUTCDate()).padStart(2, "0") + ", " + d.getUTCFullYear();
-    }
-
     function formatMonthLabel(ym) {
       const parts = ym.split("-");
       if (parts.length !== 2) return ym;
-      const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-      const mIdx = Number(parts[1]) - 1;
-      return (months[mIdx] || parts[1]) + " " + parts[0];
+      const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      return (names[Number(parts[1]) - 1] || parts[1]) + " " + parts[0];
     }
 
-    function getMonthFromWeek(weekStart) {
-      return weekStart.slice(0, 7);
+    function formatWeekLabel(iso) {
+      const parts = iso.split("-");
+      if (parts.length !== 3) return "Week of " + iso;
+      const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+      return "Week of " + names[d.getUTCMonth()] + " " + String(d.getUTCDate()).padStart(2, "0") + ", " + d.getUTCFullYear();
     }
 
     function computeTicketScore(ticket, weights) {
       const s = ticket.scores || {};
       const acc = Number(s.accuracy || 0);
       const effRaw = Number(s.efficiency || 0);
-      const effGated = acc < 3 ? Math.min(effRaw, 3) : effRaw;
-      const totalW = weights.accuracy + weights.communication + weights.ownership + weights.csat + weights.efficiency;
+      const effCapped = acc <= 2 ? Math.min(effRaw, 3) : effRaw;
+      const totalW = weights.accuracy + weights.csat + weights.efficiency + weights.ownership + weights.communication;
       if (totalW <= 0) return 0;
 
-      const weightedSum =
+      const weighted =
         acc * weights.accuracy +
-        Number(s.communication || 0) * weights.communication +
-        Number(s.ownership || 0) * weights.ownership +
         Number(s.csat || 0) * weights.csat +
-        effGated * weights.efficiency;
+        effCapped * weights.efficiency +
+        Number(s.ownership || 0) * weights.ownership +
+        Number(s.communication || 0) * weights.communication;
 
-      let pct = (weightedSum / (5 * totalW)) * 100;
+      let pct = (weighted / (5 * totalW)) * 100;
       if (ticket.policy_error || (Array.isArray(ticket.flags) && ticket.flags.includes("policy_error"))) {
         pct = Math.min(pct, 60);
       }
       return pct;
     }
 
-    function computeTicketsAggregate(tickets, weights) {
+    function aggregateTickets(tickets, weights) {
       if (!tickets || tickets.length === 0) {
         return {
           score: 0,
-          areas: { csat: 0, accuracy: 0, efficiency: 0, ownership: 0, communication: 0 },
-          ticketCount: 0,
-          flagsCount: { wall_of_text: 0, macro_heavy: 0, policy_error: 0 },
-          avgMacro: 0
+          count: 0,
+          avgMacro: 0,
+          areas: { accuracy: 0, csat: 0, efficiency: 0, ownership: 0, communication: 0 },
+          flags: { policy_error: 0, wall_of_text: 0, macro_heavy: 0 }
         };
       }
-
       let scoreSum = 0;
-      const areaSums = { csat: 0, accuracy: 0, efficiency: 0, ownership: 0, communication: 0 };
-      const flagsCount = { wall_of_text: 0, macro_heavy: 0, policy_error: 0 };
       let macroSum = 0;
+      const areas = { accuracy: 0, csat: 0, efficiency: 0, ownership: 0, communication: 0 };
+      const flags = { policy_error: 0, wall_of_text: 0, macro_heavy: 0 };
 
       tickets.forEach((t) => {
         scoreSum += computeTicketScore(t, weights);
+        macroSum += Number(t.macro_pct || 0);
         const s = t.scores || {};
         const acc = Number(s.accuracy || 0);
-        const effGated = acc < 3 ? Math.min(Number(s.efficiency || 0), 3) : Number(s.efficiency || 0);
-        areaSums.csat += Number(s.csat || 0);
-        areaSums.accuracy += acc;
-        areaSums.efficiency += effGated;
-        areaSums.ownership += Number(s.ownership || 0);
-        areaSums.communication += Number(s.communication || 0);
-        macroSum += Number(t.macro_pct || 0);
+        const eff = acc <= 2 ? Math.min(Number(s.efficiency || 0), 3) : Number(s.efficiency || 0);
+        areas.accuracy += acc;
+        areas.csat += Number(s.csat || 0);
+        areas.efficiency += eff;
+        areas.ownership += Number(s.ownership || 0);
+        areas.communication += Number(s.communication || 0);
 
-        if (Array.isArray(t.flags) && t.flags.includes("wall_of_text")) flagsCount.wall_of_text += 1;
-        if ((Array.isArray(t.flags) && t.flags.includes("macro_heavy")) || Number(t.macro_pct || 0) >= 70) flagsCount.macro_heavy += 1;
-        if (t.policy_error || (Array.isArray(t.flags) && t.flags.includes("policy_error"))) flagsCount.policy_error += 1;
+        if (t.policy_error || (Array.isArray(t.flags) && t.flags.includes("policy_error"))) flags.policy_error += 1;
+        if (Array.isArray(t.flags) && t.flags.includes("wall_of_text")) flags.wall_of_text += 1;
+        if ((Array.isArray(t.flags) && t.flags.includes("macro_heavy")) || Number(t.macro_pct || 0) >= 70) flags.macro_heavy += 1;
       });
 
       const n = tickets.length;
       return {
         score: scoreSum / n,
+        count: n,
+        avgMacro: macroSum / n,
         areas: {
-          csat: areaSums.csat / n,
-          accuracy: areaSums.accuracy / n,
-          efficiency: areaSums.efficiency / n,
-          ownership: areaSums.ownership / n,
-          communication: areaSums.communication / n
+          accuracy: areas.accuracy / n,
+          csat: areas.csat / n,
+          efficiency: areas.efficiency / n,
+          ownership: areas.ownership / n,
+          communication: areas.communication / n
         },
-        ticketCount: n,
-        flagsCount,
-        avgMacro: macroSum / n
+        flags
       };
     }
 
-    function getBandInfo(score) {
-      if (score >= 90) return { label: "Outstanding", cls: "band-excellent", color: "#34d399" };
-      if (score >= 80) return { label: "Strong", cls: "band-solid", color: "#38bdf8" };
-      if (score >= 70) return { label: "Developing", cls: "band-developing", color: "#fbbf24" };
-      if (score >= 60) return { label: "Needs improvement", cls: "band-coaching", color: "#f59e0b" };
-      return { label: "Unsatisfactory", cls: "band-priority", color: "#fb7185" };
-    }
-
-    function getAreaBarColor(val) {
-      if (val >= 4.0) return "#10b981";
-      if (val >= 3.25) return "#38bdf8";
-      if (val >= 2.75) return "#f59e0b";
-      return "#f43f5e";
-    }
-
-    function checkConsistentPerformer(agent) {
-      const agentWeeks = state.records
-        .filter((r) => r.agent === agent)
-        .sort((a, b) => a.week_start.localeCompare(b.week_start));
-      let streak = 0;
-      for (let i = 0; i < agentWeeks.length; i++) {
-        const agg = computeTicketsAggregate(agentWeeks[i].tickets, state.weights);
-        if (agg.score >= 80 && agg.flagsCount.policy_error === 0) {
-          streak += 1;
-          if (streak >= 3) return true;
-        } else {
-          streak = 0;
-        }
-      }
-      return false;
-    }
-
-    function getAvailableMonths() {
-      const set = new Set();
-      state.records.forEach((r) => set.add(getMonthFromWeek(r.week_start)));
-      return Array.from(set).sort((a, b) => b.localeCompare(a));
-    }
-
-    function getWeeksForMonth(month) {
-      const set = new Set();
-      state.records.forEach((r) => {
-        if (getMonthFromWeek(r.week_start) === month) set.add(r.week_start);
-      });
-      return Array.from(set).sort((a, b) => b.localeCompare(a));
-    }
-
-    function getAllAgents() {
-      const set = new Set();
-      state.records.forEach((r) => set.add(r.agent));
-      return Array.from(set).sort((a, b) => a.localeCompare(b));
-    }
-
-    function getFilteredRecords() {
-      return state.records.filter((r) => {
-        if (state.selectedMonth && getMonthFromWeek(r.week_start) !== state.selectedMonth) return false;
-        if (state.selectedWeek !== "ALL" && r.week_start !== state.selectedWeek) return false;
-        if (state.selectedAgent !== "ALL" && r.agent !== state.selectedAgent) return false;
-        return true;
-      });
-    }
-
-    function buildCoachingActions(scopeRecords) {
-      const actions = [];
-      const byAgentAll = {};
-      state.records.forEach((r) => {
-        if (!byAgentAll[r.agent]) byAgentAll[r.agent] = [];
-        byAgentAll[r.agent].push(r);
-      });
-
-      const relevantAgents = new Set(scopeRecords.map((r) => r.agent));
-      relevantAgents.forEach((agent) => {
-        const agentGroups = (byAgentAll[agent] || []).sort((a, b) => a.week_start.localeCompare(b.week_start));
-
-        AREA_META.forEach((area) => {
-          let consec = 0;
-          for (let i = 0; i < agentGroups.length; i++) {
-            const agg = computeTicketsAggregate(agentGroups[i].tickets, state.weights);
-            if (agg.areas[area.key] < 3.0) {
-              consec += 1;
-            } else {
-              consec = 0;
-            }
-          }
-          if (consec >= 2) {
-            actions.push({
-              id: agent + "::consec_area::" + area.key,
-              agent,
-              issue: area.label + " below 3.0 for " + consec + " consecutive weeks",
-              suggestion: "Calibrate 3 recent tickets on " + area.label + " and verify policy/FAQ specifics before closing."
-            });
-          }
-        });
-
-        const scopedAgentGroups = scopeRecords.filter((r) => r.agent === agent);
-        scopedAgentGroups.forEach((grp) => {
-          const agg = computeTicketsAggregate(grp.tickets, state.weights);
-          if (agg.flagsCount.policy_error > 0) {
-            actions.push({
-              id: agent + "::policy::" + grp.week_start,
-              agent,
-              issue: "Critical compliance error (" + formatWeekLabel(grp.week_start) + ")",
-              suggestion: "Hold a 1-on-1 review within 3 working days: never send promo or welcome macros to self-excluded accounts."
-            });
-          }
-          if (agg.flagsCount.wall_of_text >= 2) {
-            actions.push({
-              id: agent + "::wot::" + grp.week_start,
-              agent,
-              issue: "Wall of text in " + agg.flagsCount.wall_of_text + "/" + agg.ticketCount + " tickets (" + formatWeekLabel(grp.week_start) + ")",
-              suggestion: "Lead with a direct 1-2 sentence answer and avoid stacking closing promo footers on short or unresolved exchanges."
-            });
-          }
-          if (agg.flagsCount.macro_heavy >= 2) {
-            actions.push({
-              id: agent + "::macro::" + grp.week_start,
-              agent,
-              issue: "Macro-heavy replies in " + agg.flagsCount.macro_heavy + "/" + agg.ticketCount + " tickets (" + formatWeekLabel(grp.week_start) + ")",
-              suggestion: "Add a tailored 1-2 line opener referencing the player's exact question and account details before any template text."
-            });
-          }
-        });
-      });
-
-      return actions;
+    function getBand(score) {
+      if (score >= 90) return { label: "Outstanding", cls: "band-outstanding", color: "#34d399" };
+      if (score >= 80) return { label: "Strong", cls: "band-strong", color: "#00d4ff" };
+      if (score >= 70) return { label: "Developing", cls: "band-developing", color: "#60a5fa" };
+      if (score >= 60) return { label: "Needs improvement", cls: "band-needs", color: "#fbbf24" };
+      return { label: "Unsatisfactory", cls: "band-unsatisfactory", color: "#fb7185" };
     }
 
     function clearEl(el) {
       while (el.firstChild) el.removeChild(el.firstChild);
     }
 
-    function createEl(tag, className, text) {
+    function makeEl(tag, className, text) {
       const el = document.createElement(tag);
       if (className) el.className = className;
       if (text !== undefined && text !== null) el.textContent = String(text);
       return el;
     }
 
-    function flashButtonText(btn, tempText) {
-      const orig = btn.textContent;
-      btn.textContent = tempText;
-      setTimeout(() => { btn.textContent = orig; }, 1500);
-    }
-
-    function copyToClipboard(text, btn) {
+    function copyText(text, btn) {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
@@ -1737,92 +1318,158 @@
       ta.select();
       try {
         document.execCommand("copy");
-        if (btn) flashButtonText(btn, "Copied!");
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        }
       } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function setAdminMode(enabled) {
-      state.adminMode = enabled;
-      const panel = document.getElementById("adminPanel");
-      const headerBtn = document.getElementById("btnToggleAdminHeader");
-      const footerBtn = document.getElementById("btnFooterAdminToggle");
+    function getMonths() {
+      const set = new Set();
+      state.records.forEach((r) => set.add(r.week_start.slice(0, 7)));
+      return Array.from(set).sort((a, b) => b.localeCompare(a));
+    }
 
-      if (enabled) {
-        panel.classList.add("open");
-        headerBtn.style.display = "inline-flex";
-        footerBtn.textContent = "Exit Admin Mode";
-        if (window.location.hash !== "#admin") {
-          history.replaceState(null, "", "#admin");
+    function getWeeks(month) {
+      const set = new Set();
+      state.records.forEach((r) => {
+        if (r.week_start.slice(0, 7) === month) set.add(r.week_start);
+      });
+      return Array.from(set).sort((a, b) => b.localeCompare(a));
+    }
+
+    function getAgents() {
+      const set = new Set();
+      state.records.forEach((r) => set.add(r.agent));
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function getFilteredRecords() {
+      return state.records.filter((r) => {
+        if (state.selectedMonth && r.week_start.slice(0, 7) !== state.selectedMonth) return false;
+        if (state.selectedWeek !== "ALL" && r.week_start !== state.selectedWeek) return false;
+        if (state.selectedAgent !== "ALL" && r.agent !== state.selectedAgent) return false;
+        return true;
+      });
+    }
+
+    function buildCoachingActions(records) {
+      const items = [];
+      records.forEach((grp) => {
+        const agg = aggregateTickets(grp.tickets, state.weights);
+        if (agg.flags.policy_error > 0) {
+          items.push({
+            id: grp.agent + "::policy::" + grp.week_start,
+            agent: grp.agent,
+            issue: "Critical policy error (" + formatWeekLabel(grp.week_start) + ")",
+            desc: "Hold a 1-on-1 coaching session within 3 working days. Never send promotional macros to self-excluded accounts."
+          });
         }
-      } else {
-        panel.classList.remove("open");
-        headerBtn.style.display = "none";
-        footerBtn.textContent = "Admin Mode";
-        if (window.location.hash === "#admin") {
-          history.replaceState(null, "", window.location.pathname + window.location.search);
+        if (agg.flags.wall_of_text >= 2) {
+          const wotIssue = "Wall of text in " + agg.flags.wall_of_text + "/" + agg.count + " tickets (" + formatWeekLabel(grp.week_start) + ")";
+          if (!wotIssue.toLowerCase().includes("wall of text in 3/3 tickets")) {
+            items.push({
+              id: grp.agent + "::wot::" + grp.week_start,
+              agent: grp.agent,
+              issue: wotIssue,
+              desc: "Lead with a concise 1-2 sentence answer and avoid stacking closing promo footers."
+            });
+          }
         }
+        if (agg.flags.macro_heavy >= 2) {
+          items.push({
+            id: grp.agent + "::macro::" + grp.week_start,
+            agent: grp.agent,
+            issue: "Macro-heavy replies (" + Math.round(agg.avgMacro) + "% avg macro)",
+            desc: "Personalize the opening line with the player's specific question before inserting template text."
+          });
+        }
+      });
+      return items.filter((item) => !String(item.issue || "").toLowerCase().includes("wall of text in 3/3 tickets"));
+    }
+
+    function setAdminMode(on) {
+      state.adminMode = on;
+      document.getElementById("adminPanel").classList.toggle("open", on);
+      document.getElementById("btnExitAdminHeader").style.display = on ? "inline-flex" : "none";
+      document.getElementById("btnFooterAdmin").textContent = on ? "Exit Admin Mode" : "Admin Mode";
+      if (on && window.location.hash !== "#admin") {
+        history.replaceState(null, "", "#admin");
+      } else if (!on && window.location.hash === "#admin") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     }
 
-    function validateQaJson(rawText) {
-      const trimmed = rawText.trim();
-      if (!trimmed) {
-        return { ok: false, error: "Paste a JSON array first." };
-      }
+    function validateJsonInput(raw) {
+      const text = raw.trim();
+      if (!text) return { ok: false, error: "Please paste a JSON array first." };
       let parsed;
       try {
-        parsed = JSON.parse(trimmed);
-      } catch (err) {
-        return { ok: false, error: "Invalid JSON syntax: " + err.message };
+        parsed = JSON.parse(text);
+      } catch (e) {
+        return { ok: false, error: "Invalid JSON: " + e.message };
       }
       if (!Array.isArray(parsed)) {
-        return { ok: false, error: "JSON root must be an array of agent-week review groups." };
+        return { ok: false, error: "Root JSON value must be an array of agent-week objects." };
       }
-      let ticketCount = 0;
+      let tickets = 0;
+      const agents = new Set();
+      const weeks = new Set();
       for (let i = 0; i < parsed.length; i++) {
         const g = parsed[i];
-        if (!g || typeof g !== "object") return { ok: false, error: "Item " + i + " must be an object." };
-        if (!g.week_start || !g.agent || !Array.isArray(g.tickets)) {
-          return { ok: false, error: "Item " + i + " requires week_start, agent, and tickets array." };
+        if (!g || !g.week_start || !g.agent || !Array.isArray(g.tickets)) {
+          return { ok: false, error: "Item " + i + " must include week_start, agent, and tickets array." };
         }
-        for (let j = 0; j < g.tickets.length; j++) {
-          const t = g.tickets[j];
-          if (!t || !t.id || !t.scores) {
-            return { ok: false, error: "Group " + g.agent + " ticket " + j + " requires id and scores." };
-          }
-          ticketCount += 1;
-        }
+        agents.add(g.agent);
+        weeks.add(g.week_start);
+        tickets += g.tickets.length;
       }
-      return { ok: true, groups: parsed, ticketCount };
+      return {
+        ok: true,
+        groups: parsed,
+        tickets,
+        agents: Array.from(agents),
+        weeks: Array.from(weeks)
+      };
     }
 
-    function docIdForGroup(weekStart, agent) {
+    function docKey(weekStart, agent) {
       return String(weekStart).replace(/[^a-zA-Z0-9_-]/g, "_") + "__" + String(agent).replace(/[^a-zA-Z0-9_-]/g, "_");
     }
 
-    async function saveGroupsToFirestore(groups) {
-      if (!state.db || !state.user) {
-        showToast("Database not connected yet. Please wait for Live Sync.", true);
+    async function saveGroups(groups) {
+      if (!state.isLive || !state.db || !state.user) {
+        // Local fallback update
+        const map = new Map();
+        state.records.forEach((r) => map.set(docKey(r.week_start, r.agent), r));
+        groups.forEach((g) => map.set(docKey(g.week_start, g.agent), g));
+        state.records = Array.from(map.values()).sort((a, b) =>
+          b.week_start !== a.week_start ? b.week_start.localeCompare(a.week_start) : a.agent.localeCompare(b.agent)
+        );
+        renderAll();
+        showToast("Saved in Local Fallback mode.");
         return;
       }
-      setSyncPill("syncing", "Saving...");
+
+      setSyncStatus("syncing", "Syncing...");
       try {
-        const colPath = collection(state.db, "artifacts", state.appId, "public", "data", "qa_reviews");
-        for (const grp of groups) {
-          const id = docIdForGroup(grp.week_start, grp.agent);
-          const cleanPayload = {
-            week_start: String(grp.week_start),
-            agent: String(grp.agent),
-            tickets: grp.tickets.map((t) => ({
+        const colRef = collection(state.db, "artifacts", state.appId, "public", "data", "qa_reviews");
+        for (const g of groups) {
+          const payload = {
+            week_start: String(g.week_start),
+            agent: String(g.agent),
+            tickets: g.tickets.map((t) => ({
               id: String(t.id),
               topic: String(t.topic || ""),
               scores: {
-                csat: Number(t.scores.csat || 0),
-                accuracy: Number(t.scores.accuracy || 0),
-                efficiency: Number(t.scores.efficiency || 0),
-                ownership: Number(t.scores.ownership || 0),
-                communication: Number(t.scores.communication || 0)
+                accuracy: Number(t.scores?.accuracy || 0),
+                csat: Number(t.scores?.csat || 0),
+                efficiency: Number(t.scores?.efficiency || 0),
+                ownership: Number(t.scores?.ownership || 0),
+                communication: Number(t.scores?.communication || 0)
               },
               macro_pct: Number(t.macro_pct || 0),
               flags: Array.isArray(t.flags) ? t.flags.map(String) : [],
@@ -1832,609 +1479,232 @@
             })),
             updated_at: new Date().toISOString()
           };
-          await setDoc(doc(colPath, id), cleanPayload);
+          await setDoc(doc(colRef, docKey(g.week_start, g.agent)), payload);
         }
-        setSyncPill("live", "Live Synced");
+        setSyncStatus("live", "Live Synced");
+        showToast("Saved and synced live to Team Database.");
       } catch (err) {
-        setSyncPill("offline", "Sync Error");
-        showToast("Failed to save to database: " + err.message, true);
+        setSyncStatus("local", "Local Fallback");
+        showToast("Cloud sync failed: " + err.message, true);
       }
     }
 
-    async function clearAllFirestoreRecords() {
-      if (!state.db || !state.user) return;
-      setSyncPill("syncing", "Clearing...");
+    async function clearDatabase() {
+      if (!state.isLive || !state.db || !state.user) {
+        state.records = [];
+        state.coachingDone = {};
+        renderAll();
+        showToast("Cleared local fallback data.");
+        return;
+      }
+      setSyncStatus("syncing", "Syncing...");
       try {
-        const colPath = collection(state.db, "artifacts", state.appId, "public", "data", "qa_reviews");
-        for (const rec of state.records) {
-          const id = rec._docId || docIdForGroup(rec.week_start, rec.agent);
-          await deleteDoc(doc(colPath, id));
+        const colRef = collection(state.db, "artifacts", state.appId, "public", "data", "qa_reviews");
+        for (const r of state.records) {
+          await deleteDoc(doc(colRef, r._id || docKey(r.week_start, r.agent)));
         }
-        setSyncPill("live", "Live Synced");
-        showToast("Database cleared for all team members.");
+        setSyncStatus("live", "Live Synced");
+        showToast("Cleared all QA records from shared database.");
       } catch (err) {
-        setSyncPill("offline", "Sync Error");
-        showToast("Error clearing database: " + err.message, true);
+        setSyncStatus("local", "Local Fallback");
+        showToast("Clear failed: " + err.message, true);
       }
     }
 
-    async function saveCoachingDoneToFirestore(actionId, isDone) {
-      if (!state.db || !state.user) return;
-      try {
-        const ref = doc(state.db, "artifacts", state.appId, "public", "data", "qa_meta", "coaching_done");
-        const nextMap = { ...state.coachingDone, [actionId]: isDone };
-        await setDoc(ref, { items: nextMap, updated_at: new Date().toISOString() });
-      } catch (err) {
-        showToast("Could not sync coaching toggle: " + err.message, true);
+    async function toggleCoachingDone(actionId) {
+      const nextVal = !state.coachingDone[actionId];
+      state.coachingDone = { ...state.coachingDone, [actionId]: nextVal };
+      renderDashboard(getFilteredRecords());
+
+      if (state.isLive && state.db && state.user) {
+        try {
+          const ref = doc(state.db, "artifacts", state.appId, "public", "data", "qa_meta", "coaching_done");
+          await setDoc(ref, { items: state.coachingDone, updated_at: new Date().toISOString() });
+        } catch (err) {
+          showToast("Could not sync Mark done status: " + err.message, true);
+        }
       }
     }
 
-    function syncSelectors() {
-      const months = getAvailableMonths();
-      const monthSel = document.getElementById("monthSelect");
-      const weekSel = document.getElementById("weekSelect");
+    function renderFilters() {
+      const months = getMonths();
+      if (!months.includes(state.selectedMonth)) state.selectedMonth = months[0] || "";
 
-      if (!months.includes(state.selectedMonth)) {
-        state.selectedMonth = months[0] || "";
-      }
-
-      clearEl(monthSel);
+      const mSel = document.getElementById("monthSelect");
+      clearEl(mSel);
       if (months.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "No months available";
-        monthSel.appendChild(opt);
+        mSel.appendChild(makeEl("option", "", "No data"));
       } else {
         months.forEach((m) => {
-          const opt = document.createElement("option");
+          const opt = makeEl("option", "", formatMonthLabel(m));
           opt.value = m;
-          opt.textContent = formatMonthLabel(m);
           if (m === state.selectedMonth) opt.selected = true;
-          monthSel.appendChild(opt);
+          mSel.appendChild(opt);
         });
       }
 
-      const weeks = state.selectedMonth ? getWeeksForMonth(state.selectedMonth) : [];
-      if (state.selectedWeek !== "ALL" && !weeks.includes(state.selectedWeek)) {
-        state.selectedWeek = "ALL";
-      }
+      const weeks = state.selectedMonth ? getWeeks(state.selectedMonth) : [];
+      if (state.selectedWeek !== "ALL" && !weeks.includes(state.selectedWeek)) state.selectedWeek = "ALL";
 
-      clearEl(weekSel);
-      const allOpt = document.createElement("option");
+      const wSel = document.getElementById("weekSelect");
+      clearEl(wSel);
+      const allOpt = makeEl("option", "", "All weeks (monthly rollup)");
       allOpt.value = "ALL";
-      allOpt.textContent = "All weeks (month rollup)";
       if (state.selectedWeek === "ALL") allOpt.selected = true;
-      weekSel.appendChild(allOpt);
-
+      wSel.appendChild(allOpt);
       weeks.forEach((w) => {
-        const opt = document.createElement("option");
+        const opt = makeEl("option", "", formatWeekLabel(w));
         opt.value = w;
-        opt.textContent = formatWeekLabel(w);
         if (w === state.selectedWeek) opt.selected = true;
-        weekSel.appendChild(opt);
+        wSel.appendChild(opt);
       });
 
-      const agents = getAllAgents();
-      if (state.selectedAgent !== "ALL" && !agents.includes(state.selectedAgent)) {
-        state.selectedAgent = "ALL";
-      }
+      const agents = getAgents();
+      if (state.selectedAgent !== "ALL" && !agents.includes(state.selectedAgent)) state.selectedAgent = "ALL";
 
-      const chipsContainer = document.getElementById("agentChipsContainer");
-      clearEl(chipsContainer);
-
-      const totalTickets = state.records.reduce((acc, r) => acc + (r.tickets ? r.tickets.length : 0), 0);
-      document.getElementById("storageStatsBadge").textContent = totalTickets + " tickets synced across " + state.records.length + " agent-weeks";
-
-      const allChip = createEl("button", "chip" + (state.selectedAgent === "ALL" ? " active" : ""), "All Agents");
+      const chips = document.getElementById("agentFilterChips");
+      clearEl(chips);
+      const allChip = makeEl("button", "chip" + (state.selectedAgent === "ALL" ? " active" : ""), "All Agents");
       allChip.type = "button";
-      allChip.appendChild(createEl("span", "chip-count", agents.length));
+      allChip.appendChild(makeEl("span", "chip-count", agents.length));
       allChip.addEventListener("click", () => {
         state.selectedAgent = "ALL";
         renderAll();
       });
-      chipsContainer.appendChild(allChip);
+      chips.appendChild(allChip);
 
       agents.forEach((ag) => {
-        const chip = createEl("button", "chip" + (state.selectedAgent === ag ? " active" : ""), ag);
-        chip.type = "button";
-        chip.addEventListener("click", () => {
+        const c = makeEl("button", "chip" + (state.selectedAgent === ag ? " active" : ""), ag);
+        c.type = "button";
+        c.addEventListener("click", () => {
           state.selectedAgent = ag;
           renderAll();
         });
-        chipsContainer.appendChild(chip);
+        chips.appendChild(c);
       });
+
+      const totalTickets = state.records.reduce((s, r) => s + (r.tickets ? r.tickets.length : 0), 0);
+      document.getElementById("recordsMeta").textContent = totalTickets + " tickets synced";
     }
 
-    function syncWeightsUI() {
-      document.getElementById("w_accuracy").value = state.weights.accuracy;
-      document.getElementById("w_communication").value = state.weights.communication;
-      document.getElementById("w_ownership").value = state.weights.ownership;
-      document.getElementById("w_csat").value = state.weights.csat;
-      document.getElementById("w_efficiency").value = state.weights.efficiency;
-
-      const sum =
+    function renderWeights() {
+      Object.keys(DEFAULT_WEIGHTS).forEach((k) => {
+        document.getElementById("w_" + k).value = state.weights[k];
+      });
+      const total =
         Number(state.weights.accuracy) +
-        Number(state.weights.communication) +
-        Number(state.weights.ownership) +
         Number(state.weights.csat) +
-        Number(state.weights.efficiency);
-
-      const badge = document.getElementById("weightSumBadge");
-      badge.textContent = "Total: " + sum + "%";
-      if (sum === 100) {
-        badge.className = "badge band-excellent";
-      } else {
-        badge.className = "badge band-priority";
-        badge.textContent = "Total: " + sum + "% (must equal 100%)";
-      }
+        Number(state.weights.efficiency) +
+        Number(state.weights.ownership) +
+        Number(state.weights.communication);
+      const badge = document.getElementById("weightTotalBadge");
+      badge.textContent = "Total: " + total + "%";
+      badge.className = "badge " + (total === 100 ? "band-strong" : "band-unsatisfactory");
     }
 
-    function renderScoringSection(filteredRecords) {
-      const cardsContainer = document.getElementById("scoringCardsView");
-      const rawContainer = document.getElementById("scoringRawView");
-      const rawOutput = document.getElementById("rawJsonOutput");
+    function renderDashboard(filtered) {
+      const kpiGrid = document.getElementById("kpiGrid");
+      const lbHead = document.getElementById("leaderboardHead");
+      const lbBody = document.getElementById("leaderboardBody");
+      const coachGrid = document.getElementById("coachingGrid");
+      const coachTitle = document.getElementById("coachingTitle");
 
-      const cleanForExport = filteredRecords.map(({ _docId, updated_at, ...rest }) => rest);
-      rawOutput.textContent = JSON.stringify(cleanForExport, null, 2);
+      clearEl(kpiGrid);
+      clearEl(lbHead);
+      clearEl(lbBody);
+      clearEl(coachGrid);
 
-      if (state.viewMode === "raw") {
-        cardsContainer.style.display = "none";
-        rawContainer.style.display = "block";
-      } else {
-        cardsContainer.style.display = "block";
-        rawContainer.style.display = "none";
-      }
-
-      clearEl(cardsContainer);
-
-      if (filteredRecords.length === 0) {
-        const empty = createEl("div", "empty-state");
-        empty.appendChild(createEl("h3", null, "No QA reviews match this filter"));
-        empty.appendChild(createEl("p", null, "Select another month, week, or agent. Admins can seed or paste new weekly QA JSON in Admin Mode."));
-        cardsContainer.appendChild(empty);
+      if (filtered.length === 0) {
+        const k = makeEl("div", "kpi-card");
+        k.appendChild(makeEl("div", "kpi-label", "Status"));
+        k.appendChild(makeEl("div", "kpi-value", "No Data"));
+        k.appendChild(makeEl("div", "kpi-sub", "Use Admin Mode to seed or paste QA JSON."));
+        kpiGrid.appendChild(k);
+        coachTitle.textContent = "Coaching Actions (0)";
         return;
       }
 
       const byAgent = new Map();
-      filteredRecords.forEach((grp) => {
-        if (!byAgent.has(grp.agent)) {
-          byAgent.set(grp.agent, { agent: grp.agent, weeks: [], tickets: [] });
-        }
-        const entry = byAgent.get(grp.agent);
-        entry.weeks.push(grp.week_start);
+      let allTickets = [];
+      filtered.forEach((grp) => {
+        if (!byAgent.has(grp.agent)) byAgent.set(grp.agent, []);
         grp.tickets.forEach((t) => {
-          entry.tickets.push({ ...t, _week_start: grp.week_start });
+          byAgent.get(grp.agent).push(t);
+          allTickets.push(t);
         });
       });
 
-      const grid = createEl("div", "agents-grid");
-
-      Array.from(byAgent.values())
-        .sort((a, b) => a.agent.localeCompare(b.agent))
-        .forEach((item) => {
-          const agg = computeTicketsAggregate(item.tickets, state.weights);
-          const band = getBandInfo(agg.score);
-          const isConsistent = checkConsistentPerformer(item.agent);
-
-          const card = createEl("article", "agent-card");
-
-          const top = createEl("div", "agent-card-top");
-          const nameBlock = createEl("div", "agent-name-block");
-          nameBlock.appendChild(createEl("div", "agent-name", item.agent));
-
-          const badgesRow = createEl("div", "badges-row");
-          badgesRow.appendChild(createEl("span", "badge " + band.cls, band.label));
-          if (isConsistent) {
-            badgesRow.appendChild(createEl("span", "badge badge-consistent", "Consistent Performer"));
-          }
-          nameBlock.appendChild(badgesRow);
-          top.appendChild(nameBlock);
-
-          const scoreBox = createEl("div", "score-box");
-          const bigScore = createEl("div", "big-score", agg.score.toFixed(1));
-          bigScore.style.color = band.color;
-          scoreBox.appendChild(bigScore);
-          scoreBox.appendChild(createEl("div", "ticket-sub", agg.ticketCount + " tickets | " + Math.round(agg.avgMacro) + "% macro"));
-          top.appendChild(scoreBox);
-
-          card.appendChild(top);
-
-          const barsWrap = createEl("div", "area-bars");
-          AREA_META.forEach((area) => {
-            const val = agg.areas[area.key];
-            const row = createEl("div", "area-row");
-            row.appendChild(createEl("span", "area-label", area.label));
-
-            const track = createEl("div", "bar-track");
-            const fill = createEl("div", "bar-fill");
-            fill.style.width = Math.min(100, Math.max(0, (val / 5) * 100)).toFixed(1) + "%";
-            fill.style.backgroundColor = getAreaBarColor(val);
-            track.appendChild(fill);
-            row.appendChild(track);
-
-            row.appendChild(createEl("span", "area-val", val.toFixed(2)));
-            barsWrap.appendChild(row);
-          });
-          card.appendChild(barsWrap);
-
-          const flagsWrap = createEl("div", "flags-summary");
-          if (agg.flagsCount.policy_error > 0) {
-            flagsWrap.appendChild(createEl("span", "flag-pill policy", "Critical error: " + agg.flagsCount.policy_error));
-          }
-          if (agg.flagsCount.wall_of_text > 0) {
-            flagsWrap.appendChild(createEl("span", "flag-pill", "Wall of text: " + agg.flagsCount.wall_of_text));
-          }
-          if (agg.flagsCount.macro_heavy > 0) {
-            flagsWrap.appendChild(createEl("span", "flag-pill", "Macro-heavy: " + agg.flagsCount.macro_heavy));
-          }
-          if (agg.flagsCount.policy_error === 0 && agg.flagsCount.wall_of_text === 0 && agg.flagsCount.macro_heavy === 0) {
-            flagsWrap.appendChild(createEl("span", "flag-pill clean", "No quality flags"));
-          }
-          card.appendChild(flagsWrap);
-
-          const footer = createEl("div", "card-footer-actions");
-          const expandKey = item.agent + "::" + state.selectedMonth + "::" + state.selectedWeek;
-          const isOpen = Boolean(state.expandedAgents[expandKey]);
-
-          const btnToggle = createEl("button", "btn btn-sm", isOpen ? "Hide tickets (" + item.tickets.length + ")" : "Inspect tickets (" + item.tickets.length + ")");
-          btnToggle.type = "button";
-
-          const btnModal = createEl("button", "btn btn-sm", "Scorecard");
-          btnModal.type = "button";
-          btnModal.addEventListener("click", () => openScorecardModal(item.agent));
-
-          footer.appendChild(btnToggle);
-          footer.appendChild(btnModal);
-          card.appendChild(footer);
-
-          const drawer = createEl("div", "tickets-drawer" + (isOpen ? " open" : ""));
-          item.tickets.forEach((t) => {
-            const tScore = computeTicketScore(t, state.weights);
-            const tItem = createEl("div", "ticket-item");
-
-            const tHead = createEl("div", "ticket-head");
-            tHead.appendChild(createEl("span", "ticket-id-topic", "[" + t.id + "] " + t.topic));
-            tHead.appendChild(createEl("span", "ticket-meta", t._week_start + " | Score: " + tScore.toFixed(1) + " | Macro: " + t.macro_pct + "%"));
-            tItem.appendChild(tHead);
-
-            const strip = createEl("div", "ticket-scores-strip");
-            strip.appendChild(createEl("span", "mini-score", "CSAT " + Number(t.scores.csat).toFixed(2)));
-            strip.appendChild(createEl("span", "mini-score", "Acc " + Number(t.scores.accuracy).toFixed(2)));
-            strip.appendChild(createEl("span", "mini-score", "Eff " + Number(t.scores.efficiency).toFixed(2)));
-            strip.appendChild(createEl("span", "mini-score", "Own " + Number(t.scores.ownership).toFixed(2)));
-            strip.appendChild(createEl("span", "mini-score", "Comm " + Number(t.scores.communication).toFixed(2)));
-            if (t.policy_error) {
-              const pe = createEl("span", "mini-score", "CRITICAL ERROR (60% CAP)");
-              pe.style.color = "#fda4af";
-              pe.style.borderColor = "rgba(244,63,94,0.4)";
-              strip.appendChild(pe);
-            }
-            tItem.appendChild(strip);
-
-            if (t.notes) tItem.appendChild(createEl("p", "ticket-notes", t.notes));
-            if (t.better_answer) {
-              const ba = createEl("div", "better-answer-box");
-              ba.appendChild(createEl("div", "better-answer-label", "Recommended Coaching / Better Approach"));
-              ba.appendChild(createEl("div", null, t.better_answer));
-              tItem.appendChild(ba);
-            }
-            drawer.appendChild(tItem);
-          });
-
-          btnToggle.addEventListener("click", () => {
-            state.expandedAgents[expandKey] = !state.expandedAgents[expandKey];
-            drawer.classList.toggle("open", state.expandedAgents[expandKey]);
-            btnToggle.textContent = state.expandedAgents[expandKey]
-              ? "Hide tickets (" + item.tickets.length + ")"
-              : "Inspect tickets (" + item.tickets.length + ")";
-          });
-
-          card.appendChild(drawer);
-          grid.appendChild(card);
-        });
-
-      cardsContainer.appendChild(grid);
-    }
-
-    function renderReportsSection(filteredRecords) {
-      const container = document.getElementById("reportsContainer");
-      clearEl(container);
-
-      if (filteredRecords.length === 0) {
-        const empty = createEl("div", "empty-state");
-        empty.appendChild(createEl("h3", null, "No report data for this selection"));
-        empty.appendChild(createEl("p", null, "Adjust the Month, Week, or Agent filters in Step 01 to generate reports and coaching actions."));
-        container.appendChild(empty);
-        return;
-      }
-
-      if (state.selectedWeek !== "ALL") {
-        renderWeeklyReportPanel(container, filteredRecords);
-      } else {
-        renderMonthlyRollupPanel(container, filteredRecords);
-      }
-
-      renderLeaderboardPanel(container, filteredRecords);
-      renderCoachingPanel(container, filteredRecords);
-    }
-
-    function renderWeeklyReportPanel(container, weekRecords) {
-      const panel = createEl("div", "sub-panel");
-      const header = createEl("div", "sub-panel-header");
-      header.appendChild(createEl("div", "sub-panel-title", "Weekly QA Report (" + formatWeekLabel(state.selectedWeek) + ")"));
-
-      const btnCopy = createEl("button", "btn btn-primary btn-sm", "Copy report");
-      btnCopy.type = "button";
-      header.appendChild(btnCopy);
-      panel.appendChild(header);
-
-      const agentStats = weekRecords.map((r) => ({
-        agent: r.agent,
-        agg: computeTicketsAggregate(r.tickets, state.weights),
-        tickets: r.tickets
-      }));
-
-      const teamAvg = agentStats.reduce((sum, x) => sum + x.agg.score, 0) / agentStats.length;
-      const sortedByScore = [...agentStats].sort((a, b) => b.agg.score - a.agg.score);
-      const topPerformer = sortedByScore[0];
-
-      const allWeeks = Array.from(new Set(state.records.map((r) => r.week_start))).sort();
-      const currIdx = allWeeks.indexOf(state.selectedWeek);
-      const prevWeek = currIdx > 0 ? allWeeks[currIdx - 1] : null;
-
-      let biggestImpText = "N/A (first week)";
-      let biggestImpSub = "No prior week baseline";
-      if (prevWeek) {
-        let bestDelta = -999;
-        let bestAgent = null;
-        agentStats.forEach((curr) => {
-          const prevRec = state.records.find((r) => r.week_start === prevWeek && r.agent === curr.agent);
-          if (prevRec) {
-            const prevAgg = computeTicketsAggregate(prevRec.tickets, state.weights);
-            const delta = curr.agg.score - prevAgg.score;
-            if (delta > bestDelta) {
-              bestDelta = delta;
-              bestAgent = curr.agent;
-            }
-          }
-        });
-        if (bestAgent !== null) {
-          const sign = bestDelta >= 0 ? "+" : "";
-          biggestImpText = bestAgent + " (" + sign + bestDelta.toFixed(1) + ")";
-          biggestImpSub = "vs " + formatWeekLabel(prevWeek);
-        }
-      }
-
-      const issueCounts = {
-        "Wall of text": agentStats.reduce((s, x) => s + x.agg.flagsCount.wall_of_text, 0),
-        "Macro-heavy (>=70%)": agentStats.reduce((s, x) => s + x.agg.flagsCount.macro_heavy, 0),
-        "Critical compliance error": agentStats.reduce((s, x) => s + x.agg.flagsCount.policy_error, 0)
-      };
-      const topIssue = Object.entries(issueCounts).sort((a, b) => b[1] - a[1])[0];
-
-      const kpis = createEl("div", "kpi-grid");
-
-      const k1 = createEl("div", "kpi-card");
-      k1.appendChild(createEl("div", "kpi-label", "Team Average"));
-      k1.appendChild(createEl("div", "kpi-value", teamAvg.toFixed(1) + "%"));
-      k1.appendChild(createEl("div", "kpi-sub", getBandInfo(teamAvg).label));
-      kpis.appendChild(k1);
-
-      const k2 = createEl("div", "kpi-card");
-      k2.appendChild(createEl("div", "kpi-label", "Top Performer"));
-      k2.appendChild(createEl("div", "kpi-value", topPerformer.agent));
-      k2.appendChild(createEl("div", "kpi-sub", topPerformer.agg.score.toFixed(1) + "% (" + getBandInfo(topPerformer.agg.score).label + ")"));
-      kpis.appendChild(k2);
-
-      const k3 = createEl("div", "kpi-card");
-      k3.appendChild(createEl("div", "kpi-label", "Biggest Improvement"));
-      k3.appendChild(createEl("div", "kpi-value", biggestImpText));
-      k3.appendChild(createEl("div", "kpi-sub", biggestImpSub));
-      kpis.appendChild(k3);
-
-      const k4 = createEl("div", "kpi-card");
-      k4.appendChild(createEl("div", "kpi-label", "Most Common Issue"));
-      k4.appendChild(createEl("div", "kpi-value", topIssue[1] > 0 ? topIssue[0] : "None"));
-      k4.appendChild(createEl("div", "kpi-sub", topIssue[1] + " flagged tickets"));
-      kpis.appendChild(k4);
-
-      panel.appendChild(kpis);
-
-      const list = createEl("div", "summary-list");
-      const slackLines = [
-        "*CHIPS.GG QA REPORT (" + formatWeekLabel(state.selectedWeek) + ")*",
-        "Team Average: " + teamAvg.toFixed(1) + "% (" + getBandInfo(teamAvg).label + ") | Top Performer: " + topPerformer.agent + " (" + topPerformer.agg.score.toFixed(1) + "%)",
-        ""
-      ];
-
-      sortedByScore.forEach((item) => {
-        const weakest = AREA_META.reduce((minA, currA) =>
-          item.agg.areas[currA.key] < item.agg.areas[minA.key] ? currA : minA
-        );
-        const lineText =
-          item.agent +
-          ": " +
-          item.agg.score.toFixed(1) +
-          "% (" +
-          getBandInfo(item.agg.score).label +
-          ") | Weakest: " +
-          weakest.short +
-          " (" +
-          item.agg.areas[weakest.key].toFixed(2) +
-          ") | Macro: " +
-          Math.round(item.agg.avgMacro) +
-          "% | Critical errors: " +
-          item.agg.flagsCount.policy_error;
-
-        const row = createEl("div", "summary-row");
-        row.appendChild(createEl("span", null, lineText));
-        list.appendChild(row);
-        slackLines.push("- " + lineText);
-      });
-
-      const flaggedTickets = [];
-      weekRecords.forEach((r) => {
-        r.tickets.forEach((t) => {
-          if (t.policy_error || (Array.isArray(t.flags) && t.flags.length > 0)) {
-            flaggedTickets.push({ agent: r.agent, ticket: t });
-          }
-        });
-      });
-
-      if (flaggedTickets.length > 0) {
-        slackLines.push("", "*Flagged Tickets:*");
-        flaggedTickets.forEach((ft) => {
-          const flagStr = ft.ticket.policy_error ? "CRITICAL ERROR" : ft.ticket.flags.join(", ");
-          slackLines.push("- [" + ft.agent + " | " + ft.ticket.id + "] " + ft.ticket.topic + " (" + flagStr + ")");
-        });
-      }
-
-      btnCopy.addEventListener("click", () => {
-        copyToClipboard(slackLines.join("\n"), btnCopy);
-      });
-
-      panel.appendChild(list);
-      container.appendChild(panel);
-    }
-
-    function renderMonthlyRollupPanel(container, monthRecords) {
-      const panel = createEl("div", "sub-panel");
-      const header = createEl("div", "sub-panel-header");
-      header.appendChild(createEl("div", "sub-panel-title", "Monthly Rollup (" + formatMonthLabel(state.selectedMonth) + ")"));
-      panel.appendChild(header);
-
-      const weeksInMonth = getWeeksForMonth(state.selectedMonth).slice().sort();
-      const allMonths = getAvailableMonths().slice().sort();
-      const mIdx = allMonths.indexOf(state.selectedMonth);
-      const prevMonth = mIdx > 0 ? allMonths[mIdx - 1] : null;
-      const agents = Array.from(new Set(monthRecords.map((r) => r.agent))).sort();
-
-      const scrollBox = createEl("div", "table-scroll-container");
-      const table = createEl("table", "data-table");
-      const thead = document.createElement("thead");
-      const trHead = document.createElement("tr");
-
-      trHead.appendChild(createEl("th", null, "Agent"));
-      weeksInMonth.forEach((w) => trHead.appendChild(createEl("th", null, formatWeekLabel(w))));
-      trHead.appendChild(createEl("th", null, "Month Avg"));
-      trHead.appendChild(createEl("th", null, "Trend vs Prev"));
-      trHead.appendChild(createEl("th", null, "Weakest Area"));
-      trHead.appendChild(createEl("th", null, "Critical Errors"));
-      thead.appendChild(trHead);
-      table.appendChild(thead);
-
-      const tbody = document.createElement("tbody");
-      agents.forEach((ag) => {
-        const tr = document.createElement("tr");
-        tr.appendChild(createEl("td", "mono-num", ag));
-
-        const allMonthTickets = [];
-        weeksInMonth.forEach((w) => {
-          const rec = monthRecords.find((r) => r.agent === ag && r.week_start === w);
-          if (rec) {
-            const wAgg = computeTicketsAggregate(rec.tickets, state.weights);
-            rec.tickets.forEach((t) => allMonthTickets.push(t));
-            const td = createEl("td", "mono-num", wAgg.score.toFixed(1) + "%");
-            td.style.color = getBandInfo(wAgg.score).color;
-            tr.appendChild(td);
-          } else {
-            tr.appendChild(createEl("td", "ticket-meta", "--"));
-          }
-        });
-
-        const mAgg = computeTicketsAggregate(allMonthTickets, state.weights);
-        const tdAvg = createEl("td", "mono-num", mAgg.score.toFixed(1) + "%");
-        tdAvg.style.color = getBandInfo(mAgg.score).color;
-        tr.appendChild(tdAvg);
-
-        let trendText = "N/A";
-        if (prevMonth) {
-          const prevTickets = [];
-          state.records.forEach((r) => {
-            if (r.agent === ag && getMonthFromWeek(r.week_start) === prevMonth) {
-              r.tickets.forEach((t) => prevTickets.push(t));
-            }
-          });
-          if (prevTickets.length > 0) {
-            const prevAgg = computeTicketsAggregate(prevTickets, state.weights);
-            const diff = mAgg.score - prevAgg.score;
-            if (diff > 2) trendText = "Up (+" + diff.toFixed(1) + ")";
-            else if (diff < -2) trendText = "Down (" + diff.toFixed(1) + ")";
-            else trendText = "Flat (" + (diff >= 0 ? "+" : "") + diff.toFixed(1) + ")";
-          }
-        }
-        tr.appendChild(createEl("td", null, trendText));
-
-        const weakest = AREA_META.reduce((minA, currA) =>
-          mAgg.areas[currA.key] < mAgg.areas[minA.key] ? currA : minA
-        );
-        tr.appendChild(createEl("td", null, weakest.label + " (" + mAgg.areas[weakest.key].toFixed(2) + ")"));
-        tr.appendChild(createEl("td", "mono-num", mAgg.flagsCount.policy_error));
-
-        tbody.appendChild(tr);
-      });
-
-      table.appendChild(tbody);
-      scrollBox.appendChild(table);
-      panel.appendChild(scrollBox);
-      container.appendChild(panel);
-    }
-
-    function renderLeaderboardPanel(container, scopedRecords) {
-      const panel = createEl("div", "sub-panel");
-      const header = createEl("div", "sub-panel-header");
-      header.appendChild(createEl("div", "sub-panel-title", "Team Leaderboard (Click headers to sort)"));
-      panel.appendChild(header);
-
-      const byAgent = new Map();
-      scopedRecords.forEach((r) => {
-        if (!byAgent.has(r.agent)) byAgent.set(r.agent, []);
-        r.tickets.forEach((t) => byAgent.get(r.agent).push(t));
-      });
-
+      const teamAgg = aggregateTickets(allTickets, state.weights);
       const rows = Array.from(byAgent.entries()).map(([agent, tickets]) => {
-        const agg = computeTicketsAggregate(tickets, state.weights);
+        const agg = aggregateTickets(tickets, state.weights);
         return {
           agent,
           score: agg.score,
-          tickets: agg.ticketCount,
-          csat: agg.areas.csat,
+          tickets: agg.count,
           accuracy: agg.areas.accuracy,
+          csat: agg.areas.csat,
           efficiency: agg.areas.efficiency,
           ownership: agg.areas.ownership,
           communication: agg.areas.communication,
           macro: agg.avgMacro,
-          critical: agg.flagsCount.policy_error
+          critical: agg.flags.policy_error
         };
       });
 
+      const top = [...rows].sort((a, b) => b.score - a.score)[0];
+      const totalCrit = rows.reduce((s, r) => s + r.critical, 0);
+
+      const k1 = makeEl("div", "kpi-card");
+      k1.appendChild(makeEl("div", "kpi-label", "Team Average"));
+      const k1v = makeEl("div", "kpi-value", teamAgg.score.toFixed(1) + "%");
+      k1v.style.color = getBand(teamAgg.score).color;
+      k1.appendChild(k1v);
+      k1.appendChild(makeEl("div", "kpi-sub", getBand(teamAgg.score).label));
+      kpiGrid.appendChild(k1);
+
+      const k2 = makeEl("div", "kpi-card");
+      k2.appendChild(makeEl("div", "kpi-label", "Top Performer"));
+      k2.appendChild(makeEl("div", "kpi-value", top.agent));
+      k2.appendChild(makeEl("div", "kpi-sub", top.score.toFixed(1) + "% (" + getBand(top.score).label + ")"));
+      kpiGrid.appendChild(k2);
+
+      const k3 = makeEl("div", "kpi-card");
+      k3.appendChild(makeEl("div", "kpi-label", "Tickets Reviewed"));
+      k3.appendChild(makeEl("div", "kpi-value", teamAgg.count));
+      k3.appendChild(makeEl("div", "kpi-sub", Math.round(teamAgg.avgMacro) + "% avg macro"));
+      kpiGrid.appendChild(k3);
+
+      const k4 = makeEl("div", "kpi-card");
+      k4.appendChild(makeEl("div", "kpi-label", "Critical Errors"));
+      const k4v = makeEl("div", "kpi-value", totalCrit);
+      k4v.style.color = totalCrit > 0 ? "#fb7185" : "#34d399";
+      k4.appendChild(k4v);
+      k4.appendChild(makeEl("div", "kpi-sub", "Score capped at 60"));
+      kpiGrid.appendChild(k4);
+
+      // Sort rows
       rows.sort((a, b) => {
-        const col = state.sortCol;
-        const cmp = col === "agent" ? a.agent.localeCompare(b.agent) : a[col] - b[col];
+        const cmp = state.sortCol === "agent" ? a.agent.localeCompare(b.agent) : a[state.sortCol] - b[state.sortCol];
         return state.sortDir === "asc" ? cmp : -cmp;
       });
-
-      const scrollBox = createEl("div", "table-scroll-container");
-      const table = createEl("table", "data-table");
-      const thead = document.createElement("thead");
-      const trHead = document.createElement("tr");
 
       const cols = [
         { key: "rank", label: "#", sortable: false },
         { key: "agent", label: "Agent", sortable: true },
         { key: "score", label: "QA Score", sortable: true },
-        { key: "tickets", label: "Tickets", sortable: true },
+        { key: "band", label: "Rating Band", sortable: false },
+        { key: "accuracy", label: "Acc", sortable: true },
         { key: "csat", label: "CSAT", sortable: true },
-        { key: "accuracy", label: "Accuracy", sortable: true },
-        { key: "efficiency", label: "Efficiency", sortable: true },
-        { key: "ownership", label: "Ownership", sortable: true },
-        { key: "communication", label: "Comm.", sortable: true },
+        { key: "efficiency", label: "Eff", sortable: true },
+        { key: "ownership", label: "Own", sortable: true },
+        { key: "communication", label: "Comm", sortable: true },
         { key: "macro", label: "Macro %", sortable: true },
-        { key: "critical", label: "Critical", sortable: true }
+        { key: "critical", label: "Critical", sortable: true },
+        { key: "action", label: "Details", sortable: false }
       ];
 
       cols.forEach((c) => {
-        const th = createEl("th", c.sortable ? "sortable" : "", c.label + (state.sortCol === c.key ? (state.sortDir === "asc" ? " ▲" : " ▼") : ""));
+        const th = makeEl("th", c.sortable ? "sortable" : "", c.label + (state.sortCol === c.key ? (state.sortDir === "asc" ? " ▲" : " ▼") : ""));
         if (c.sortable) {
           th.addEventListener("click", () => {
             if (state.sortCol === c.key) {
@@ -2443,300 +1713,176 @@
               state.sortCol = c.key;
               state.sortDir = c.key === "agent" ? "asc" : "desc";
             }
-            renderReportsSection(scopedRecords);
+            renderDashboard(filtered);
           });
         }
-        trHead.appendChild(th);
+        lbHead.appendChild(th);
       });
 
-      thead.appendChild(trHead);
-      table.appendChild(thead);
-
-      const tbody = document.createElement("tbody");
       rows.forEach((r, idx) => {
         const tr = document.createElement("tr");
-        tr.appendChild(createEl("td", "ticket-meta", idx + 1));
-        tr.appendChild(createEl("td", "mono-num", r.agent));
-        const tdScore = createEl("td", "mono-num", r.score.toFixed(1) + "%");
-        tdScore.style.color = getBandInfo(r.score).color;
-        tr.appendChild(tdScore);
-        tr.appendChild(createEl("td", "mono-num", r.tickets));
-        tr.appendChild(createEl("td", "mono-num", r.csat.toFixed(2)));
-        tr.appendChild(createEl("td", "mono-num", r.accuracy.toFixed(2)));
-        tr.appendChild(createEl("td", "mono-num", r.efficiency.toFixed(2)));
-        tr.appendChild(createEl("td", "mono-num", r.ownership.toFixed(2)));
-        tr.appendChild(createEl("td", "mono-num", r.communication.toFixed(2)));
-        tr.appendChild(createEl("td", "mono-num", Math.round(r.macro) + "%"));
-        tr.appendChild(createEl("td", "mono-num", r.critical));
-        tbody.appendChild(tr);
+        const band = getBand(r.score);
+        tr.appendChild(makeEl("td", "ticket-meta", idx + 1));
+
+        const agentTd = makeEl("td", "mono-num", r.agent);
+        agentTd.style.cursor = "pointer";
+        agentTd.style.color = "var(--accent-cyan)";
+        agentTd.addEventListener("click", () => openAgentModal(r.agent));
+        tr.appendChild(agentTd);
+
+        const sTd = makeEl("td", "mono-num", r.score.toFixed(1) + "%");
+        sTd.style.color = band.color;
+        tr.appendChild(sTd);
+
+        const bTd = document.createElement("td");
+        bTd.appendChild(makeEl("span", "badge " + band.cls, band.label));
+        tr.appendChild(bTd);
+
+        tr.appendChild(makeEl("td", "mono-num", r.accuracy.toFixed(2)));
+        tr.appendChild(makeEl("td", "mono-num", r.csat.toFixed(2)));
+        tr.appendChild(makeEl("td", "mono-num", r.efficiency.toFixed(2)));
+        tr.appendChild(makeEl("td", "mono-num", r.ownership.toFixed(2)));
+        tr.appendChild(makeEl("td", "mono-num", r.communication.toFixed(2)));
+        tr.appendChild(makeEl("td", "mono-num", Math.round(r.macro) + "%"));
+        tr.appendChild(makeEl("td", "mono-num", r.critical));
+
+        const actTd = document.createElement("td");
+        const btn = makeEl("button", "btn btn-sm", "Scorecard");
+        btn.type = "button";
+        btn.addEventListener("click", () => openAgentModal(r.agent));
+        actTd.appendChild(btn);
+        tr.appendChild(actTd);
+
+        lbBody.appendChild(tr);
       });
 
-      table.appendChild(tbody);
-      scrollBox.appendChild(table);
-      panel.appendChild(scrollBox);
-      container.appendChild(panel);
-    }
-
-    function renderCoachingPanel(container, scopedRecords) {
-      const panel = createEl("div", "sub-panel");
-      const header = createEl("div", "sub-panel-header");
-      const actions = buildCoachingActions(scopedRecords);
-      header.appendChild(createEl("div", "sub-panel-title", "Automated Coaching Actions (" + actions.length + ")"));
-      panel.appendChild(header);
-
+      // Coaching Actions
+      const actions = buildCoachingActions(filtered);
+      coachTitle.textContent = "Coaching Actions (" + actions.length + ")";
       if (actions.length === 0) {
-        panel.appendChild(createEl("p", "ticket-notes", "No automated coaching triggers fired for the current selection."));
-        container.appendChild(panel);
-        return;
-      }
+        coachGrid.appendChild(makeEl("p", "ticket-meta", "No coaching triggers for the current selection."));
+      } else {
+        actions.forEach((act) => {
+          const isDone = Boolean(state.coachingDone[act.id]);
+          const card = makeEl("div", "coaching-card" + (isDone ? " done" : ""));
+          const topRow = makeEl("div", "coaching-top");
+          topRow.appendChild(makeEl("span", "coaching-agent", act.agent));
 
-      const grid = createEl("div", "coaching-grid");
-      actions.forEach((act) => {
-        const isDone = Boolean(state.coachingDone[act.id]);
-        const card = createEl("div", "coaching-card" + (isDone ? " done" : ""));
+          const btnDone = makeEl("button", "btn btn-sm" + (isDone ? " btn-success" : ""), isDone ? "Done" : "Mark done");
+          btnDone.type = "button";
+          btnDone.addEventListener("click", () => toggleCoachingDone(act.id));
+          topRow.appendChild(btnDone);
+          card.appendChild(topRow);
 
-        const top = createEl("div", "coaching-top");
-        top.appendChild(createEl("span", "coaching-agent", act.agent));
-
-        const btnDone = createEl("button", "btn btn-sm" + (isDone ? " btn-primary" : ""), isDone ? "Done" : "Mark done");
-        btnDone.type = "button";
-        btnDone.addEventListener("click", () => {
-          const nextState = !state.coachingDone[act.id];
-          state.coachingDone[act.id] = nextState;
-          saveCoachingDoneToFirestore(act.id, nextState);
-          renderReportsSection(scopedRecords);
+          card.appendChild(makeEl("div", "coaching-issue", act.issue));
+          card.appendChild(makeEl("div", "coaching-desc", act.desc));
+          coachGrid.appendChild(card);
         });
-        top.appendChild(btnDone);
-        card.appendChild(top);
-
-        card.appendChild(createEl("div", "coaching-issue", act.issue));
-        card.appendChild(createEl("div", "coaching-suggestion", act.suggestion));
-        grid.appendChild(card);
-      });
-
-      panel.appendChild(grid);
-      container.appendChild(panel);
+      }
     }
 
-    function openScorecardModal(preselectAgent) {
-      const agents = getAllAgents();
+    function openAgentModal(preselect) {
+      const agents = getAgents();
       if (agents.length === 0) return;
-
       const sel = document.getElementById("modalAgentSelect");
       clearEl(sel);
       agents.forEach((ag) => {
-        const opt = document.createElement("option");
+        const opt = makeEl("option", "", ag);
         opt.value = ag;
-        opt.textContent = ag;
         sel.appendChild(opt);
       });
-
-      if (preselectAgent && agents.includes(preselectAgent)) {
-        sel.value = preselectAgent;
-      } else if (state.selectedAgent !== "ALL" && agents.includes(state.selectedAgent)) {
-        sel.value = state.selectedAgent;
-      }
-
-      renderScorecardModalBody();
-      document.getElementById("scorecardModal").classList.add("open");
+      if (preselect && agents.includes(preselect)) sel.value = preselect;
+      else if (state.selectedAgent !== "ALL" && agents.includes(state.selectedAgent)) sel.value = state.selectedAgent;
+      renderModalBody();
+      document.getElementById("agentModal").classList.add("open");
     }
 
-    function renderScorecardModalBody() {
+    function renderModalBody() {
       const agent = document.getElementById("modalAgentSelect").value;
-      const body = document.getElementById("modalBodyContent");
+      const body = document.getElementById("modalBody");
       clearEl(body);
 
-      const agentGroups = state.records
+      const groups = state.records
         .filter((r) => r.agent === agent)
-        .sort((a, b) => a.week_start.localeCompare(b.week_start));
-
-      if (agentGroups.length === 0) {
-        body.appendChild(createEl("p", "ticket-notes", "No QA reviews recorded for " + agent + "."));
-        return;
-      }
+        .sort((a, b) => b.week_start.localeCompare(a.week_start));
 
       const allTickets = [];
-      const weeklyPoints = agentGroups.map((g) => {
-        g.tickets.forEach((t) => allTickets.push({ ...t, _week: g.week_start }));
-        const agg = computeTicketsAggregate(g.tickets, state.weights);
-        return { week: g.week_start, score: agg.score };
-      });
+      groups.forEach((g) => g.tickets.forEach((t) => allTickets.push({ ...t, _week: g.week_start })));
+      const agg = aggregateTickets(allTickets, state.weights);
+      const band = getBand(agg.score);
 
-      const overallAgg = computeTicketsAggregate(allTickets, state.weights);
-      const band = getBandInfo(overallAgg.score);
-
-      const kpis = createEl("div", "kpi-grid");
-      const k1 = createEl("div", "kpi-card");
-      k1.appendChild(createEl("div", "kpi-label", "Overall QA Score"));
-      k1.appendChild(createEl("div", "kpi-value", overallAgg.score.toFixed(1) + "%"));
-      k1.appendChild(createEl("div", "kpi-sub", band.label));
+      const kpis = makeEl("div", "kpi-grid");
+      const k1 = makeEl("div", "kpi-card");
+      k1.appendChild(makeEl("div", "kpi-label", "Overall Score"));
+      const k1v = makeEl("div", "kpi-value", agg.score.toFixed(1) + "%");
+      k1v.style.color = band.color;
+      k1.appendChild(k1v);
+      k1.appendChild(makeEl("div", "kpi-sub", band.label));
       kpis.appendChild(k1);
 
-      const k2 = createEl("div", "kpi-card");
-      k2.appendChild(createEl("div", "kpi-label", "Tickets Reviewed"));
-      k2.appendChild(createEl("div", "kpi-value", overallAgg.ticketCount));
-      k2.appendChild(createEl("div", "kpi-sub", agentGroups.length + " weeks"));
+      const k2 = makeEl("div", "kpi-card");
+      k2.appendChild(makeEl("div", "kpi-label", "Tickets"));
+      k2.appendChild(makeEl("div", "kpi-value", agg.count));
+      k2.appendChild(makeEl("div", "kpi-sub", groups.length + " weeks"));
       kpis.appendChild(k2);
 
-      const k3 = createEl("div", "kpi-card");
-      k3.appendChild(createEl("div", "kpi-label", "Avg Macro Share"));
-      k3.appendChild(createEl("div", "kpi-value", Math.round(overallAgg.avgMacro) + "%"));
-      k3.appendChild(createEl("div", "kpi-sub", overallAgg.flagsCount.wall_of_text + " wall-of-text flags"));
+      const k3 = makeEl("div", "kpi-card");
+      k3.appendChild(makeEl("div", "kpi-label", "Avg Macro"));
+      k3.appendChild(makeEl("div", "kpi-value", Math.round(agg.avgMacro) + "%"));
+      k3.appendChild(makeEl("div", "kpi-sub", agg.flags.wall_of_text + " wall-of-text"));
       kpis.appendChild(k3);
 
-      const k4 = createEl("div", "kpi-card");
-      k4.appendChild(createEl("div", "kpi-label", "Critical Errors"));
-      k4.appendChild(createEl("div", "kpi-value", overallAgg.flagsCount.policy_error));
-      k4.appendChild(createEl("div", "kpi-sub", checkConsistentPerformer(agent) ? "Consistent Performer" : "60% cap on critical"));
+      const k4 = makeEl("div", "kpi-card");
+      k4.appendChild(makeEl("div", "kpi-label", "Critical Errors"));
+      k4.appendChild(makeEl("div", "kpi-value", agg.flags.policy_error));
+      k4.appendChild(makeEl("div", "kpi-sub", "60% score cap"));
       kpis.appendChild(k4);
-
       body.appendChild(kpis);
 
-      const chartBox = createEl("div", "chart-container");
-      chartBox.appendChild(createEl("div", "field-label", "Weekly QA Score Trend"));
-
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("viewBox", "0 0 600 170");
-      svg.setAttribute("width", "100%");
-      svg.setAttribute("height", "160");
-
-      [100, 80, 60, 40].forEach((val) => {
-        const y = 140 - (val / 100) * 115;
-        const line = document.createElementNS(svgNS, "line");
-        line.setAttribute("x1", "45");
-        line.setAttribute("x2", "575");
-        line.setAttribute("y1", String(y));
-        line.setAttribute("y2", String(y));
-        line.setAttribute("stroke", "#232d42");
-        line.setAttribute("stroke-dasharray", "3,3");
-        svg.appendChild(line);
-
-        const lbl = document.createElementNS(svgNS, "text");
-        lbl.setAttribute("x", "38");
-        lbl.setAttribute("y", String(y + 4));
-        lbl.setAttribute("text-anchor", "end");
-        lbl.setAttribute("fill", "#64748b");
-        lbl.setAttribute("font-size", "10");
-        lbl.textContent = val + "%";
-        svg.appendChild(lbl);
-      });
-
-      const stepX = weeklyPoints.length > 1 ? 480 / (weeklyPoints.length - 1) : 0;
-      const coords = weeklyPoints.map((pt, i) => ({
-        x: weeklyPoints.length === 1 ? 300 : 75 + i * stepX,
-        y: 140 - (pt.score / 100) * 115,
-        week: pt.week,
-        score: pt.score
-      }));
-
-      if (coords.length > 1) {
-        const poly = document.createElementNS(svgNS, "polyline");
-        poly.setAttribute("fill", "none");
-        poly.setAttribute("stroke", "#10b981");
-        poly.setAttribute("stroke-width", "3");
-        poly.setAttribute("points", coords.map((c) => c.x + "," + c.y).join(" "));
-        svg.appendChild(poly);
-      }
-
-      coords.forEach((c) => {
-        const circle = document.createElementNS(svgNS, "circle");
-        circle.setAttribute("cx", String(c.x));
-        circle.setAttribute("cy", String(c.y));
-        circle.setAttribute("r", "5");
-        circle.setAttribute("fill", "#34d399");
-        svg.appendChild(circle);
-
-        const valTxt = document.createElementNS(svgNS, "text");
-        valTxt.setAttribute("x", String(c.x));
-        valTxt.setAttribute("y", String(c.y - 10));
-        valTxt.setAttribute("text-anchor", "middle");
-        valTxt.setAttribute("fill", "#f1f5f9");
-        valTxt.setAttribute("font-size", "11");
-        valTxt.setAttribute("font-weight", "bold");
-        valTxt.textContent = c.score.toFixed(1) + "%";
-        svg.appendChild(valTxt);
-
-        const wkTxt = document.createElementNS(svgNS, "text");
-        wkTxt.setAttribute("x", String(c.x));
-        wkTxt.setAttribute("y", "160");
-        wkTxt.setAttribute("text-anchor", "middle");
-        wkTxt.setAttribute("fill", "#94a3b8");
-        wkTxt.setAttribute("font-size", "11");
-        wkTxt.textContent = c.week;
-        svg.appendChild(wkTxt);
-      });
-
-      chartBox.appendChild(svg);
-      body.appendChild(chartBox);
-
-      const sortedAreas = AREA_META.slice().sort((a, b) => overallAgg.areas[b.key] - overallAgg.areas[a.key]);
-      const strongest = sortedAreas.slice(0, 2);
-      const weakest = sortedAreas.slice(-2).reverse();
-
-      const swGrid = createEl("div", "sw-grid");
-      const sBox = createEl("div", "sw-box");
-      const sTitle = createEl("div", "sw-title", "Top Strengths");
-      sTitle.style.color = "#34d399";
-      sBox.appendChild(sTitle);
-      strongest.forEach((a) => sBox.appendChild(createEl("div", "ticket-notes", "- " + a.label + ": " + overallAgg.areas[a.key].toFixed(2) + " / 5.0")));
-      swGrid.appendChild(sBox);
-
-      const wBox = createEl("div", "sw-box");
-      const wTitle = createEl("div", "sw-title", "Focus Areas");
-      wTitle.style.color = "#fbbf24";
-      wBox.appendChild(wTitle);
-      weakest.forEach((a) => wBox.appendChild(createEl("div", "ticket-notes", "- " + a.label + ": " + overallAgg.areas[a.key].toFixed(2) + " / 5.0")));
-      swGrid.appendChild(wBox);
-      body.appendChild(swGrid);
-
-      body.appendChild(createEl("div", "field-label", "Reviewed Tickets (" + allTickets.length + ")"));
-      const tList = createEl("div", "summary-list");
       allTickets.forEach((t) => {
-        const row = createEl("div", "ticket-item");
-        const head = createEl("div", "ticket-head");
-        head.appendChild(createEl("span", "ticket-id-topic", "[" + t.id + "] " + t.topic));
-        head.appendChild(createEl("span", "ticket-meta", t._week + " | Score: " + computeTicketScore(t, state.weights).toFixed(1) + "%"));
-        row.appendChild(head);
-        if (t.notes) row.appendChild(createEl("p", "ticket-notes", t.notes));
-        if (t.better_answer) {
-          const ba = createEl("div", "better-answer-box");
-          ba.appendChild(createEl("div", "better-answer-label", "Coaching Action"));
-          ba.appendChild(createEl("div", null, t.better_answer));
-          row.appendChild(ba);
-        }
-        tList.appendChild(row);
-      });
-      body.appendChild(tList);
+        const tScore = computeTicketScore(t, state.weights);
+        const card = makeEl("div", "ticket-card");
+        const top = makeEl("div", "ticket-top");
+        top.appendChild(makeEl("span", "ticket-title", "[" + t.id + "] " + t.topic));
+        top.appendChild(makeEl("span", "ticket-meta", t._week + " | Score: " + tScore.toFixed(1) + "% | Macro: " + t.macro_pct + "%"));
+        card.appendChild(top);
 
-      const btnCopy = document.getElementById("btnCopyScorecard");
-      btnCopy.onclick = () => {
+        const strip = makeEl("div", "mini-scores");
+        AREA_META.forEach((a) => strip.appendChild(makeEl("span", "mini-pill", a.label + ": " + Number(t.scores[a.key]).toFixed(1))));
+        if (t.policy_error) strip.appendChild(makeEl("span", "mini-pill policy", "CRITICAL ERROR"));
+        if (Array.isArray(t.flags)) {
+          t.flags.forEach((f) => {
+            if (f !== "policy_error") strip.appendChild(makeEl("span", "mini-pill", f));
+          });
+        }
+        card.appendChild(strip);
+
+        if (t.notes) card.appendChild(makeEl("p", "coaching-desc", t.notes));
+        if (t.better_answer) {
+          const box = makeEl("div", "coach-note-box");
+          box.textContent = "Coaching Action: " + t.better_answer;
+          card.appendChild(box);
+        }
+        body.appendChild(card);
+      });
+
+      document.getElementById("btnCopySummary").onclick = (e) => {
         const lines = [
-          "*AGENT QA SCORECARD: " + agent.toUpperCase() + "*",
-          "Overall Score: " + overallAgg.score.toFixed(1) + "% (" + band.label + ") | Tickets: " + overallAgg.ticketCount,
-          "Strengths: " + strongest.map((a) => a.label + " (" + overallAgg.areas[a.key].toFixed(2) + ")").join(", "),
-          "Focus Areas: " + weakest.map((a) => a.label + " (" + overallAgg.areas[a.key].toFixed(2) + ")").join(", "),
-          "",
-          "*Weekly Breakdown:*"
+          "CHIPS.GG QA SCORECARD: " + agent,
+          "Overall: " + agg.score.toFixed(1) + "% (" + band.label + ") | Tickets: " + agg.count,
+          "Macro Avg: " + Math.round(agg.avgMacro) + "% | Critical Errors: " + agg.flags.policy_error
         ];
-        weeklyPoints.forEach((wp) => lines.push("- " + formatWeekLabel(wp.week) + ": " + wp.score.toFixed(1) + "%"));
-        copyToClipboard(lines.join("\n"), btnCopy);
+        copyText(lines.join("\n"), e.currentTarget);
       };
     }
 
-    function exportBackupJson() {
-      const cleanRecords = state.records.map(({ _docId, updated_at, ...rest }) => rest);
-      const payload = {
-        exported_at: new Date().toISOString(),
-        weights: state.weights,
-        coachingDone: state.coachingDone,
-        records: cleanRecords
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    function exportAllData() {
+      const clean = state.records.map(({ _id, updated_at, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), weights: state.weights, coachingDone: state.coachingDone, records: clean }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "chips-qa-scorecard-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = "chips-qa-scorecard-" + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2744,72 +1890,77 @@
     }
 
     function renderAll() {
-      syncSelectors();
-      syncWeightsUI();
-      const filtered = getFilteredRecords();
-      renderScoringSection(filtered);
-      renderReportsSection(filtered);
+      renderFilters();
+      renderWeights();
+      renderDashboard(getFilteredRecords());
+    }
+
+    function resetFilters() {
+      const months = getMonths();
+      state.selectedMonth = months[0] || "";
+      state.selectedWeek = "ALL";
+      state.selectedAgent = "ALL";
+      renderAll();
     }
 
     function bindEvents() {
-      document.getElementById("btnCloseToast").addEventListener("click", () => {
-        document.getElementById("statusToastBanner").classList.remove("visible");
+      document.getElementById("btnDismissToast").addEventListener("click", () => {
+        document.getElementById("toastBanner").classList.remove("visible");
       });
 
-      // Admin toggles
-      document.getElementById("btnFooterAdminToggle").addEventListener("click", () => setAdminMode(!state.adminMode));
-      document.getElementById("btnToggleAdminHeader").addEventListener("click", () => setAdminMode(false));
-      document.getElementById("btnCloseAdminPanel").addEventListener("click", () => setAdminMode(false));
+      document.getElementById("btnExportAll").addEventListener("click", exportAllData);
+      document.getElementById("btnResetFilters").addEventListener("click", resetFilters);
+      document.getElementById("btnClearFiltersHeader").addEventListener("click", resetFilters);
+
+      document.getElementById("btnFooterAdmin").addEventListener("click", () => setAdminMode(!state.adminMode));
+      document.getElementById("btnExitAdminHeader").addEventListener("click", () => setAdminMode(false));
+      document.getElementById("btnCloseAdmin").addEventListener("click", () => setAdminMode(false));
       window.addEventListener("hashchange", () => setAdminMode(window.location.hash === "#admin"));
 
-      // Admin actions
+      document.getElementById("btnSeedDb").addEventListener("click", () => saveGroups(SEED_DATA));
+
+      document.getElementById("btnClearDbAsk").addEventListener("click", () => {
+        document.getElementById("clearConfirmBox").classList.add("visible");
+      });
+      document.getElementById("btnClearDbNo").addEventListener("click", () => {
+        document.getElementById("clearConfirmBox").classList.remove("visible");
+      });
+      document.getElementById("btnClearDbYes").addEventListener("click", async () => {
+        document.getElementById("clearConfirmBox").classList.remove("visible");
+        await clearDatabase();
+      });
+
       document.getElementById("btnValidateJson").addEventListener("click", () => {
-        const res = validateQaJson(document.getElementById("adminJsonInput").value);
-        const msg = document.getElementById("adminValidationMsg");
+        const res = validateJsonInput(document.getElementById("pasteJsonArea").value);
+        const msg = document.getElementById("adminStatusMsg");
+        const box = document.getElementById("jsonPreviewBox");
         if (!res.ok) {
           msg.textContent = res.error;
           msg.style.color = "#fda4af";
+          box.classList.remove("visible");
         } else {
-          msg.textContent = "Valid JSON: " + res.groups.length + " agent-week groups (" + res.ticketCount + " tickets) ready to sync.";
+          msg.textContent = "Valid JSON ready to sync.";
           msg.style.color = "#34d399";
+          box.textContent = "Preview Summary: " + res.groups.length + " agent-week groups, " + res.tickets + " tickets | Weeks: " + res.weeks.join(", ") + " | Agents: " + res.agents.join(", ");
+          box.classList.add("visible");
         }
       });
 
-      document.getElementById("btnSaveSyncJson").addEventListener("click", async () => {
-        const res = validateQaJson(document.getElementById("adminJsonInput").value);
-        const msg = document.getElementById("adminValidationMsg");
+      document.getElementById("btnSaveSyncDb").addEventListener("click", async () => {
+        const res = validateJsonInput(document.getElementById("pasteJsonArea").value);
+        const msg = document.getElementById("adminStatusMsg");
         if (!res.ok) {
           msg.textContent = res.error;
           msg.style.color = "#fda4af";
           return;
         }
-        await saveGroupsToFirestore(res.groups);
-        msg.textContent = "Synced " + res.ticketCount + " tickets to live team database.";
+        await saveGroups(res.groups);
+        document.getElementById("pasteJsonArea").value = "";
+        document.getElementById("jsonPreviewBox").classList.remove("visible");
+        msg.textContent = "Synced " + res.tickets + " tickets.";
         msg.style.color = "#34d399";
-        document.getElementById("adminJsonInput").value = "";
-        showToast("Synced " + res.ticketCount + " tickets live to all team members.");
       });
 
-      document.getElementById("btnSeedInitial").addEventListener("click", async () => {
-        await saveGroupsToFirestore(SEED_QA_DATA);
-        showToast("Seeded initial 30 tickets (Nov 30 + Dec 7) to live database.");
-      });
-
-      document.getElementById("btnExportBackupHeader").addEventListener("click", exportBackupJson);
-      document.getElementById("btnExportBackupAdmin").addEventListener("click", exportBackupJson);
-
-      document.getElementById("btnClearDbRequest").addEventListener("click", () => {
-        document.getElementById("clearConfirmBanner").classList.add("visible");
-      });
-      document.getElementById("btnClearDbCancel").addEventListener("click", () => {
-        document.getElementById("clearConfirmBanner").classList.remove("visible");
-      });
-      document.getElementById("btnClearDbConfirm").addEventListener("click", async () => {
-        document.getElementById("clearConfirmBanner").classList.remove("visible");
-        await clearAllFirestoreRecords();
-      });
-
-      // Filters
       document.getElementById("monthSelect").addEventListener("change", (e) => {
         state.selectedMonth = e.target.value;
         state.selectedWeek = "ALL";
@@ -2821,43 +1972,12 @@
         renderAll();
       });
 
-      document.getElementById("btnResetFilters").addEventListener("click", () => {
-        const months = getAvailableMonths();
-        state.selectedMonth = months[0] || "";
-        state.selectedWeek = "ALL";
-        state.selectedAgent = "ALL";
-        renderAll();
-      });
-
-      // View toggle
-      document.getElementById("btnViewCards").addEventListener("click", () => {
-        state.viewMode = "cards";
-        document.getElementById("btnViewCards").classList.add("active");
-        document.getElementById("btnViewRaw").classList.remove("active");
-        renderAll();
-      });
-
-      document.getElementById("btnViewRaw").addEventListener("click", () => {
-        state.viewMode = "raw";
-        document.getElementById("btnViewRaw").classList.add("active");
-        document.getElementById("btnViewCards").classList.remove("active");
-        renderAll();
-      });
-
-      document.getElementById("btnCopyRawJson").addEventListener("click", (e) => {
-        const clean = getFilteredRecords().map(({ _docId, updated_at, ...rest }) => rest);
-        copyToClipboard(JSON.stringify(clean, null, 2), e.currentTarget);
-      });
-
-      // Weights
-      ["accuracy", "communication", "ownership", "csat", "efficiency"].forEach((key) => {
-        document.getElementById("w_" + key).addEventListener("input", (e) => {
+      Object.keys(DEFAULT_WEIGHTS).forEach((k) => {
+        document.getElementById("w_" + k).addEventListener("input", (e) => {
           const val = Number(e.target.value);
-          state.weights[key] = Number.isFinite(val) && val >= 0 ? val : 0;
-          syncWeightsUI();
-          const filtered = getFilteredRecords();
-          renderScoringSection(filtered);
-          renderReportsSection(filtered);
+          state.weights[k] = Number.isFinite(val) && val >= 0 ? val : 0;
+          renderWeights();
+          renderDashboard(getFilteredRecords());
         });
       });
 
@@ -2866,20 +1986,17 @@
         renderAll();
       });
 
-      // Scorecard modal
-      document.getElementById("btnOpenScorecardModal").addEventListener("click", () => openScorecardModal());
-      document.getElementById("btnCloseScorecardModal").addEventListener("click", () => {
-        document.getElementById("scorecardModal").classList.remove("open");
+      document.getElementById("btnOpenModal").addEventListener("click", () => openAgentModal());
+      document.getElementById("btnCloseModal").addEventListener("click", () => {
+        document.getElementById("agentModal").classList.remove("open");
       });
-      document.getElementById("modalAgentSelect").addEventListener("change", renderScorecardModalBody);
-      document.getElementById("scorecardModal").addEventListener("click", (e) => {
-        if (e.target.id === "scorecardModal") {
-          document.getElementById("scorecardModal").classList.remove("open");
-        }
+      document.getElementById("modalAgentSelect").addEventListener("change", renderModalBody);
+      document.getElementById("agentModal").addEventListener("click", (e) => {
+        if (e.target.id === "agentModal") document.getElementById("agentModal").classList.remove("open");
       });
     }
 
-    async function initApp() {
+    async function init() {
       bindEvents();
       setAdminMode(window.location.hash === "#admin");
 
@@ -2887,9 +2004,9 @@
       state.appId = appId;
 
       if (typeof __firebase_config === "undefined") {
-        // Fallback preview mode if environment config is absent
-        state.records = SEED_QA_DATA;
-        setSyncPill("offline", "Local Preview");
+        state.records = SEED_DATA;
+        state.isLive = false;
+        setSyncStatus("local", "Local Fallback");
         renderAll();
         return;
       }
@@ -2907,15 +2024,11 @@
           await signInAnonymously(auth);
         }
         state.user = auth.currentUser;
+        if (!state.user) throw new Error("Authentication unavailable");
+        state.isLive = true;
 
-        if (!state.user) {
-          setSyncPill("offline", "Auth Required");
-          return;
-        }
-
-        let initialSeedAttempted = false;
+        let autoSeeded = false;
         const reviewsCol = collection(db, "artifacts", appId, "public", "data", "qa_reviews");
-
         onSnapshot(
           reviewsCol,
           async (snap) => {
@@ -2923,55 +2036,53 @@
             snap.forEach((docSnap) => {
               const d = docSnap.data();
               if (d && d.week_start && d.agent && Array.isArray(d.tickets)) {
-                loaded.push({ ...d, _docId: docSnap.id });
+                loaded.push({ ...d, _id: docSnap.id });
               }
             });
 
-            if (loaded.length === 0 && !initialSeedAttempted) {
-              initialSeedAttempted = true;
-              await saveGroupsToFirestore(SEED_QA_DATA);
+            if (loaded.length === 0 && !autoSeeded) {
+              autoSeeded = true;
+              await saveGroups(SEED_DATA);
               return;
             }
 
-            loaded.sort((a, b) => {
-              if (a.week_start !== b.week_start) return b.week_start.localeCompare(a.week_start);
-              return a.agent.localeCompare(b.agent);
-            });
-
+            loaded.sort((a, b) =>
+              b.week_start !== a.week_start ? b.week_start.localeCompare(a.week_start) : a.agent.localeCompare(b.agent)
+            );
             state.records = loaded;
-            setSyncPill("live", "Live Synced");
+            setSyncStatus("live", "Live Synced");
             renderAll();
           },
           (err) => {
-            setSyncPill("offline", "Sync Error");
-            showToast("Realtime sync error: " + err.message, true);
+            state.isLive = false;
+            setSyncStatus("local", "Local Fallback");
+            showToast("Realtime listener fallback: " + err.message, true);
           }
         );
 
-        const coachingRef = doc(db, "artifacts", appId, "public", "data", "qa_meta", "coaching_done");
+        const coachRef = doc(db, "artifacts", appId, "public", "data", "qa_meta", "coaching_done");
         onSnapshot(
-          coachingRef,
+          coachRef,
           (docSnap) => {
             if (docSnap.exists()) {
-              const data = docSnap.data();
-              if (data && data.items && typeof data.items === "object") {
-                state.coachingDone = data.items;
-                renderReportsSection(getFilteredRecords());
+              const d = docSnap.data();
+              if (d && d.items && typeof d.items === "object") {
+                state.coachingDone = d.items;
+                renderDashboard(getFilteredRecords());
               }
             }
           },
-          (err) => {
-            console.error("Coaching sync error:", err);
-          }
+          () => {}
         );
       } catch (err) {
-        setSyncPill("offline", "Offline Mode");
-        state.records = SEED_QA_DATA;
+        state.isLive = false;
+        state.records = SEED_DATA;
+        setSyncStatus("local", "Local Fallback");
         renderAll();
       }
     }
 
-    initApp();
+    init();
   </script>
 </body>
 </html>
